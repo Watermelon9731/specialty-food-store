@@ -11,6 +11,7 @@ import {
   getBlogPostSlugsService,
 } from "@/server/blog/service";
 import type { Metadata } from "next";
+import { BASE_OPEN_GRAPH, stripBrandSuffix } from "@/constants/seo";
 import type { ReactNode } from "react";
 
 export const revalidate = 300;
@@ -165,7 +166,7 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  const title = post.metaTitle || post.title;
+  const title = stripBrandSuffix(post.metaTitle || post.title);
   const description = post.metaDescription || post.excerpt || BLOG_DETAIL_DESCRIPTION;
   const canonical = resolveCanonicalUrl(slug, post.canonicalUrl);
   const shouldNoIndex = Boolean(post.noIndex);
@@ -189,19 +190,23 @@ export async function generateMetadata({ params }: Props) {
         }
       : undefined,
     openGraph: {
+      siteName: BASE_OPEN_GRAPH.siteName,
+      locale: BASE_OPEN_GRAPH.locale,
       title,
       description,
       type: "article",
       url: canonical,
       publishedTime: post.publishedAt,
+      modifiedTime: post._updatedAt,
+      authors: post.authorName ? [post.authorName] : undefined,
       images: imageUrl
         ? [
             {
               url: imageUrl,
-              alt: post.title,
+              alt: stripBrandSuffix(post.title),
             },
           ]
-        : undefined,
+        : BASE_OPEN_GRAPH.images,
     },
   } satisfies Metadata;
 }
@@ -214,13 +219,14 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const displayTitle = stripBrandSuffix(post.title);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com";
   const canonical = resolveCanonicalUrl(slug, post.canonicalUrl);
   const postUrl = canonical.startsWith("http") ? canonical : `${baseUrl}${canonical}`;
   const blogPostingSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
+    headline: displayTitle,
     description: post.metaDescription || post.excerpt || BLOG_DETAIL_DESCRIPTION,
     image: [post.mainImage?.asset?.url || `${baseUrl}/og-image.jpg`],
     datePublished: post.publishedAt,
@@ -261,7 +267,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-slate-900">
-            {post.title}
+            {displayTitle}
           </h1>
 
           <div className="flex items-center justify-center gap-2 text-sm text-slate-500 font-medium mb-8">
@@ -287,7 +293,7 @@ export default async function BlogPostPage({ params }: Props) {
               fill
               sizes="(max-width: 768px) 100vw, 800px"
               priority
-              alt={post.title}
+              alt={displayTitle}
               className="object-cover"
             />
           </div>
@@ -298,7 +304,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.body ? (
             <PortableText
               value={post.body}
-              components={getPortableTextComponents(post.title)}
+              components={getPortableTextComponents(displayTitle)}
             />
           ) : (
             <div className="text-center text-slate-500 py-12">
