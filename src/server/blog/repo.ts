@@ -51,6 +51,19 @@ const BLOG_DETAIL_QUERY = `
     _updatedAt,
     "authorName": author->name,
     "authorBio": pt::text(author->bio),
+    // Same-category posts first, then newest.
+    "related": *[
+      _type == "post" &&
+      _id != ^._id &&
+      defined(slug.current) &&
+      !(_id in path("drafts.**")) &&
+      (!defined(publishedAt) || publishedAt <= now())
+    ] | order(count(categories[_ref in ^.^.categories[]._ref]) desc, coalesce(publishedAt, _createdAt) desc)[0...3] {
+      _id,
+      title,
+      slug,
+      mainImage { alt, asset->{ url } }
+    },
     mainImage {
       alt,
       asset->{

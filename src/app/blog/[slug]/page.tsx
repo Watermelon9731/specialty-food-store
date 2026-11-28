@@ -424,6 +424,42 @@ export default async function BlogPostPage({ params }: Props) {
           </aside>
         )}
 
+        {post.related && post.related.length > 0 && (
+          <section aria-labelledby="related-heading" className="mt-16">
+            <h2 id="related-heading" className="text-2xl font-bold text-slate-900 mb-6">
+              Bài viết liên quan
+            </h2>
+            <ul className="grid gap-5 sm:grid-cols-3">
+              {post.related.map((item) => {
+                const itemTitle = stripBrandSuffix(item.title);
+                return (
+                  <li key={item._id}>
+                    <Link
+                      href={PATH.BLOG.DETAIL(item.slug.current)}
+                      className="group flex sm:flex-col h-full gap-4 sm:gap-0 bg-white rounded-2xl ring-1 ring-slate-200 overflow-hidden hover:ring-[#3a7851] transition-colors"
+                    >
+                      <div className="relative shrink-0 w-28 sm:w-full aspect-square sm:aspect-4/3 bg-[#f5f3ef]">
+                        {item.mainImage?.asset?.url && (
+                          <Image
+                            src={item.mainImage.asset.url}
+                            alt={item.mainImage.alt?.trim() || itemTitle}
+                            fill
+                            sizes="(max-width: 640px) 112px, 250px"
+                            className="object-cover"
+                          />
+                        )}
+                      </div>
+                      <h3 className="py-3 pr-3 sm:p-4 font-bold text-slate-900 leading-snug line-clamp-3 group-hover:text-[#3a7851] transition-colors">
+                        {itemTitle}
+                      </h3>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
         {/* Footer Navigation or CTA */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link href={PATH.BLOG.ALL}>
