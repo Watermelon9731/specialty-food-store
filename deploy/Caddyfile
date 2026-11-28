@@ -15,3 +15,13 @@ www.trebinhdinh.com {
 	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
 	redir https://trebinhdinh.com{uri} permanent
 }
+
+# Sanity Studio tự host (repo specialty-food-store-cms, `yarn deploy:vm` rsync dist/ vào đây).
+# Studio là SPA tĩnh: path không có file thì trả index.html.
+cms.trebinhdinh.com {
+	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
+	encode zstd gzip
+	root * /opt/trebinhdinh/cms
+	try_files {path} /index.html
+	file_server
+}
