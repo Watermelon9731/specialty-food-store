@@ -37,6 +37,24 @@ type PortableChildrenProps = {
 const BLOG_DETAIL_DESCRIPTION =
   "Bài viết chia sẻ mẹo dùng đặc sản Bình Định và kinh nghiệm chọn mua thực phẩm thủ công an toàn.";
 
+// CMS editors paste full https://trebinhdinh.com/... URLs (Sanity's url field rejects
+// relative ones). Treat those as internal so they use client navigation and keep the referrer.
+function toInternalPath(href: string) {
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    return href;
+  }
+  try {
+    const url = new URL(href);
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "trebinhdinh.com") {
+      return `${url.pathname}${url.search}${url.hash}`;
+    }
+  } catch {
+    // not an absolute URL
+  }
+  return null;
+}
+
 function isFacebookUrl(url: string) {
   try {
     const host = new URL(url).hostname.replace(/^(www|m)\./, "");
@@ -152,15 +170,18 @@ function getPortableTextComponents(postTitle: string) {
           return <>{children}</>;
         }
 
-        const rel = !href.startsWith("/")
-          ? "noreferrer noopener"
-          : undefined;
+        const className =
+          "text-[#3a7851] hover:underline font-semibold transition-all";
+        const internalPath = toInternalPath(href);
+        if (internalPath) {
+          return (
+            <Link href={internalPath} className={className}>
+              {children}
+            </Link>
+          );
+        }
         return (
-          <a
-            href={href}
-            rel={rel}
-            className="text-[#3a7851] hover:underline font-semibold transition-all"
-          >
+          <a href={href} rel="noreferrer noopener" className={className}>
             {children}
           </a>
         );
