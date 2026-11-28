@@ -13,6 +13,7 @@ export interface SanityPost {
   noIndex?: boolean;
   _updatedAt?: string;
   authorName?: string;
+  authorBio?: string;
   mainImage?: {
     asset: {
       _ref: string;

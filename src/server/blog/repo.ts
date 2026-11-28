@@ -50,6 +50,7 @@ const BLOG_DETAIL_QUERY = `
     noIndex,
     _updatedAt,
     "authorName": author->name,
+    "authorBio": pt::text(author->bio),
     mainImage {
       asset->{
         _id,

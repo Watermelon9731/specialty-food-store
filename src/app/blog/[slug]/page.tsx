@@ -384,6 +384,37 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </article>
 
+        {post.authorName && (
+          <aside
+            aria-label="Về tác giả"
+            className="mt-16 flex gap-4 sm:gap-5 items-start rounded-2xl bg-white p-5 sm:p-6 ring-1 ring-slate-200"
+          >
+            <div
+              aria-hidden
+              className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#3a7851] text-white flex items-center justify-center text-lg sm:text-xl font-bold"
+            >
+              {post.authorName.trim().charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#3a7851]">
+                Về tác giả
+              </p>
+              <p className="mt-1 text-lg font-bold text-slate-900">{post.authorName}</p>
+              {post.authorBio && (
+                <p className="mt-2 text-slate-600 leading-relaxed">{post.authorBio}</p>
+              )}
+              {post.authorName === SITE_NAME && (
+                <Link
+                  href={PATH.ABOUT}
+                  className="mt-3 inline-block text-sm font-semibold text-[#3a7851] hover:underline"
+                >
+                  Tìm hiểu thêm về Tré Bà Liên
+                </Link>
+              )}
+            </div>
+          </aside>
+        )}
+
         {/* Footer Navigation or CTA */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link href={PATH.BLOG.ALL}>
