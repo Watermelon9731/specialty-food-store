@@ -23,6 +23,10 @@ type PortableImageValue = {
   alt?: string;
   caption?: string;
 };
+type PortableVideoValue = {
+  url?: string;
+  caption?: string;
+};
 type PortableLinkValue = {
   href?: string;
 };
@@ -31,6 +35,15 @@ type PortableChildrenProps = {
 };
 const BLOG_DETAIL_DESCRIPTION =
   "Bài viết chia sẻ mẹo dùng đặc sản Bình Định và kinh nghiệm chọn mua thực phẩm thủ công an toàn.";
+
+function isFacebookUrl(url: string) {
+  try {
+    const host = new URL(url).hostname.replace(/^(www|m)\./, "");
+    return host === "facebook.com" || host === "fb.watch";
+  } catch {
+    return false;
+  }
+}
 
 function resolveCanonicalUrl(slug: string, canonicalUrl?: string) {
   if (!canonicalUrl?.trim()) {
@@ -89,6 +102,41 @@ function getPortableTextComponents(postTitle: string) {
               sizes="(max-width: 768px) 100vw, 800px"
               className="object-contain relative z-10"
             />
+          </figure>
+        );
+      },
+      videoEmbed: ({ value }: { value?: PortableVideoValue }) => {
+        const url = value?.url?.trim();
+        if (!url) {
+          return null;
+        }
+        const caption = value?.caption?.trim();
+        if (!isFacebookUrl(url)) {
+          return (
+            <p className="text-slate-700 leading-relaxed mb-6 text-lg">
+              <a href={url} rel="noreferrer noopener" className="text-[#3a7851] hover:underline font-semibold">
+                {caption || "Xem video"}
+              </a>
+            </p>
+          );
+        }
+        // Reels are 9:16; the FB plugin player letterboxes landscape videos inside the same box.
+        const src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
+        return (
+          <figure className="my-8 mx-auto w-full max-w-[360px]">
+            <div className="relative w-full aspect-9/16 rounded-2xl overflow-hidden bg-slate-100 ring-1 ring-slate-100 shadow-sm">
+              <iframe
+                src={src}
+                title={caption || `Video trong bài ${postTitle}`}
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full border-0"
+              />
+            </div>
+            {caption && (
+              <figcaption className="mt-3 text-center text-sm text-slate-500">{caption}</figcaption>
+            )}
           </figure>
         );
       },
