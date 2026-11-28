@@ -11,7 +11,7 @@ import {
   getBlogPostSlugsService,
 } from "@/server/blog/service";
 import type { Metadata } from "next";
-import { BASE_OPEN_GRAPH, stripBrandSuffix } from "@/constants/seo";
+import { BASE_OPEN_GRAPH, SITE_NAME, stripBrandSuffix } from "@/constants/seo";
 import type { ReactNode } from "react";
 
 export const revalidate = 300;
@@ -303,9 +303,11 @@ export default async function BlogPostPage({ params }: Props) {
     inLanguage: "vi-VN",
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     url: postUrl,
-    author: post.authorName
-      ? { "@type": "Person", name: post.authorName }
-      : { "@type": "Organization", name: "Tré Bà Liên", url: baseUrl },
+    // The brand itself is the author unless a real person is set in Sanity.
+    author:
+      post.authorName && post.authorName !== SITE_NAME
+        ? { "@type": "Person", name: post.authorName }
+        : { "@type": "Organization", name: SITE_NAME, url: baseUrl },
     publisher: {
       "@type": "Organization",
       name: "Tré Bà Liên",
