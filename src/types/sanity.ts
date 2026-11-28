@@ -14,6 +14,7 @@ export interface SanityPost {
   _updatedAt?: string;
   authorName?: string;
   authorBio?: string;
+  related?: Pick<SanityPost, "_id" | "title" | "slug" | "mainImage">[];
   mainImage?: {
     alt?: string;
     asset: {
