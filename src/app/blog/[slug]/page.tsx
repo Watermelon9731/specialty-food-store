@@ -272,7 +272,7 @@ export async function generateMetadata({ params }: Props) {
         ? [
             {
               url: imageUrl,
-              alt: stripBrandSuffix(post.title),
+              alt: post.mainImage?.alt?.trim() || stripBrandSuffix(post.title),
             },
           ]
         : BASE_OPEN_GRAPH.images,
@@ -316,6 +316,15 @@ export default async function BlogPostPage({ params }: Props) {
     },
     keywords: post.metaKeywords?.length ? post.metaKeywords.join(", ") : undefined,
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Trang chủ", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Tin tức", item: `${baseUrl}${PATH.BLOG.ALL}` },
+      { "@type": "ListItem", position: 3, name: displayTitle, item: postUrl },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#f8f7f4] pb-24 text-slate-800">
@@ -323,7 +332,7 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         // CMS text: escape "<" so a title can't close the script tag
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([blogPostingSchema, breadcrumbSchema]).replace(/</g, "\\u003c"),
         }}
       />
       {/* ── HEADER BÀI VIẾT ── */}
@@ -364,7 +373,7 @@ export default async function BlogPostPage({ params }: Props) {
               fill
               sizes="(max-width: 768px) 100vw, 800px"
               priority
-              alt={displayTitle}
+              alt={post.mainImage.alt?.trim() || displayTitle}
               className="object-cover"
             />
           </div>

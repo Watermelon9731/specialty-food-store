@@ -52,6 +52,7 @@ const BLOG_DETAIL_QUERY = `
     "authorName": author->name,
     "authorBio": pt::text(author->bio),
     mainImage {
+      alt,
       asset->{
         _id,
         url
