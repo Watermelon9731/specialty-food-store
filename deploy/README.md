@@ -90,3 +90,14 @@ Repo > Settings > Secrets and variables > Actions:
 sudo journalctl -u trebinhdinh -f     # log Next.js
 sudo journalctl -u caddy -f           # log Caddy
 ```
+
+## Sanity Studio tại cms.trebinhdinh.com
+
+Studio build tĩnh từ repo `specialty-food-store-cms`, Caddy serve (block `cms.trebinhdinh.com` trong `deploy/Caddyfile`).
+Studio hosted `trebalien-cms.sanity.studio` vẫn chạy song song.
+
+1. Cloudflare DNS: `A cms -> IP VM`, **Proxied**. Origin cert mặc định của Cloudflare phủ `*.trebinhdinh.com`; nếu cert chỉ có `trebinhdinh.com, www` thì tạo lại cert có thêm `*.trebinhdinh.com`.
+2. VM (một lần): `sudo mkdir -p /opt/trebinhdinh/cms && sudo chown ubuntu:ubuntu /opt/trebinhdinh/cms`
+3. VM: `sudo cp Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy`
+4. Sanity CORS (đã làm 2026-11-28): `npx sanity cors add https://cms.trebinhdinh.com --credentials`
+5. Mỗi lần đổi schema, ở máy local trong repo cms: `yarn deploy:vm` (build + rsync tới `potato`, đổi host bằng `VM_SSH=...`). Nên chạy cả `yarn deploy` để Studio hosted cùng schema.
