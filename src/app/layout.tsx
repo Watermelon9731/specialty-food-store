@@ -6,6 +6,7 @@ import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ClientOverlays } from "@/components/layout/ClientOverlays";
+import { BASE_OPEN_GRAPH } from "@/constants/seo";
 
 const GA_MEASUREMENT_ID = "G-09RWKSY68P";
 
@@ -44,29 +45,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
-    title: "Tré Bà Liên | Đặc sản Tré Rơm Bình Định Chính Gốc",
-    description:
-      "Thưởng thức tinh hoa ẩm thực Xứ Nẫu với Tré rơm Bình Định làm thủ công. Không hàn the, không chất bảo quản. Giao hàng toàn quốc.",
-    url: "/",
-    siteName: "Tré Bà Liên",
-    locale: "vi_VN",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg", // TBD: needs a real preview image
-        width: 1200,
-        height: 630,
-        alt: "Tré Bà Liên - Đặc sản Bình Định",
-      },
-    ],
-  },
+  // Per-page title/description/url come from each page; scrapers fall back to
+  // <title>/<meta description>, and X falls back to og:* when twitter:* is absent.
+  openGraph: { ...BASE_OPEN_GRAPH, type: "website" },
   twitter: {
     card: "summary_large_image",
-    title: "Tré Bà Liên | Đặc sản Tré Rơm Bình Định Chính Gốc",
-    description:
-      "Thưởng thức tinh hoa ẩm thực Xứ Nẫu với Tré rơm Bình Định làm thủ công. Không hàn the, không chất bảo quản.",
-    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

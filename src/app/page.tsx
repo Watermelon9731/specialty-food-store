@@ -22,8 +22,21 @@ import {
 import { PATH, CONTACT_INFO } from "@/constants/path";
 import Image from "next/image";
 import ZaloIcon from "@/components/icons/ZaloIcon";
+import type { Metadata } from "next";
+import { BASE_OPEN_GRAPH } from "@/constants/seo";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  openGraph: {
+    ...BASE_OPEN_GRAPH,
+    type: "website",
+    title: "Tré Bà Liên | Đặc sản Tré Rơm Bình Định Chính Gốc",
+    description:
+      "Thưởng thức tinh hoa ẩm thực Xứ Nẫu với Tré rơm Bình Định làm thủ công. Không hàn the, không chất bảo quản. Giao hàng toàn quốc.",
+    url: "/",
+  },
+};
 
 export default async function Home() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com";
