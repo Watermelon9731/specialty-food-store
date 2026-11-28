@@ -114,9 +114,35 @@ const REVIEWS = [
   },
 ];
 
+// ─── Product JSON-LD (prices/weights from the variant lists above) ─────────────
+const IMG_BASE = "https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com";
+const productSchema = [
+  ...TRE_ROM.map((v) => ({ ...v, image: `${IMG_BASE}/tre-cay.jpg` })),
+  ...TRE_HU.map((v) => ({ ...v, image: `${IMG_BASE}/tre-hu.jpg` })),
+].map((v) => ({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: v.name,
+  description: `${v.name} (${v.weight}). Tré Bình Định làm thủ công, lên men tự nhiên bằng lá ổi, không hàn the, không chất bảo quản.`,
+  image: v.image,
+  brand: { "@type": "Brand", name: "Tré Bà Liên" },
+  offers: {
+    "@type": "Offer",
+    url: `${BASE_URL}${PATH.TRE}`,
+    priceCurrency: "VND",
+    price: v.price.replace(/\D/g, ""),
+    seller: { "@type": "Organization", name: "Tré Bà Liên" },
+  },
+}));
+
 export default function TrePage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#f8f7f4] text-slate-800 overflow-hidden selection:bg-emerald-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, "\\u003c") }}
+      />
       {/* ══════════════════════════════════════════════════
           1. HERO — Split editorial layout
       ══════════════════════════════════════════════════ */}
