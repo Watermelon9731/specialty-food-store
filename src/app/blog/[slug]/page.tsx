@@ -214,8 +214,41 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com";
+  const canonical = resolveCanonicalUrl(slug, post.canonicalUrl);
+  const postUrl = canonical.startsWith("http") ? canonical : `${baseUrl}${canonical}`;
+  const blogPostingSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.metaDescription || post.excerpt || BLOG_DETAIL_DESCRIPTION,
+    image: [post.mainImage?.asset?.url || `${baseUrl}/og-image.jpg`],
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt || post.publishedAt,
+    inLanguage: "vi-VN",
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+    url: postUrl,
+    author: post.authorName
+      ? { "@type": "Person", name: post.authorName }
+      : { "@type": "Organization", name: "Tré Bà Liên", url: baseUrl },
+    publisher: {
+      "@type": "Organization",
+      name: "Tré Bà Liên",
+      url: baseUrl,
+      logo: { "@type": "ImageObject", url: `${baseUrl}/apple-icon.png` },
+    },
+    keywords: post.metaKeywords?.length ? post.metaKeywords.join(", ") : undefined,
+  };
+
   return (
     <div className="min-h-screen bg-[#f8f7f4] pb-24 text-slate-800">
+      <script
+        type="application/ld+json"
+        // CMS text: escape "<" so a title can't close the script tag
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* ── HEADER BÀI VIẾT ── */}
       <section className="bg-white pt-32 pb-16 px-4 md:px-6 relative border-b border-slate-200">
         <div className="container mx-auto max-w-3xl relative z-10 text-center">

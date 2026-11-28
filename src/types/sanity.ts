@@ -12,6 +12,7 @@ export interface SanityPost {
   canonicalUrl?: string;
   noIndex?: boolean;
   _updatedAt?: string;
+  authorName?: string;
   mainImage?: {
     asset: {
       _ref: string;

@@ -48,6 +48,8 @@ const BLOG_DETAIL_QUERY = `
     metaKeywords,
     canonicalUrl,
     noIndex,
+    _updatedAt,
+    "authorName": author->name,
     mainImage {
       asset->{
         _id,
