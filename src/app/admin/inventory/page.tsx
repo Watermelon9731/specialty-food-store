@@ -348,6 +348,11 @@ export default function InventoryPage() {
                       placeholder="https://example.com/image.png"
                       className="h-10 rounded-xl"
                     />
+                    <WatermarkUpload
+                      onUploaded={(url) =>
+                        setForm((prev) => ({ ...prev, img: url }))
+                      }
+                    />
                   </FormField>
                   <FormField label="URL Các hình ảnh phụ (Mỗi dòng 1 link)">
                     <textarea
@@ -357,6 +362,15 @@ export default function InventoryPage() {
                       placeholder="https://example.com/image1.png&#10;https://example.com/image2.png"
                       rows={2}
                       className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-xs resize-none focus:outline-none focus:ring-1 focus:ring-ring"
+                    />
+                    <WatermarkUpload
+                      multiple
+                      onUploaded={(url) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          images: [...(prev.images ?? []), url],
+                        }))
+                      }
                     />
                   </FormField>
                 </div>
@@ -757,5 +771,47 @@ function FormField({
       </Label>
       {children}
     </div>
+  );
+}
+
+// Uploads through /api/admin/upload, which stamps the "Tré Bà Liên" watermark (T-018).
+function WatermarkUpload({
+  multiple,
+  onUploaded,
+}: {
+  multiple?: boolean;
+  onUploaded: (url: string) => void;
+}) {
+  const [status, setStatus] = useState<string | null>(null);
+
+  const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    for (const [i, file] of files.entries()) {
+      setStatus(`Đang upload ${i + 1}/${files.length}…`);
+      const body = new FormData();
+      body.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.url) {
+        setStatus(`Lỗi: ${json.error ?? res.statusText}`);
+        return;
+      }
+      onUploaded(json.url);
+    }
+    setStatus(files.length ? "Đã upload (có watermark)" : null);
+  };
+
+  return (
+    <label className="text-xs text-muted-foreground">
+      <input
+        type="file"
+        accept="image/*"
+        multiple={multiple}
+        onChange={handleChange}
+        className="text-xs file:mr-2 file:rounded-md file:border file:border-input file:bg-background file:px-2 file:py-1"
+      />
+      {status && <span className="block mt-1">{status}</span>}
+    </label>
   );
 }
