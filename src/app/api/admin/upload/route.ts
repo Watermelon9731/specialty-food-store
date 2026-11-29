@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { db } from "@/lib/db";
+import { client } from "@/sanity/client";
 import { verifyToken } from "@/lib/auth";
 import { TOKEN } from "@/constants/token";
 import { watermarkImage } from "@/server/watermark";
 
-const BUCKET = "tre-ba-lien";
 const MAX_BYTES = 15 * 1024 * 1024;
 
 // "Chả Thẻ (1).JPG" -> "cha-the-1"
@@ -39,16 +38,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "Ảnh tối đa 15MB" }, { status: 400 });
   }
 
+  // Sanity is the one image library for products and blog (T-018), so the photo can be
+  // reused in Studio without uploading again.
+  const writeToken = process.env.SANITY_WRITE_TOKEN;
+  if (!writeToken) {
+    console.error("SANITY_WRITE_TOKEN is not set");
+    return NextResponse.json({ success: false, error: "Server chưa cấu hình SANITY_WRITE_TOKEN" }, { status: 500 });
+  }
+
   try {
     const output = await watermarkImage(Buffer.from(await file.arrayBuffer()));
-    const path = `products/${slugFileName(file.name)}-${Date.now().toString(36)}.webp`;
-    const { error } = await db.storage.from(BUCKET).upload(path, output, {
-      contentType: "image/webp",
-      cacheControl: "31536000",
-    });
-    if (error) throw error;
-    const { data } = db.storage.from(BUCKET).getPublicUrl(path);
-    return NextResponse.json({ success: true, url: data.publicUrl });
+    const asset = await client
+      .withConfig({ token: writeToken, useCdn: false })
+      .assets.upload("image", output, {
+        filename: `${slugFileName(file.name)}.webp`,
+        contentType: "image/webp",
+      });
+    return NextResponse.json({ success: true, url: asset.url });
   } catch (error) {
     console.error("Image upload failed", error);
     return NextResponse.json({ success: false, error: "Upload thất bại" }, { status: 500 });
