@@ -1,6 +1,6 @@
 // Builds the two watermark layers (T-018, style B) from scripts/assets/logo-lockup.png:
 //   card   – the logo lockup on a white rounded card, 85% opaque (bottom-right corner)
-//   center – a white silhouette of the logo, 35% opaque with a soft shadow (middle of photo)
+//   center – a white silhouette of the logo, 35% opaque, flat (middle of photo)
 // Writes base64 for fe (src/server/watermark/watermark-png.ts) and PNG files for the
 // Studio (../specialty-food-store-cms/assets/). Run: node scripts/make-watermark.mjs
 import sharp from "sharp";
@@ -25,7 +25,7 @@ const mask = Buffer.from(
 const rounded = await sharp(LOGO).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
 const card = await withOpacity(rounded, 0.85);
 
-// center: alpha from darkness (dark logo parts become opaque white), then fade + shadow
+// center: alpha from darkness (dark logo parts become opaque white), then fade
 const raw = await sharp(LOGO).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 for (let i = 0; i < raw.data.length; i += 4) {
   const a = 255 - Math.min(raw.data[i], raw.data[i + 1], raw.data[i + 2]);
@@ -33,17 +33,7 @@ for (let i = 0; i < raw.data.length; i += 4) {
   raw.data[i + 3] = a > 40 ? a : 0;
 }
 const mark = await withOpacity(await sharp(raw.data, { raw: raw.info }).png().toBuffer(), 0.35);
-const shadow = await sharp(mark).negate({ alpha: false }).blur(2).toBuffer();
-const pad = 6;
-const center = await sharp({
-  create: { width: width + pad * 2, height: height + pad * 2, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
-})
-  .composite([
-    { input: shadow, left: pad, top: pad + 2 },
-    { input: mark, left: pad, top: pad },
-  ])
-  .png()
-  .toBuffer();
+const center = mark; // flat: no shadow, owner wanted it to sit in the photo, not float
 
 writeFileSync(
   "src/server/watermark/watermark-png.ts",
