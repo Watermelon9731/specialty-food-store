@@ -1,5 +1,5 @@
 // Builds the two watermark layers (T-018, style B) from scripts/assets/logo-lockup.png:
-//   card   – the logo lockup on a white rounded card, 85% opaque (bottom-right corner)
+//   card   – the logo lockup (tagline swapped for trebinhdinh.com) on a white rounded card, 85% opaque
 //   center – a white silhouette of the logo, 35% opaque, flat (middle of photo)
 // Writes base64 for fe (src/server/watermark/watermark-png.ts) and PNG files for the
 // Studio (../specialty-food-store-cms/assets/). Run: node scripts/make-watermark.mjs
@@ -17,12 +17,26 @@ async function withOpacity(input, opacity) {
 
 const { width, height } = await sharp(LOGO).metadata();
 
+// swap the tagline line ("TRÉ & CHẢ NEM BÌNH ĐỊNH", y≈66–96) for the web address
+const domain = Buffer.from(
+  `<svg width="${width}" height="${height}">
+    <rect x="128" y="64" width="${width - 128}" height="34" fill="#fff"/>
+    <text x="132" y="90" font-family="Helvetica Neue, Arial, sans-serif" font-size="22"
+      font-weight="600" letter-spacing="1.5" fill="#385c40">trebinhdinh.com</text>
+  </svg>`,
+);
+// the old tagline was wider than the new text: trim the empty right side of the card
+const CARD_WIDTH = 345;
+const lockup = await sharp(await sharp(LOGO).composite([{ input: domain }]).png().toBuffer())
+  .extract({ left: 0, top: 0, width: CARD_WIDTH, height })
+  .png()
+  .toBuffer();
 // card: round the corners, then fade
 const radius = Math.round(height * 0.12);
 const mask = Buffer.from(
-  `<svg width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="${radius}" fill="#fff"/></svg>`,
+  `<svg width="${CARD_WIDTH}" height="${height}"><rect width="${CARD_WIDTH}" height="${height}" rx="${radius}" fill="#fff"/></svg>`,
 );
-const rounded = await sharp(LOGO).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+const rounded = await sharp(lockup).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
 const card = await withOpacity(rounded, 0.85);
 
 // center: alpha from darkness (dark logo parts become opaque white), then fade

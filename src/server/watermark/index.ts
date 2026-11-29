@@ -10,7 +10,7 @@ const MAX_WIDTH = 2000;
 
 // Sizes are fractions of the image's shorter side, so portrait and landscape look alike.
 // Keep in sync with specialty-food-store-cms/watermark.ts.
-const CARD_RATIO = 0.375;
+const CARD_RATIO = 0.25;
 const CENTER_RATIO = 0.65;
 const MARGIN_RATIO = 0.02;
 
