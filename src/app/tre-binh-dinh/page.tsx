@@ -33,6 +33,7 @@ export const metadata = {
 const TRE_ROM = [
   {
     name: "Tré Rơm Truyền Thống",
+    slug: "tre-rom-binh-dinh",
     weight: "150g / 1 cây",
     price: "40.000 VNĐ",
     badge: "Đẹp mắt",
@@ -40,6 +41,7 @@ const TRE_ROM = [
   },
   {
     name: "Tré Rơm Combo",
+    slug: "combo-tre-rom-5-cay",
     weight: "1kg / 5 cây",
     price: "180.000 VNĐ",
     badge: "Tiết kiệm",
@@ -50,6 +52,7 @@ const TRE_ROM = [
 const TRE_HU = [
   {
     name: "Tré Hũ Tiện Lợi",
+    slug: "tre-hu-binh-dinh",
     weight: "500g / 1 hũ",
     price: "150.000 VNĐ",
     badge: "Bán chạy nhất",
@@ -57,6 +60,7 @@ const TRE_HU = [
   },
   {
     name: "Tré Hũ Combo",
+    slug: "combo-tre-hu-2-hu",
     weight: "1kg / 2 hũ",
     price: "280.000 VNĐ",
     badge: "Tiết kiệm",
@@ -129,7 +133,7 @@ const productSchema = [
   brand: { "@type": "Brand", name: "Tré Bà Liên" },
   offers: {
     "@type": "Offer",
-    url: `${BASE_URL}${PATH.TRE}`,
+    url: `${BASE_URL}${PATH.PRODUCTS.DETAIL(v.slug)}`,
     priceCurrency: "VND",
     price: v.price.replace(/\D/g, ""),
     seller: { "@type": "Organization", name: "Tré Bà Liên" },
@@ -712,7 +716,12 @@ export default function TrePage() {
                             <h4
                               className={`text-lg font-bold ${v.highlight ? "text-white" : "text-slate-900"}`}
                             >
-                              {v.name}
+                              <Link
+                                href={PATH.PRODUCTS.DETAIL(v.slug)}
+                                className="hover:underline"
+                              >
+                                {v.name}
+                              </Link>
                             </h4>
                             {v.badge && (
                               <span
@@ -793,7 +802,12 @@ export default function TrePage() {
                             <h4
                               className={`text-lg font-bold ${v.highlight ? "text-white" : "text-slate-900"}`}
                             >
-                              {v.name}
+                              <Link
+                                href={PATH.PRODUCTS.DETAIL(v.slug)}
+                                className="hover:underline"
+                              >
+                                {v.name}
+                              </Link>
                             </h4>
                             {v.badge && (
                               <span
