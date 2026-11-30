@@ -197,8 +197,8 @@ export async function middleware(req: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    url.pathname = pathname === "/" ? ADMIN_ROUTE : `${ADMIN_ROUTE}${pathname}`;
-    const response = NextResponse.rewrite(url);
+    // Rewrite sang /admin/* nằm ở next.config.ts (beforeFiles), không ở đây.
+    const response = NextResponse.next();
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     return response;
   }
@@ -245,6 +245,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Mọi page + API (host admin rewrite mọi path); bỏ asset tĩnh.
+  // Mọi page + API (host admin cần auth mọi path); bỏ asset tĩnh.
   matcher: ["/((?!_next/|.*\\..*).*)"],
 };
