@@ -37,7 +37,7 @@ function formatVND(amount: number) {
  */
 function buildOrderMessage(items: CartItem[], subtotal: number): string {
   const lines = [
-    "🛒 ĐƠN HÀNG MỚI — Tré Bà Liên",
+    "🛒 ĐƠN HÀNG MỚI - Tré Bà Liên",
     "━━━━━━━━━━━━━━━━━",
     "",
     ...items.map(
@@ -71,7 +71,7 @@ function buildFacebookOrderUrl(): string {
 
 /** mailto: link with pre-filled subject and body */
 function buildEmailOrderUrl(items: CartItem[], subtotal: number): string {
-  const subject = encodeURIComponent("Đơn hàng mới — Tré Bà Liên");
+  const subject = encodeURIComponent("Đơn hàng mới - Tré Bà Liên");
   const body = encodeURIComponent(buildOrderMessage(items, subtotal));
   return `mailto:${CONTACT_INFO.EMAIL}?subject=${subject}&body=${body}`;
 }

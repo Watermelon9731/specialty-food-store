@@ -88,7 +88,7 @@ export default async function CategoriesPage() {
             Danh mục sản phẩm
           </h1>
           <p className="text-emerald-200/80 text-lg max-w-xl">
-            Từ tré rơm, nem chả, chả ram đến mực khô Bình Định — tìm đúng món
+            Từ tré rơm, nem chả, chả ram đến mực khô Bình Định, tìm đúng món
             bạn cần theo từng danh mục.
           </p>
         </div>

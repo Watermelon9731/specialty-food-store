@@ -89,7 +89,7 @@ export function Footer() {
           </Link>
 
           <p className="text-emerald-100/70 text-sm max-[375px]:text-xs leading-relaxed max-w-xs">
-            Tré Bà Liên — tên gọi của sự kiên nhẫn. Tré rơm lên men tự nhiên,
+            Tré Bà Liên, tên gọi của sự kiên nhẫn. Tré rơm lên men tự nhiên,
             làm thủ công từ tâm huyết. Gìn giữ hương vị chính gốc của vùng đất
             Xứ Nẫu.
           </p>

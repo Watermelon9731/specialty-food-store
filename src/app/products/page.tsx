@@ -105,7 +105,7 @@ export default async function ProductsPage(props: {
             Tất cả sản phẩm
           </h1>
           <p className="text-emerald-200/80 text-lg max-[375px]:text-sm max-w-xl">
-            Khám phá đầy đủ bộ sưu tập đặc sản thủ công từ vùng đất Xứ Nẫu — tré
+            Khám phá đầy đủ bộ sưu tập đặc sản thủ công từ vùng đất Xứ Nẫu: tré
             rơm, mực khô, nem chả và gia vị truyền thống.
           </p>
         </div>
