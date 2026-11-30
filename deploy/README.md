@@ -64,7 +64,7 @@ sudo systemctl daemon-reload && sudo systemctl enable trebinhdinh
 4. SSL/TLS > Origin Server > Create Certificate (15 năm). Lưu vào VM:
    `/etc/caddy/cf-origin.pem`, `/etc/caddy/cf-origin.key` (owner `caddy`, chmod 600 cho key).
 5. `sudo cp Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy`
-6. (Thay rate-limit của `netlify.toml`) Security > WAF > Rate limiting rules: path chứa `/tin-tuc` hoặc `/blog`, ~120 req/phút/IP -> Block. Rate-limit trong `src/middleware.ts` vẫn chạy song song.
+6. (Thay rate-limit của `netlify.toml`) Security > WAF > Rate limiting rules: URI Path starts with `/tin-tuc` hoặc `/blog`, 60 req/10s/IP -> Block 10s (gói Free chỉ cho period 10s). Đừng hạ thấp: mỗi lần load `/tin-tuc` tốn ~8 request do `<Link>` prefetch RSC. Rate-limit trong `src/middleware.ts` vẫn chạy song song.
 
 ## 8. GitHub secrets
 Repo > Settings > Secrets and variables > Actions:
