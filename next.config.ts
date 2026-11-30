@@ -25,7 +25,19 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    // admin.<domain>/x → route nội bộ /admin/x (T-019). Ở đây chứ không ở middleware:
+    // NextResponse.rewrite bị coi là rewrite ngoài khi HOSTNAME=127.0.0.1 (proxy → 500).
+    // beforeFiles để "/" thắng trang chủ; bỏ api, _next, /admin* (middleware redirect) và file có dấu chấm.
+    const adminHost = [{ type: "host" as const, value: "admin\\..+" }];
+    const beforeFiles = [
+      { source: "/", has: adminHost, destination: "/admin" },
+      {
+        source: "/:path((?!api/|_next/|admin(?:/|$))[^.]+)",
+        has: adminHost,
+        destination: "/admin/:path",
+      },
+    ];
+    const afterFiles = [
       { source: "/san-pham", destination: "/products" },
       { source: "/san-pham/:slug", destination: "/products/:slug" },
       { source: "/danh-muc", destination: "/categories" },
@@ -36,6 +48,7 @@ const nextConfig: NextConfig = {
       { source: "/tin-tuc", destination: "/blog" },
       { source: "/tin-tuc/:slug", destination: "/blog/:slug" },
     ];
+    return { beforeFiles, afterFiles };
   },
   images: {
     remotePatterns: [
