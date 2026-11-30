@@ -67,7 +67,7 @@ export default function AdminPage() {
             </div>
             {renderIncreaseTrend(
               totalRevenue,
-              stats?.monthlyRevenue[0].revenue,
+              stats?.monthlyRevenue[0]?.revenue,
             )}
           </CardContent>
         </Card>
@@ -78,7 +78,7 @@ export default function AdminPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalOrders}</div>
-            {renderIncreaseTrend(totalOrders, stats?.monthlyRevenue[0].count)}
+            {renderIncreaseTrend(totalOrders, stats?.monthlyRevenue[0]?.count)}
           </CardContent>
         </Card>
         <Card>
