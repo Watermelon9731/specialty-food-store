@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, Star, MapPin, Check } from "lucide-react";
+import { ShoppingBag, MapPin, Check } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useState, useCallback } from "react";
 import Image from "next/image";
@@ -158,16 +158,6 @@ function ProductCard({
           </p>
         )}
 
-        {/* Rating row (decorative for now) */}
-        <div className="flex items-center gap-1 mb-3 max-[375px]:hidden">
-          {[1, 2, 3, 4, 5].map((s) => (
-            <Star
-              key={s}
-              className={`w-3.5 h-3.5 ${s <= 4 ? "text-amber-400 fill-amber-400" : "text-slate-200 fill-slate-200"}`}
-            />
-          ))}
-          <span className="text-slate-400 text-xs ml-1">(4.8)</span>
-        </div>
 
         {/* Price + unit */}
         <div className="mt-auto flex items-end justify-between gap-2">

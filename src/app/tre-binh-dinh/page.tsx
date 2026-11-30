@@ -42,7 +42,7 @@ const TRE_ROM = [
   {
     name: "Tré Rơm Combo",
     slug: "combo-tre-rom-5-cay",
-    weight: "1kg / 5 cây",
+    weight: "5 cây (~750g tré)",
     price: "180.000 VNĐ",
     badge: "Tiết kiệm",
     highlight: false,
@@ -55,7 +55,7 @@ const TRE_HU = [
     slug: "tre-hu-binh-dinh",
     weight: "500g / 1 hũ",
     price: "150.000 VNĐ",
-    badge: "Bán chạy nhất",
+    badge: "Ăn dần",
     highlight: true,
   },
   {
@@ -73,26 +73,26 @@ const PROCESS = [
   {
     num: "01",
     icon: <Search className="w-6 h-6" />,
-    title: "Tuyển Thịt",
-    desc: "Thịt heo nóng hổi từ lò mổ địa phương, chọn phần tai heo đúng chuẩn.",
+    title: "Chọn thịt",
+    desc: "Thịt heo và tai heo lấy ở lò mổ quen lúc sáng sớm.",
   },
   {
     num: "02",
     icon: <ChefHat className="w-6 h-6" />,
-    title: "Giã & Trộn",
-    desc: "Giã tay với sả, riềng, tỏi và mè rang. Hương vị thủ công.",
+    title: "Giã và trộn",
+    desc: "Giã tay, trộn sả, riềng, tỏi, mè rang, ớt và muối.",
   },
   {
     num: "03",
     icon: <Leaf className="w-6 h-6" />,
-    title: "Gói Lá & Ủ",
+    title: "Gói lá và ủ",
     desc: "Bọc nhiều lớp lá ổi non, lá chuối tươi. Buộc rơm, ủ lên men tự nhiên.",
   },
   {
     num: "04",
     icon: <Truck className="w-6 h-6" />,
-    title: "Đóng Gói & Giao",
-    desc: "Bảo quản lạnh. Giao nhanh toàn quốc.",
+    title: "Đóng gói và giao",
+    desc: "Đóng gói giữ lạnh, giao toàn quốc.",
   },
 ];
 
@@ -191,10 +191,10 @@ export default function TrePage() {
 
             <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-10 max-w-lg leading-relaxed">
               Lên men tự nhiên bằng{" "}
-              <strong className="text-slate-800">lá ổi, rơm rạ</strong>, không
-              hàn the, không chất bảo quản. Công thức tâm huyết giữ trọn vị chua
-              thanh, dai giòn đặc trưng của{" "}
-              <strong className="text-slate-800">miền Trung</strong>.
+              <strong className="text-slate-800">lá ổi non</strong>, buộc rơm,
+              không hàn the, không chất bảo quản. Tré chua dịu, dai giòn, thơm
+              mùi lá ổi, đúng vị{" "}
+              <strong className="text-slate-800">Bình Định</strong>.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-12">
@@ -225,9 +225,9 @@ export default function TrePage() {
             {/* Trust strip */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-slate-200/60 w-full">
               {[
-                { value: "100%", label: "Làm thủ công" },
+                { value: "20+ năm", label: "Làm tré" },
                 { value: "24–36h", label: "Lên men tự nhiên" },
-                { value: "0%", label: "Chất bảo quản" },
+                { value: "5–7 ngày", label: "Để nhiệt độ phòng" },
               ].map((s) => (
                 <div key={s.label}>
                   <p className="text-2xl font-bold text-[#3a7851]">{s.value}</p>
@@ -256,7 +256,7 @@ export default function TrePage() {
                     Tré Rơm Truyền Thống
                   </p>
                   <p className="text-emerald-200 text-sm mt-1">
-                    Chợ Huyện · Bình Định
+                    Quy Nhơn · Bình Định
                   </p>
                 </div>
               </div>
@@ -264,11 +264,11 @@ export default function TrePage() {
 
             {/* Floating ingredient chip */}
             <div className="absolute top-8 -right-4 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 flex items-center gap-3">
-              <div className="h-10 w-10 bg-emerald-100 rounded-xl flex items-center justify-center text-xl">
-                🌿
+              <div className="h-10 w-10 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-700">
+                <Leaf className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-bold text-slate-900 text-sm">Lá ổi tươi</p>
+                <p className="font-bold text-slate-900 text-sm">Lá ổi non</p>
                 <p className="text-slate-500 text-xs">Ủ lên men tự nhiên</p>
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function TrePage() {
             <div className="absolute -bottom-4 -left-6 w-[220px] h-[388px] bg-linear-to-br from-[#1a3d2b] to-[#2a5c3e] rounded-[1.5rem] shadow-xl overflow-hidden flex flex-col items-center justify-end pb-6 border-4 border-white">
               <Image
                 src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/tre-hu.jpg"
-                alt="Tré Hũ Hiện Đại"
+                alt="Tré hũ"
                 fill
                 sizes="(max-width: 768px) 100vw, 220px"
                 loading="lazy"
@@ -286,7 +286,7 @@ export default function TrePage() {
               <div className="text-center absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
                 <div className="bg-black/40 p-4 rounded-2xl w-[180px] mx-auto">
                   <p className="text-white font-bold text-md drop-shadow">
-                    Tré Hũ Hiện Đại
+                    Tré hũ
                   </p>
                   <p className="text-emerald-200 text-sm mt-1">
                     Tiện lợi · Dễ bảo quản
@@ -295,19 +295,6 @@ export default function TrePage() {
               </div>
             </div>
 
-            {/* Stars badge */}
-            <div className="absolute top-1/3 -left-10 bg-white rounded-2xl px-4 py-3 shadow-xl border border-slate-100">
-              <div className="flex gap-0.5 mb-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-3.5 h-3.5 fill-amber-400 text-amber-400"
-                  />
-                ))}
-              </div>
-              <p className="text-slate-800 font-bold text-sm">4.9 / 5</p>
-              <p className="text-slate-400 text-xs">200+ đánh giá</p>
-            </div>
           </div>
         </div>
       </section>
@@ -333,7 +320,7 @@ export default function TrePage() {
                     className="object-cover rounded-2xl"
                   />
                   <p className="text-amber-800 font-semibold text-sm mt-4 px-4">
-                    Lá ổi · Rơm rạ · Tré cuộn tay
+                    Lá ổi · Buộc rơm · Gói tay
                   </p>
                 </div>
               </div>
@@ -345,7 +332,7 @@ export default function TrePage() {
                 <p className="font-bold text-base leading-tight">
                   Bình Định · Xứ Nẫu
                 </p>
-                <p className="text-emerald-300 text-xs mt-1">Từ thế kỷ 19</p>
+                <p className="text-emerald-300 text-xs mt-1">Món quê lâu đời</p>
               </div>
             </div>
 
@@ -356,31 +343,29 @@ export default function TrePage() {
                 Tré là gì?
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-6">
-                Tinh hoa lên men
+                Món lên men quen thuộc
                 <br />
                 <span className="text-[#3a7851]">của người Bình Định.</span>
               </h2>
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   <strong className="text-slate-800">Tré</strong> là món ăn lên
-                  men truyền thống gắn liền với vùng đất Bình Định từ hàng thế
-                  kỷ nay. Khác với nem chua miền Bắc hay miền Nam, tré được gói
-                  bằng{" "}
-                  <strong className="text-slate-800">nhiều lớp lá ổi</strong>.
-                  Lá non chứa tanin tự nhiên giúp tạo vị chát chua đặc trưng
-                  không thể nhầm lẫn.
+                  men lâu đời của Bình Định. Khác với nem chua, tré được bọc{" "}
+                  <strong className="text-slate-800">nhiều lớp lá ổi non</strong>
+                  {" "}rồi lá chuối, buộc rơm. Lá ổi cho tré vị chát nhẹ và mùi
+                  thơm riêng.
                 </p>
                 <p>
-                  Nguyên liệu chính là tai heo, bì heo, thái sợi rồi trộn với{" "}
+                  Nguyên liệu chính là thịt heo và tai heo, thái sợi rồi trộn với{" "}
                   <strong className="text-slate-800">
                     sả, riềng, tỏi, mè rang, ớt và muối
                   </strong>
-                  . Hỗn hợp được gói chặt, buộc rơm, ủ lên men 24-36 tiếng.
+                  . Hỗn hợp được gói chặt, buộc rơm, ủ lên men 24–36 tiếng.
                 </p>
                 <p>
-                  Kết quả là một loại thực phẩm lên men có vị{" "}
+                  Tré ủ xong có vị{" "}
                   <strong className="text-slate-800">
-                    chua dịu, thơm lá ổi, giòn dai quyến rũ
+                    chua dịu, thơm lá ổi, giòn dai
                   </strong>
                   . Ăn kèm bánh tráng, rau sống, hoặc nhâm nhi cùng ly rượu đế
                   giải lao.
@@ -391,7 +376,7 @@ export default function TrePage() {
                   "Lên men tự nhiên",
                   "Không hàn the",
                   "Không màu nhân tạo",
-                  "Làm thủ công mỗi mẻ",
+                  "Gói tay từng cây",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -437,14 +422,14 @@ export default function TrePage() {
                 <div className="flex items-center gap-2 mb-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-900" />
                   <span className="font-bold text-3xl text-emerald-900">
-                    ❤️
+                    20+
                   </span>
                   <div className="flex flex-col">
                     <p className="text-emerald-900 font-semibold">
-                      Từ tâm huyết
+                      năm làm tré
                     </p>
                     <p className="text-emerald-900 text-xs mt-1">
-                      Chợ Huyện · Bình Định
+                      Quy Nhơn · Bình Định
                     </p>
                   </div>
                 </div>
@@ -464,14 +449,13 @@ export default function TrePage() {
               </h2>
               <div className="space-y-5 text-emerald-50/80 text-base leading-relaxed">
                 <p>
-                  Làm tré không khó, nhưng để giữ được vị ngon truyền thống thì
-                  cần{" "}
+                  Làm tré không khó, cái khó là mẻ nào cũng phải{" "}
                   <strong className="text-white">
-                    sự cẩn trọng trong từng chi tiết nhỏ
+                    đúng một vị như nhau
                   </strong>
-                  . Đôi tay hàng chục năm tuổi nghề của bà khắt khe từ bước chọn
-                  nguyên liệu tươi sạch nhất, đến việc nhào trộn, gói ghém bằng
-                  cả tấm lòng chân thật để trao gửi hương vị quê nhà trọn vẹn.
+                  . Bà Liên làm tré hơn 20 năm. Thịt lấy ở lò mổ quen mỗi sáng,
+                  giã tay, gói lá ổi rồi buộc rơm. Mẻ nào bà cũng nếm trước khi
+                  gói.
                 </p>
                 <p>
                   Vị chua thanh của tré đến từ quá trình lên men lá ổi tự nhiên.
@@ -482,10 +466,9 @@ export default function TrePage() {
                   .
                 </p>
                 <p>
-                  Đây là hương vị quê nhà được chúng tôi giữ gìn bằng cách làm
-                  thủ công mỗi ngày, như một{" "}
+                  Nhà làm tay mỗi ngày, mẻ nhỏ, để{" "}
                   <strong className="text-white">
-                    lời hứa về chất lượng ổn định cho từng mẻ
+                    tré gửi đi lúc nào cũng tươi
                   </strong>
                   .
                 </p>
@@ -515,10 +498,10 @@ export default function TrePage() {
               Quy trình
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              4 bước · 1 cam kết
+              4 bước làm tré
             </h2>
             <p className="text-slate-500 text-lg">
-              Minh bạch từ bếp đến bàn ăn của bạn.
+              Từ lò mổ sáng sớm đến tay bạn.
             </p>
           </div>
           <div className="relative grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4">
@@ -559,38 +542,33 @@ export default function TrePage() {
                 Nguyên liệu
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-6">
-                Đơn giản, nhưng
+                Ít nguyên liệu,
                 <br />
-                <span className="text-[#3a7851]">không thể thay thế.</span>
+                <span className="text-[#3a7851]">nhưng phải tươi.</span>
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Không có gì bí ẩn. Chất lượng tré đến từ sự tươi ngon của từng
-                nguyên liệu và sự tỉ mỉ của đôi bàn tay làm ra nó.
+                Tré ngon hay không nằm ở thịt tươi trong ngày và tay giã đều.
+                Không có bí quyết gì khác.
               </p>
               <div className="space-y-4">
                 {[
                   {
-                    emoji: "🥩",
-                    name: "Tai heo tươi",
-                    note: "Lấy từ lò mổ địa phương",
+                    name: "Thịt heo, tai heo",
+                    note: "Lấy ở lò mổ quen mỗi sáng",
                   },
                   {
-                    emoji: "🌿",
                     name: "Lá ổi non",
-                    note: "Thu hái buổi sáng, tạo vị chát chua đặc trưng",
+                    note: "Bọc trong cùng, cho vị chát nhẹ và mùi thơm",
                   },
                   {
-                    emoji: "🌾",
-                    name: "Rơm rạ sạch",
-                    note: "Buộc gói, giữ ẩm trong khi lên men",
+                    name: "Lá chuối, rơm",
+                    note: "Bọc ngoài và buộc chặt khi ủ",
                   },
                   {
-                    emoji: "🧄",
                     name: "Sả · Riềng · Tỏi",
-                    note: "Gia vị tươi, không bột, không chiết xuất",
+                    note: "Mua sáng dùng sáng, không dùng bột",
                   },
                   {
-                    emoji: "🌶️",
                     name: "Ớt và mè rang",
                     note: "Tạo vị cay nhẹ, thơm hạt mè",
                   },
@@ -599,7 +577,6 @@ export default function TrePage() {
                     key={ing.name}
                     className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-colors"
                   >
-                    <span className="text-2xl">{ing.emoji}</span>
                     <div>
                       <p className="font-semibold text-slate-900 text-sm">
                         {ing.name}
@@ -619,19 +596,19 @@ export default function TrePage() {
                 {
                   icon: <ShieldCheck className="h-6 w-6" />,
                   title: "Không hàn the",
-                  desc: "Tuyệt đối không sử dụng hàn the hay chất tạo dai nhân tạo. Sự giòn dai đến hoàn toàn từ quy trình chế biến đúng kỹ thuật.",
+                  desc: "Không dùng hàn the hay chất tạo dai. Tré giòn dai nhờ thịt tươi và giã tay.",
                   color: "emerald",
                 },
                 {
                   icon: <Leaf className="h-6 w-6" />,
                   title: "Không chất bảo quản",
-                  desc: "Lên men tự nhiên giúp tré giữ được 5–7 ngày ở nhiệt độ phòng và lên đến 30 ngày khi bảo quản lạnh, nói không với phụ gia.",
+                  desc: "Tré rơm giữ được 5–7 ngày ở nhiệt độ phòng. Tré hũ 5–10 ngày ngăn mát, đến 30 ngày khi cấp đông.",
                   color: "teal",
                 },
                 {
                   icon: <PackageCheck className="h-6 w-6" />,
                   title: "Đóng gói cẩn thận",
-                  desc: "Đóng gói cẩn thận giúp giữ tré tươi ngon trong quá trình vận chuyển.",
+                  desc: "Gói kín, giữ lạnh khi gửi xa để tré không bị chua quá.",
                   color: "emerald",
                 },
               ].map((card) => (
@@ -671,8 +648,7 @@ export default function TrePage() {
               Hai kiểu đóng gói, cùng một hương vị
             </h2>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-              Dù gói rơm truyền thống hay hũ nhựa tiện lợi, tré đều được làm từ
-              cùng một cách làm thủ công.
+              Tré rơm và tré hũ làm cùng một mẻ, chỉ khác cách đóng gói.
             </p>
           </div>
 
@@ -680,19 +656,17 @@ export default function TrePage() {
             {/* ── Category 1: Tré Rơm ── */}
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-3xl">🌾</span>
                 <h3 className="text-2xl font-bold text-slate-900">Tré Rơm</h3>
               </div>
               <p className="text-slate-500 text-sm mb-4 leading-relaxed">
-                Gói bằng lá ổi, buộc rơm truyền thống. Đẹp mắt, sang trọng, lý
-                tưởng làm{" "}
+                Bọc lá ổi, lá chuối, buộc rơm kiểu truyền thống. Hợp làm{" "}
                 <strong className="text-slate-700">quà biếu tặng</strong>.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {[
-                  "🎁 Quà biếu sang trọng",
-                  "🌿 Lá ổi & rơm rạ",
-                  "📸 Đẹp mắt trình bày",
+                  "Hợp làm quà",
+                  "Lá ổi, lá chuối, rơm",
+                  "Để 5–7 ngày",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -710,7 +684,6 @@ export default function TrePage() {
                   >
                     <div className="p-6">
                       <div className="flex items-start gap-4 mb-4">
-                        <div className="text-4xl shrink-0">🌾</div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             <h4
@@ -766,19 +739,18 @@ export default function TrePage() {
             {/* ── Category 2: Tré Hũ ── */}
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-3xl">🫙</span>
                 <h3 className="text-2xl font-bold text-slate-900">Tré Hũ</h3>
               </div>
               <p className="text-slate-500 text-sm mb-4 leading-relaxed">
                 Đóng hũ nhựa kín,{" "}
                 <strong className="text-slate-700">bảo quản lâu hơn</strong>, dễ
-                vận chuyển, tiện dùng nhiều lần, phù hợp ăn dần và ship xa.
+                vận chuyển, hợp ăn dần và gửi đi xa.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {[
-                  "📦 Dễ vận chuyển",
-                  "❄️ Bảo quản lâu",
-                  "🔄 Dùng nhiều lần",
+                  "Dễ gửi xa",
+                  "Cấp đông 30 ngày",
+                  "Ăn dần",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -796,7 +768,6 @@ export default function TrePage() {
                   >
                     <div className="p-6">
                       <div className="flex items-start gap-4 mb-4">
-                        <div className="text-4xl shrink-0">🫙</div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             <h4
@@ -870,7 +841,7 @@ export default function TrePage() {
               Khách hàng nói gì
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-              Tin tưởng từ hàng trăm khách hàng
+              Khách đã đặt nói gì
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -923,36 +894,30 @@ export default function TrePage() {
           <div className="grid sm:grid-cols-3 md:grid-cols-5 gap-5">
             {[
               {
-                emoji: "🫓",
                 title: "Với bánh tráng",
                 desc: "Cuộn cùng rau sống và nước mắm tỏi ớt chua ngọt.",
               },
               {
-                emoji: "🥢",
                 title: "Với chả và nem chua",
                 desc: "Trộn cùng chả, nem chua, rau sống và nước mắm chua ngọt.",
               },
               {
-                emoji: "🥬",
                 title: "Với rau sống",
                 desc: "Chuối chát, khế, dưa leo, rau thơm đi cùng rất hợp.",
               },
               {
-                emoji: "🍶",
                 title: "Nhâm nhi giải lao",
-                desc: "Ăn kèm rượu đế Bình Định, cách thưởng thức truyền thống.",
+                desc: "Ăn kèm rượu đế Bình Định, kiểu nhậu quen của người quê.",
               },
               {
-                emoji: "🎁",
                 title: "Làm quà biếu",
-                desc: "Hút chân không tiện gửi, đóng hộp quà theo yêu cầu.",
+                desc: "Gói kín tiện gửi, đóng hộp quà khi khách cần.",
               },
             ].map((item) => (
               <div
                 key={item.title}
                 className="bg-white rounded-2xl p-6 border border-emerald-100 text-center hover:shadow-md transition-shadow"
               >
-                <div className="text-4xl mb-3">{item.emoji}</div>
                 <h3 className="font-bold text-slate-900 text-sm mb-1">
                   {item.title}
                 </h3>
@@ -979,12 +944,12 @@ export default function TrePage() {
                 Đặt mua ngay hôm nay
               </p>
               <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
-                Gói trọn vị quê,
-                <br className="hidden md:block" /> gửi người trân quý.
+                Gửi món quê
+                <br className="hidden md:block" /> cho người ở xa.
               </h2>
               <p className="text-emerald-200 text-lg font-light mb-10 max-w-xl mx-auto leading-relaxed">
-                Món quà biếu tặng ý nghĩa hay bữa ăn gia đình ấm áp, tré rơm
-                Bình Định sẽ thay bạn nói lên tấm lòng.
+                Làm quà biếu hay ăn trong nhà đều được. Nhắn Zalo, mình gói tré
+                và gửi đi toàn quốc.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

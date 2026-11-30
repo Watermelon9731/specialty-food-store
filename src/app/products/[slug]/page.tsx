@@ -271,19 +271,16 @@ export default async function ProductDetailPage({
 
             {isMarketPrice && (
               <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 mb-8 flex items-start gap-3">
-                <span className="text-xl">💡</span>
                 <p className="text-sm text-amber-800 leading-relaxed font-medium">
-                  Sản phẩm này đang được bán theo thời giá. Xin vui lòng liên hệ
-                  trực tiếp để có giá tốt nhất. Chúng tôi cam kết hải sản tươi
-                  mới mỗi ngày, không bán hàng cấp đông dài ngày nhằm đảm bảo
-                  chất lượng tuyệt đối cho bữa ăn của bạn!
+                  Món này bán theo thời giá, đổi theo từng đợt hàng. Nhắn Zalo
+                  để mình báo giá mới nhất.
                 </p>
               </div>
             )}
 
             <p className="text-slate-600 text-base max-[375px]:text-sm md:text-lg leading-relaxed mb-8 max-[375px]:mb-6 md:mb-10 w-full md:w-[90%]">
               {sanitizeProductDescription(product.description) ||
-                "Đặc sản mang đậm hương vị truyền thống Xứ Nẫu, được chế tác từ công thức lâu năm của nghệ nhân với sự tỉ mỉ trong từng công đoạn."}
+                "Đặc sản Bình Định làm tay ở bếp nhà Tré Bà Liên, Quy Nhơn."}
             </p>
 
             {/* Quick Specs */}

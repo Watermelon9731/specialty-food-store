@@ -43,11 +43,10 @@ export default function ContactPage() {
             Liên hệ
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Hỏi đáp tận tâm
+            Hỏi gì cũng được
           </h1>
           <p className="text-emerald-200/80 text-lg max-w-xl">
-            Chúng tôi luôn sẵn sàng tư vấn, giải đáp mọi thắc mắc về sản phẩm và
-            đơn hàng của bạn.
+            Cần tư vấn món, hỏi đơn hàng hay đặt số lượng lớn, cứ nhắn cho mình.
           </p>
         </div>
       </div>
@@ -61,14 +60,13 @@ export default function ContactPage() {
               Thông tin liên hệ
             </Badge>
             <h2 className="text-3xl font-bold text-slate-900 mb-4 leading-tight">
-              Chúng tôi ở đây
+              Liên hệ
               <br />
-              để giúp bạn.
+              với mình.
             </h2>
             <p className="text-slate-500 text-lg leading-relaxed">
-              Đừng ngại liên hệ nếu bạn cần tư vấn chọn sản phẩm, muốn đặt số
-              lượng lớn, hoặc chỉ đơn giản là muốn hỏi thêm về nguồn gốc từng
-              thứ chúng tôi làm.
+              Nhắn Zalo là nhanh nhất. Hỏi chọn món, đặt số lượng lớn hay hỏi
+              cách làm từng món, mình đều trả lời.
             </p>
           </div>
 
@@ -160,7 +158,7 @@ export default function ContactPage() {
                 Đã nhận được!
               </h3>
               <p className="text-slate-500 max-w-xs leading-relaxed">
-                Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi trong vòng 24 giờ.
+                Cảm ơn bạn. Mình sẽ trả lời trong vòng 24 giờ.
               </p>
               <Button
                 onClick={() => setSent(false)}
@@ -177,7 +175,7 @@ export default function ContactPage() {
                   Gửi tin nhắn
                 </h3>
                 <p className="text-slate-500 text-sm">
-                  Điền vào form bên dưới, chúng tôi sẽ liên hệ sớm nhất có thể.
+                  Điền form bên dưới, mình sẽ liên hệ lại sớm.
                 </p>
               </div>
 

@@ -7,10 +7,10 @@
 ## 1. Về thương hiệu
 
 - **Tên:** Tré Bà Liên
-- **Sản phẩm:** Tré rơm, chả ram tôm đất, nem chả, mực khô, mực một nắng — đặc sản Bình Định làm thủ công, không chất bảo quản.
-- **Địa chỉ:** TP. Quy Nhơn, Bình Định
-- **Điểm khác biệt:** Hơn 30 năm giữ nghề thủ công, nguyên liệu địa phương, không công nghiệp hóa.
-- **Tone of voice:** Gần gũi, chân thật, tự hào về quê hương — như người trong nhà kể chuyện, không quảng cáo hoa mỹ.
+- **Sản phẩm:** Tré rơm, tré hũ, chả ram tôm đất, nem chả, mực khô, mực một nắng: đặc sản Bình Định làm thủ công, không chất bảo quản.
+- **Địa chỉ:** Bếp ở TP. Quy Nhơn, Bình Định (không ghi Phù Cát / Chợ Huyện làm địa chỉ bếp; Chợ Huyện là quê nghề nem ở Tuy Phước)
+- **Điểm khác biệt:** Hơn 20 năm làm tré thủ công (owner xác nhận 28/11/2026), nguyên liệu địa phương, không công nghiệp hóa.
+- **Tone of voice:** Gần gũi, chân thật, tự hào về quê hương, như người trong nhà kể chuyện, không quảng cáo hoa mỹ.
 
 ---
 
@@ -35,7 +35,7 @@
 **✅ Nên:**
 - Viết như đang giải thích cho người thân chưa biết về món ăn
 - Dùng từ địa phương quen thuộc: "xứ Nẫu", "Bình Định", "tré rơm", "chả ram"
-- Ví dụ cụ thể, hình ảnh gợi vị giác: "giòn rụm", "chua dịu", "thơm mùi lá chuối"
+- Ví dụ cụ thể, hình ảnh gợi vị giác: "giòn rụm", "chua dịu", "thơm mùi lá ổi"
 - Đặt câu hỏi ngắn để dẫn dắt: "Vậy tré rơm ăn với gì thì ngon nhất?"
 
 **❌ Không nên:**
@@ -43,6 +43,16 @@
 - Copy nội dung từ website khác
 - Nhồi keyword: không lặp keyword chính quá 1 lần trong mỗi đoạn 100 từ
 - Dùng câu dài lê thê quá 3 dòng liên tiếp
+- Dùng dấu gạch dài (—) trong bài: đọc như văn AI viết. Dùng phẩy, chấm, hai chấm.
+- Văn mẫu sáo rỗng: "giữ trọn", "tinh túy", "tinh hoa", "linh hồn của món ăn", "chinh phục trái tim", "kích thích vị giác", "nổ tung trong khoang miệng", "tầng hương vị", "Hãy cùng … khám phá", "trải nghiệm ẩm thực trọn vẹn", "Thử một lần, nhớ mãi mãi". Thay bằng chi tiết cụ thể (gram, ngày, nguyên liệu, cách ăn).
+- Mở bài hoài niệm chung chung ("ký ức tuổi thơ", "bồi hồi"): vào thẳng câu hỏi người đọc cần.
+- Heading viết hoa mọi chữ kiểu tiếng Anh ("Cách Làm Chả Ram"). Chỉ viết hoa chữ đầu và tên riêng ("Cách làm chả ram", "Nem Chợ Huyện").
+- Emoji (🛒 👉 ❤️) và dấu "!" trong bài.
+- Claim không kiểm chứng được: số đánh giá, "bán chạy nhất", "số 1", "an toàn tuyệt đối", tuổi nghề khác 20 năm.
+
+**Dữ kiện chuẩn (dùng đúng, không tự thêm):**
+- Tré: thịt heo + tai heo, sả, riềng, tỏi, mè rang, ớt, muối. Tré rơm bọc lá ổi non, lá chuối, buộc rơm, ủ 24–36 tiếng; 150g tré/cây; 5–7 ngày nhiệt độ phòng. Tré hũ 500g, lót lá ổi, 5–10 ngày ngăn mát, 30 ngày cấp đông.
+- Xưng hô trong bài: "Tré Bà Liên" hoặc "mình"; lời bà Liên dùng "tôi".
 
 ---
 
@@ -67,7 +77,7 @@ Alt text: ...
 
 [H2 — Mục cuối: CTA]
 [50–80 từ dẫn về trang mua hàng]
-Ví dụ: "Nếu bạn đang tìm mua tré rơm Bình Định chính gốc, không chất bảo quản, ship toàn quốc — [xem ngay tại đây](/san-pham)."
+Ví dụ: "Nếu bạn đang tìm mua tré rơm Bình Định chính gốc, không chất bảo quản, ship toàn quốc, [xem ngay tại đây](/san-pham)."
 
 [ẢNH cuối: cận cảnh sản phẩm]
 Alt text: ...
@@ -90,9 +100,9 @@ Alt text: ...
 
 ## 6. Ví dụ đoạn intro đúng chuẩn
 
-> **Bài 1 — "Tré Bình Định ăn với gì?"**
+> **Bài 1: "Tré Bình Định ăn với gì?"**
 >
-> Tré rơm Bình Định vừa mở gói ra đã thơm mùi lá chuối, nhìn vào thấy màu đỏ au của tai heo, vị chua dịu kích thích vị giác ngay từ miếng đầu tiên. Nhưng nếu bạn mới lần đầu thưởng thức, có thể sẽ lúng túng: **tré Bình Định ăn với gì thì ngon nhất?** Bài viết này tổng hợp 7 cách kết hợp phổ biến nhất — từ truyền thống đến biến tấu — để bữa ăn với tré rơm thêm tròn vị.
+> Tré rơm Bình Định vừa mở lá ra đã thơm mùi lá ổi, thịt và tai heo hồng đỏ, ăn vào chua dịu. Nhưng nếu bạn mới ăn lần đầu, có thể sẽ lúng túng: **tré Bình Định ăn với gì thì ngon nhất?** Dưới đây là 7 cách ăn người Bình Định hay dùng, từ cuốn bánh tráng đến làm nhân bánh xèo.
 
 ---
 

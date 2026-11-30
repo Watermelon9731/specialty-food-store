@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCategoriesService } from "@/server/categories/service";
-import { ArrowRight, Fish, ChefHat, Beef, Leaf, Package2 } from "lucide-react";
+import { ArrowRight, Fish, ChefHat, Beef, Leaf, Package2, ShoppingBasket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PATH } from "@/constants/path";
 import Image from "next/image";
@@ -88,8 +88,7 @@ export default async function CategoriesPage() {
             Danh mục sản phẩm
           </h1>
           <p className="text-emerald-200/80 text-lg max-w-xl">
-            Từ tré rơm, nem chả, chả ram đến mực khô Bình Định, tìm đúng món
-            bạn cần theo từng danh mục.
+            Tré, nem chả, chả ram và mực Bình Định, xếp theo từng nhóm.
           </p>
         </div>
       </div>
@@ -192,7 +191,7 @@ export default async function CategoriesPage() {
             >
               <div className="aspect-4/3 flex items-center justify-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[20px_20px]" />
-                <p className="text-5xl relative z-10">🛒</p>
+                <ShoppingBasket className="w-12 h-12 text-emerald-200/70 relative z-10" />
               </div>
               <div className="flex items-center justify-between p-5">
                 <div>
