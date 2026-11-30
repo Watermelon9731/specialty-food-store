@@ -7,7 +7,7 @@ import { TOKEN } from "@/constants/token";
 const BLOG_RATE_WINDOW_MS = 60_000;
 const BLOG_RATE_MAX_REQUESTS = 120;
 const BLOG_BURST_WINDOW_MS = 10_000;
-const BLOG_BURST_MAX_REQUESTS = 30;
+const BLOG_BURST_MAX_REQUESTS = 60; // khớp Cloudflare rule (60/10s); 1 lượt load /tin-tuc ≈ 8 req do Link prefetch
 const BLOG_BLOCK_MS = 60_000;
 const BLOG_CACHE_HEADER = "public, s-maxage=300, stale-while-revalidate=3600";
 const RATE_LIMIT_TTL_MS = 10 * 60_000;
