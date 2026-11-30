@@ -82,6 +82,9 @@ export const createProduct = async (data: ProductInput) => {
   const { data: product, error } = await db
     .from("Product")
     .insert({
+      // DB has no defaults for id/updatedAt (tables came from Prisma)
+      id: crypto.randomUUID(),
+      updatedAt: new Date().toISOString(),
       ...productData,
       stockQuantity: productData.stockQuantity ?? 0,
       shelfLifeDays: productData.shelfLifeDays ?? 0,
