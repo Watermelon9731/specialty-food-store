@@ -130,44 +130,82 @@ function evaluateBlogRateLimit(fingerprint: string, now: number) {
   };
 }
 
+const ADMIN_HOST_PREFIX = "admin.";
+
+// Ghi dữ liệu admin: mọi /api/admin/* và các method ghi của products/categories.
+function isAdminApi(req: NextRequest, pathname: string) {
+  if (pathname === "/api/admin" || pathname.startsWith("/api/admin/")) {
+    return true;
+  }
+  const isWrite = req.method !== "GET" && req.method !== "HEAD";
+  return (
+    isWrite && (pathname === "/api/products" || pathname === "/api/categories")
+  );
+}
+
+async function hasAdminSession(token: string | undefined) {
+  if (!token) return false;
+  const payload = await verifyToken(token); // null khi token sai/hết hạn
+  return Boolean(payload?.admin);
+}
+
 export async function middleware(req: NextRequest) {
   const adminToken = req.cookies.get(TOKEN.ADMIN)?.value;
 
   const url = req.nextUrl.clone();
-  const isAdminPath = url.pathname.startsWith(PATH.ADMIN.DASHBOARD);
-  const isLoginPath = url.pathname === PATH.ADMIN.LOGIN;
-  const isPublicBlogPath = isBlogPath(url.pathname);
+  const { pathname, search } = url;
+  const host = req.headers.get("host") ?? url.host;
+  const proto =
+    req.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+  const isAdminHost = host.startsWith(ADMIN_HOST_PREFIX);
+  const isAdminPath =
+    pathname === PATH.ADMIN.DASHBOARD || pathname.startsWith("/admin/");
+  const isLoginPath = pathname === PATH.ADMIN.LOGIN;
+  const isPublicBlogPath = isBlogPath(pathname);
 
-  // Protect all /admin routes except the login page
-  if (isAdminPath && !isLoginPath) {
-    if (!adminToken) {
-      url.pathname = PATH.ADMIN.LOGIN;
-      return NextResponse.redirect(url);
+  if (isAdminApi(req, pathname)) {
+    if (!(await hasAdminSession(adminToken))) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
-
-    try {
-      const payload = await verifyToken(adminToken);
-      if (!payload || !payload.admin) {
-        url.pathname = PATH.ADMIN.LOGIN;
-        return NextResponse.redirect(url);
-      }
-    } catch {
-      url.pathname = PATH.ADMIN.LOGIN;
-      return NextResponse.redirect(url);
-    }
+    return NextResponse.next();
   }
 
-  // Redirect away from login page if already authenticated
-  if (isLoginPath && adminToken) {
-    try {
-      const payload = await verifyToken(adminToken);
-      if (payload && payload.admin) {
-        url.pathname = PATH.ADMIN.DASHBOARD;
-        return NextResponse.redirect(url);
-      }
-    } catch {
-      // Token invalid, let them through to login
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.next();
+  }
+
+  // Admin chỉ chạy trên admin.<domain> (T-019). Cookie _at là host-only của host admin.
+  if (isAdminPath && !isAdminHost) {
+    return NextResponse.redirect(
+      `${proto}://${ADMIN_HOST_PREFIX}${host}${pathname}${search}`,
+    );
+  }
+
+  if (isAdminHost && !isAdminPath) {
+    if (pathname === "/") {
+      url.pathname = PATH.ADMIN.DASHBOARD;
+      return NextResponse.redirect(url);
     }
+    const mainHost = host.slice(ADMIN_HOST_PREFIX.length);
+    return NextResponse.redirect(`${proto}://${mainHost}${pathname}${search}`);
+  }
+
+  if (isAdminHost) {
+    const isAuthed = await hasAdminSession(adminToken);
+
+    if (!isLoginPath && !isAuthed) {
+      url.pathname = PATH.ADMIN.LOGIN;
+      return NextResponse.redirect(url);
+    }
+
+    if (isLoginPath && isAuthed) {
+      url.pathname = PATH.ADMIN.DASHBOARD;
+      return NextResponse.redirect(url);
+    }
+
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
   }
 
   if (
@@ -212,5 +250,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/tin-tuc/:path*", "/blog/:path*"],
+  // Mọi page + API (host admin cần redirect cả trang public); bỏ asset tĩnh.
+  matcher: ["/((?!_next/|.*\\..*).*)"],
 };
