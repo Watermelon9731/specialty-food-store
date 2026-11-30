@@ -108,6 +108,9 @@ export async function POST(request: Request) {
     const { data: product, error } = await db
       .from("Product")
       .insert({
+        // DB has no defaults for id/updatedAt (tables came from Prisma)
+        id: crypto.randomUUID(),
+        updatedAt: new Date().toISOString(),
         name,
         sku,
         description: cleanedDescription,
