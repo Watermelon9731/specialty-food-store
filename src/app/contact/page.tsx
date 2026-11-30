@@ -43,7 +43,7 @@ export default function ContactPage() {
             Liên hệ
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Hỏi — đáp tận tâm
+            Hỏi đáp tận tâm
           </h1>
           <p className="text-emerald-200/80 text-lg max-w-xl">
             Chúng tôi luôn sẵn sàng tư vấn, giải đáp mọi thắc mắc về sản phẩm và
@@ -136,8 +136,8 @@ export default function ContactPage() {
               Giờ nhận đơn
             </p>
             {[
-              { day: "Thứ 2 — Thứ 6", time: "7:00 — 21:00" },
-              { day: "Thứ 7 — Chủ nhật", time: "8:00 — 18:00" },
+              { day: "Thứ 2 - Thứ 6", time: "7:00 - 21:00" },
+              { day: "Thứ 7 - Chủ nhật", time: "8:00 - 18:00" },
               { day: "Ngày lễ Tết", time: "Liên hệ trước" },
             ].map((h) => (
               <div

@@ -74,7 +74,7 @@ const PROCESS = [
     num: "01",
     icon: <Search className="w-6 h-6" />,
     title: "Tuyển Thịt",
-    desc: "Thịt heo nóng hổi từ lò mổ địa phương — chọn phần tai heo đúng chuẩn.",
+    desc: "Thịt heo nóng hổi từ lò mổ địa phương, chọn phần tai heo đúng chuẩn.",
   },
   {
     num: "02",
@@ -113,7 +113,7 @@ const REVIEWS = [
   {
     name: "Phạm Thị Thu",
     city: "Đà Nẵng",
-    text: "Người Bình Định ăn tré cả đời nhưng mua ở đây vẫn thấy đúng vị nhất — giống y hệt bà ngoại tự làm hồi nhỏ.",
+    text: "Người Bình Định ăn tré cả đời nhưng mua ở đây vẫn thấy đúng vị nhất, giống y hệt bà ngoại tự làm hồi nhỏ.",
     avatar: "T",
   },
 ];
@@ -191,7 +191,7 @@ export default function TrePage() {
 
             <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-10 max-w-lg leading-relaxed">
               Lên men tự nhiên bằng{" "}
-              <strong className="text-slate-800">lá ổi, rơm rạ</strong> — không
+              <strong className="text-slate-800">lá ổi, rơm rạ</strong>, không
               hàn the, không chất bảo quản. Công thức tâm huyết giữ trọn vị chua
               thanh, dai giòn đặc trưng của{" "}
               <strong className="text-slate-800">miền Trung</strong>.
@@ -366,12 +366,12 @@ export default function TrePage() {
                   men truyền thống gắn liền với vùng đất Bình Định từ hàng thế
                   kỷ nay. Khác với nem chua miền Bắc hay miền Nam, tré được gói
                   bằng{" "}
-                  <strong className="text-slate-800">nhiều lớp lá ổi</strong> —
-                  lá non chứa tanin tự nhiên giúp tạo vị chát chua đặc trưng
+                  <strong className="text-slate-800">nhiều lớp lá ổi</strong>.
+                  Lá non chứa tanin tự nhiên giúp tạo vị chát chua đặc trưng
                   không thể nhầm lẫn.
                 </p>
                 <p>
-                  Nguyên liệu chính là tai heo, bì heo — thái sợi rồi trộn với{" "}
+                  Nguyên liệu chính là tai heo, bì heo, thái sợi rồi trộn với{" "}
                   <strong className="text-slate-800">
                     sả, riềng, tỏi, mè rang, ớt và muối
                   </strong>
@@ -381,8 +381,8 @@ export default function TrePage() {
                   Kết quả là một loại thực phẩm lên men có vị{" "}
                   <strong className="text-slate-800">
                     chua dịu, thơm lá ổi, giòn dai quyến rũ
-                  </strong>{" "}
-                  — ăn kèm bánh tráng, rau sống, hoặc nhâm nhi cùng ly rượu đế
+                  </strong>
+                  . Ăn kèm bánh tráng, rau sống, hoặc nhâm nhi cùng ly rượu đế
                   giải lao.
                 </p>
               </div>
@@ -475,7 +475,7 @@ export default function TrePage() {
                 </p>
                 <p>
                   Vị chua thanh của tré đến từ quá trình lên men lá ổi tự nhiên.
-                  Vị giòn dai đến từ tay giã đều —{" "}
+                  Vị giòn dai đến từ tay giã đều,{" "}
                   <strong className="text-white">
                     không máy móc, không công thức công nghiệp
                   </strong>
@@ -483,7 +483,7 @@ export default function TrePage() {
                 </p>
                 <p>
                   Đây là hương vị quê nhà được chúng tôi giữ gìn bằng cách làm
-                  thủ công mỗi ngày — như một{" "}
+                  thủ công mỗi ngày, như một{" "}
                   <strong className="text-white">
                     lời hứa về chất lượng ổn định cho từng mẻ
                   </strong>
@@ -497,7 +497,7 @@ export default function TrePage() {
                   "Mình ăn sao thì bán cho khách vậy"
                 </p>
                 <p className="text-emerald-500 text-sm mt-2">
-                  — Bà Đoàn Thị Bích Liên, người làm bếp
+                  Bà Đoàn Thị Bích Liên, người làm bếp
                 </p>
               </div>
             </div>
@@ -559,7 +559,7 @@ export default function TrePage() {
                 Nguyên liệu
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-6">
-                Đơn giản — nhưng
+                Đơn giản, nhưng
                 <br />
                 <span className="text-[#3a7851]">không thể thay thế.</span>
               </h2>
@@ -619,13 +619,13 @@ export default function TrePage() {
                 {
                   icon: <ShieldCheck className="h-6 w-6" />,
                   title: "Không hàn the",
-                  desc: "Tuyệt đối không sử dụng hàn the hay chất tạo dai nhân tạo — sự giòn dai đến hoàn toàn từ quy trình chế biến đúng kỹ thuật.",
+                  desc: "Tuyệt đối không sử dụng hàn the hay chất tạo dai nhân tạo. Sự giòn dai đến hoàn toàn từ quy trình chế biến đúng kỹ thuật.",
                   color: "emerald",
                 },
                 {
                   icon: <Leaf className="h-6 w-6" />,
                   title: "Không chất bảo quản",
-                  desc: "Lên men tự nhiên giúp tré giữ được 5–7 ngày ở nhiệt độ phòng và lên đến 30 ngày khi bảo quản lạnh — nói không với phụ gia.",
+                  desc: "Lên men tự nhiên giúp tré giữ được 5–7 ngày ở nhiệt độ phòng và lên đến 30 ngày khi bảo quản lạnh, nói không với phụ gia.",
                   color: "teal",
                 },
                 {
@@ -668,7 +668,7 @@ export default function TrePage() {
               Sản phẩm
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
-              Hai kiểu đóng gói — cùng một hương vị
+              Hai kiểu đóng gói, cùng một hương vị
             </h2>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">
               Dù gói rơm truyền thống hay hũ nhựa tiện lợi, tré đều được làm từ
@@ -684,7 +684,7 @@ export default function TrePage() {
                 <h3 className="text-2xl font-bold text-slate-900">Tré Rơm</h3>
               </div>
               <p className="text-slate-500 text-sm mb-4 leading-relaxed">
-                Gói bằng lá ổi, buộc rơm truyền thống — đẹp mắt, sang trọng, lý
+                Gói bằng lá ổi, buộc rơm truyền thống. Đẹp mắt, sang trọng, lý
                 tưởng làm{" "}
                 <strong className="text-slate-700">quà biếu tặng</strong>.
               </p>
@@ -772,7 +772,7 @@ export default function TrePage() {
               <p className="text-slate-500 text-sm mb-4 leading-relaxed">
                 Đóng hũ nhựa kín,{" "}
                 <strong className="text-slate-700">bảo quản lâu hơn</strong>, dễ
-                vận chuyển, tiện dùng nhiều lần — phù hợp ăn dần và ship xa.
+                vận chuyển, tiện dùng nhiều lần, phù hợp ăn dần và ship xa.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {[
@@ -940,7 +940,7 @@ export default function TrePage() {
               {
                 emoji: "🍶",
                 title: "Nhâm nhi giải lao",
-                desc: "Ăn kèm rượu đế Bình Định — cách thưởng thức truyền thống.",
+                desc: "Ăn kèm rượu đế Bình Định, cách thưởng thức truyền thống.",
               },
               {
                 emoji: "🎁",
@@ -983,7 +983,7 @@ export default function TrePage() {
                 <br className="hidden md:block" /> gửi người trân quý.
               </h2>
               <p className="text-emerald-200 text-lg font-light mb-10 max-w-xl mx-auto leading-relaxed">
-                Món quà biếu tặng ý nghĩa hay bữa ăn gia đình ấm áp — tré rơm
+                Món quà biếu tặng ý nghĩa hay bữa ăn gia đình ấm áp, tré rơm
                 Bình Định sẽ thay bạn nói lên tấm lòng.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

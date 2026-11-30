@@ -41,7 +41,7 @@ export default function AboutPage() {
               vậy.
             </h1>
             <p className="text-emerald-100/80 text-lg leading-relaxed max-w-lg">
-              Từ góc bếp nhỏ ở Chợ Huyện, Phù Cát, Bình Định — bà Liên cần mẫn
+              Từ góc bếp nhỏ ở Chợ Huyện, Phù Cát, Bình Định, bà Liên cần mẫn
               giữ trọn cách làm tré rơm thủ công, không vì lợi nhuận mà đánh
               đổi chất lượng.
             </p>
@@ -159,7 +159,7 @@ export default function AboutPage() {
               {
                 icon: <Leaf className="h-7 w-7" />,
                 title: "Nói không với phụ gia",
-                desc: "Không hàn the. Không chất bảo quản. Không phẩm màu. Vị tré đến từ lên men tự nhiên bằng lá ổi — đúng cách của bà xưa.",
+                desc: "Không hàn the. Không chất bảo quản. Không phẩm màu. Vị tré đến từ lên men tự nhiên bằng lá ổi, đúng cách của bà xưa.",
                 color: "emerald",
               },
               {

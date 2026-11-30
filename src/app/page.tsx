@@ -127,7 +127,7 @@ export default async function Home() {
             </h1>
 
             <p className="text-base max-[375px]:text-sm sm:text-lg md:text-xl text-slate-600 mb-10 max-[375px]:mb-7 max-w-lg leading-relaxed">
-              Tré rơm, nem chả, mực một nắng — mỗi thức quà đều được làm thủ
+              Tré rơm, nem chả, mực một nắng. Mỗi thức quà đều được làm thủ
               công, không chất bảo quản, giữ trọn tinh túy của vùng đất{" "}
               <strong className="text-slate-800 font-semibold">Xứ Nẫu</strong>{" "}
               qua từng mẻ làm thủ công.
@@ -590,7 +590,7 @@ export default async function Home() {
 
               <p className="text-amber-100/70 text-base leading-relaxed mb-8 max-w-md">
                 Lên men tự nhiên bằng{" "}
-                <strong className="text-amber-200">lá ổi, rơm rạ</strong> —
+                <strong className="text-amber-200">lá ổi, rơm rạ</strong>,
                 không hàn the, không chất bảo quản. Công thức tâm huyết giữ trọn
                 vị chua thanh, dai giòn đặc trưng của miền Trung.
               </p>
@@ -686,7 +686,7 @@ export default async function Home() {
                 <br className="hidden md:block" /> gửi người trân quý.
               </h2>
               <p className="text-emerald-200 text-lg md:text-xl font-light mb-10 max-w-xl mx-auto leading-relaxed">
-                Món quà biếu tặng hay bữa ăn gia đình — sự chân thật trong từng
+                Món quà biếu tặng hay bữa ăn gia đình, sự chân thật trong từng
                 hương vị sẽ thay bạn nói lên tấm lòng.
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
