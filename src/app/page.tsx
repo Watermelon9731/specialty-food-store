@@ -139,10 +139,10 @@ export default async function Home() {
             </h1>
 
             <p className="text-base max-[375px]:text-sm sm:text-lg md:text-xl text-slate-600 mb-10 max-[375px]:mb-7 max-w-lg leading-relaxed">
-              Tré rơm, nem chả, mực một nắng. Mỗi thức quà đều được làm thủ
-              công, không chất bảo quản, giữ trọn tinh túy của vùng đất{" "}
+              Tré rơm, nem chả, chả ram, mực một nắng. Món nào cũng làm tay ở
+              bếp nhà, không chất bảo quản, đúng vị người{" "}
               <strong className="text-slate-800 font-semibold">Xứ Nẫu</strong>{" "}
-              qua từng mẻ làm thủ công.
+              vẫn ăn.
             </p>
 
             <div className="flex flex-wrap gap-4 max-[375px]:gap-3">
@@ -169,9 +169,9 @@ export default async function Home() {
             {/* Social proof strip */}
             <div className="flex flex-wrap items-center gap-4 max-[375px]:gap-3 sm:gap-6 mt-10 max-[375px]:mt-7 sm:mt-12 pt-6 max-[375px]:pt-4 sm:pt-8 border-t border-slate-200/60 w-full">
               {[
-                { value: "Đam mê", label: "Từ tâm huyết" },
-                { value: "100%", label: "Thủ công" },
-                { value: "Toàn quốc", label: "Giao hỏa tốc" },
+                { value: "20+ năm", label: "Làm tré" },
+                { value: "Gói tay", label: "Từng cây tré" },
+                { value: "Toàn quốc", label: "Giao 2–3 ngày" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="text-2xl max-[375px]:text-xl font-bold text-[#3a7851]">
@@ -290,22 +290,22 @@ export default async function Home() {
               {
                 icon: <Leaf className="h-6 w-6" />,
                 color: "emerald",
-                title: "100% Tự Nhiên",
-                desc: "Lên men bằng lá ổi, rơm rạ. Tuyệt đối không sử dụng hàn the hay chất bảo quản công nghiệp trong bất kỳ sản phẩm nào.",
+                title: "Không hàn the",
+                desc: "Tré lên men tự nhiên trong lá ổi. Không hàn the, không chất bảo quản, không phẩm màu.",
                 offset: false,
               },
               {
                 icon: <ShieldCheck className="h-6 w-6" />,
                 color: "teal",
-                title: "Minh Bạch Nguồn Gốc",
-                desc: "Kiểm soát từ khâu tuyển chọn thịt heo nóng tại lò mổ địa phương lúc rạng sáng, đến khi sản phẩm đến tay bạn.",
+                title: "Thịt lấy mỗi sáng",
+                desc: "Thịt heo lấy ở lò mổ quen lúc sáng sớm, làm trong ngày, không dùng thịt đông lạnh.",
                 offset: true,
               },
               {
                 icon: <HeartHandshake className="h-6 w-6" />,
                 color: "emerald",
-                title: "Tôn Vinh Nghề Cũ",
-                desc: "Giữ trọn kỹ thuật thủ công và đôi bàn tay khéo léo của các nghệ nhân, đặt tình yêu nghề lên hàng đầu.",
+                title: "Làm tay, không máy",
+                desc: "Thịt giã tay, tré gói lá ổi và buộc rơm từng cây, như cách bà Liên làm hơn 20 năm nay.",
                 offset: false,
               },
             ].map((item) => (
@@ -353,7 +353,7 @@ export default async function Home() {
                 {/* Placeholder for actual image */}
                 <Image
                   src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/bep-tong-hop.jpg"
-                  alt="Tré Đặc Sản Bình Định"
+                  alt="Tré rơm Bình Định"
                   fill
                   sizes="(max-width: 768px) 100vw, 45vw"
                   loading="lazy"
@@ -364,14 +364,14 @@ export default async function Home() {
               <div className="absolute left-1/2 -translate-x-1/2 bottom-3 max-[375px]:bottom-2 md:left-auto md:translate-x-0 md:-bottom-6 bg-linear-to-br from-amber-50 to-orange-100 border border-white/20 p-3.5 max-[375px]:p-3 md:p-5 rounded-2xl md:rounded-3xl shadow-xl md:shadow-2xl w-[86%] max-w-[260px] md:w-[220px]">
                 <div className="flex items-center gap-2.5 max-[375px]:gap-2 md:gap-3">
                   <span className="font-bold text-2xl max-[375px]:text-xl md:text-3xl text-amber-600">
-                    ❤️
+                    20+
                   </span>
                   <div className="min-w-0">
                     <p className="text-amber-700 font-semibold text-sm max-[375px]:text-xs md:text-base leading-tight">
-                      Từ tâm huyết
+                      năm làm tré
                     </p>
                     <p className="text-amber-700/80 text-[11px] max-[375px]:text-[10px] md:text-xs leading-snug">
-                      Chợ Huyện, Bình Định
+                      Quy Nhơn, Bình Định
                     </p>
                   </div>
                 </div>
@@ -393,13 +393,12 @@ export default async function Home() {
 
               <div className="space-y-5 text-emerald-50/80 text-base leading-relaxed">
                 <p>
-                  Mỗi phần tré, nem tại đây đều được làm thủ công tỉ mỉ. Đó là
-                  sự kết hợp giữa kỹ thuật thủ công và nguyên liệu tươi
-                  ngon được tuyển chọn kỹ lưỡng.
+                  Tré, nem ở đây đều làm tay trong bếp nhà ở Quy Nhơn. Thịt
+                  lấy buổi sáng, sả riềng tỏi mua sáng dùng sáng.
                 </p>
                 <p>
-                  Không sử dụng hóa chất hay phụ gia, chúng tôi cam kết mang đến
-                  sản phẩm an toàn và chất lượng nhất cho khách hàng.
+                  Không hàn the, không chất bảo quản. Nhà ăn món gì thì bán cho
+                  khách món đó.
                 </p>
               </div>
 
@@ -418,7 +417,7 @@ export default async function Home() {
                   variant="outline"
                   className="rounded-full border-emerald-500/40 text-emerald-300 hover:bg-white hover:border-emerald-400 h-12 px-7 gap-2 group bg-transparent"
                 >
-                  Xem chi tiết hành trình
+                  Xem cách làm tré
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
@@ -437,10 +436,10 @@ export default async function Home() {
               Quy trình
             </Badge>
             <h2 className="text-3xl max-[375px]:text-2xl md:text-4xl font-bold text-slate-900 mb-3 md:mb-4">
-              4 bước · 1 cam kết
+              4 bước làm tré
             </h2>
             <p className="text-slate-500 text-base max-[375px]:text-sm md:text-lg">
-              Minh bạch từ lò bếp đến bàn ăn của bạn.
+              Từ lò mổ sáng sớm đến tay bạn.
             </p>
           </div>
 
@@ -452,26 +451,26 @@ export default async function Home() {
               {
                 num: "01",
                 icon: <Search className="w-6 h-6" />,
-                title: "Tuyển Chọn",
+                title: "Chọn thịt",
                 desc: "Thịt heo nóng từ lò mổ địa phương",
               },
               {
                 num: "02",
                 icon: <ChefHat className="w-6 h-6" />,
-                title: "Chế Biến",
-                desc: "Giã tay thủ công, phối vị chuẩn nhà làm, không dùng phụ gia.",
+                title: "Giã và trộn",
+                desc: "Giã tay, trộn sả, riềng, tỏi, mè. Không dùng phụ gia.",
               },
               {
                 num: "03",
                 icon: <PackageCheck className="w-6 h-6" />,
-                title: "Gói & Lên Men",
-                desc: "Bọc lá ổi, lá chuối tươi. Lên men tự nhiên 24-36 tiếng.",
+                title: "Gói và ủ",
+                desc: "Bọc lá ổi non, lá chuối, buộc rơm. Ủ lên men 24–36 tiếng.",
               },
               {
                 num: "04",
                 icon: <Truck className="w-6 h-6" />,
-                title: "Giao Tận Tay",
-                desc: "Đóng gói hút chân không, bảo quản lạnh, giao nhanh toàn quốc.",
+                title: "Giao hàng",
+                desc: "Đóng gói giữ lạnh, giao toàn quốc 2–3 ngày.",
               },
             ].map((step, idx) => (
               <div
@@ -511,7 +510,7 @@ export default async function Home() {
             <div>
               <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 mb-4 rounded-full px-4 py-1.5">
                 <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-                Được chọn nhiều nhất
+                Món của nhà
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
                 Đặc sản nổi bật
@@ -559,19 +558,19 @@ export default async function Home() {
                 />
                 <div className="text-center relative z-10">
                   <p className="text-white font-bold text-xl tracking-tight drop-shadow">
-                    Tré Đặc Sản Bình Định
+                    Tré rơm Bình Định
                   </p>
                   <p className="text-amber-300 text-sm mt-1 font-medium">
-                    Chợ Huyện · Bình Định
+                    Quy Nhơn · Bình Định
                   </p>
                 </div>
               </div>
 
               {/* Floating leaf chip */}
               <div className="absolute top-4 -right-2 md:-right-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
-                <span className="text-2xl">🌿</span>
+                <Leaf className="w-6 h-6 text-amber-200" />
                 <div>
-                  <p className="text-white font-bold text-sm">Lá ổi tươi</p>
+                  <p className="text-white font-bold text-sm">Lá ổi non</p>
                   <p className="text-amber-300/80 text-xs">Lên men tự nhiên</p>
                 </div>
               </div>
@@ -589,7 +588,7 @@ export default async function Home() {
             <div className="flex flex-col">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-400 mb-5">
                 <span className="h-px w-8 bg-amber-600 block" />
-                Đặc sản số 1 của Xứ Nẫu
+                Món chính của nhà
               </span>
 
               <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">
@@ -602,18 +601,18 @@ export default async function Home() {
 
               <p className="text-amber-100/70 text-base leading-relaxed mb-8 max-w-md">
                 Lên men tự nhiên bằng{" "}
-                <strong className="text-amber-200">lá ổi, rơm rạ</strong>,
-                không hàn the, không chất bảo quản. Công thức tâm huyết giữ trọn
-                vị chua thanh, dai giòn đặc trưng của miền Trung.
+                <strong className="text-amber-200">lá ổi non</strong>, buộc rơm,
+                không hàn the, không chất bảo quản. Tré chua dịu, dai giòn, thơm
+                mùi lá ổi.
               </p>
 
               {/* Ingredient badges */}
               <div className="flex flex-wrap gap-2 mb-10">
                 {[
-                  "🥩 Thịt heo nóng",
-                  "🌿 Lá ổi non",
-                  "🌾 Rơm ủ tự nhiên",
-                  "🚫 0% hàn the",
+                  "Thịt heo lấy mỗi sáng",
+                  "Lá ổi non",
+                  "Buộc rơm",
+                  "Không hàn the",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -627,9 +626,9 @@ export default async function Home() {
               {/* Trust stats */}
               <div className="flex gap-8 mb-10 pb-10 border-b border-white/10">
                 {[
-                  { value: "100%", label: "Làm thủ công" },
-                  { value: "200+", label: "Khách hài lòng" },
-                  { value: "4.9★", label: "Đánh giá trung bình" },
+                  { value: "150g", label: "Mỗi cây tré" },
+                  { value: "24–36h", label: "Ủ lên men" },
+                  { value: "5–7 ngày", label: "Để nhiệt độ phòng" },
                 ].map((s) => (
                   <div key={s.label}>
                     <p className="text-2xl font-bold text-amber-400">
@@ -694,12 +693,12 @@ export default async function Home() {
             </div>
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
-                Gói trọn vị quê,
-                <br className="hidden md:block" /> gửi người trân quý.
+                Gửi món quê
+                <br className="hidden md:block" /> cho người ở xa.
               </h2>
               <p className="text-emerald-200 text-lg md:text-xl font-light mb-10 max-w-xl mx-auto leading-relaxed">
-                Món quà biếu tặng hay bữa ăn gia đình, sự chân thật trong từng
-                hương vị sẽ thay bạn nói lên tấm lòng.
+                Làm quà biếu hay ăn trong nhà đều được. Nhắn Zalo, mình gói và
+                gửi đi toàn quốc.
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
                 <a

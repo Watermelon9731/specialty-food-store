@@ -86,7 +86,7 @@ export function ProductActions({ product }: ProductActionsProps) {
         </div>
         <span className="text-xs max-[375px]:text-[11px] sm:text-sm text-slate-500 w-full sm:w-auto">
           {product.stockQuantity > 0
-            ? `(Còn ${product.stockQuantity} ${product.unitType})`
+            ? "(Còn hàng)"
             : "(Hết hàng)"}
         </span>
       </div>

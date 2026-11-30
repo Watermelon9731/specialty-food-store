@@ -18,7 +18,7 @@ import {
 import Link from "next/link";
 
 const SHOP_LINKS = [
-  { href: PATH.TRE, label: "🥩 Tré Bình Định", highlight: true },
+  { href: PATH.TRE, label: "Tré Bình Định", highlight: true },
   { href: PATH.PRODUCTS.ALL, label: "Tất cả sản phẩm", highlight: false },
   { href: PATH.CATEGORIES, label: "Danh mục đặc sản", highlight: false },
   { href: PATH.BLOG.ALL, label: "Tin tức bếp nhà", highlight: false },
@@ -43,13 +43,13 @@ export function Footer() {
         <div className="container mx-auto px-4 max-[375px]:px-3 md:px-6 py-10 max-[375px]:py-8 md:py-12 max-w-7xl flex flex-col md:flex-row items-center md:items-center justify-between gap-6 max-[375px]:gap-5 md:gap-8 text-center md:text-left">
           <div className="max-w-xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-400 mb-2">
-              🥩 Đặc sản bán chạy nhất
+              Món chính của nhà
             </p>
             <h2 className="text-2xl max-[375px]:text-xl md:text-3xl font-bold text-white leading-snug mb-2">
-              Tré Thủ Công Bình Định
+              Tré rơm Bình Định làm tay
             </h2>
             <p className="text-emerald-200/70 text-sm max-[375px]:text-xs leading-relaxed">
-              Lên men tự nhiên bằng lá ổi · Không hàn the · Làm bằng tâm huyết
+              Lên men trong lá ổi · Không hàn the · Gói tay từng cây
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
@@ -57,7 +57,7 @@ export function Footer() {
               href={PATH.TRE}
               className="flex items-center justify-center gap-2 bg-amber-300 hover:bg-amber-400 text-amber-950 hover:text-amber-100 font-bold px-7 max-[375px]:px-5 h-12 max-[375px]:h-11 rounded-full text-sm max-[375px]:text-xs transition-all duration-200 shadow-lg hover:scale-105 group w-full sm:w-auto"
             >
-              Khám phá Tré Ngay
+              Xem tré Bình Định
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
@@ -89,9 +89,8 @@ export function Footer() {
           </Link>
 
           <p className="text-emerald-100/70 text-sm max-[375px]:text-xs leading-relaxed max-w-xs">
-            Tré Bà Liên, tên gọi của sự kiên nhẫn. Tré rơm lên men tự nhiên,
-            làm thủ công từ tâm huyết. Gìn giữ hương vị chính gốc của vùng đất
-            Xứ Nẫu.
+            Tré rơm, nem chả, chả ram làm tay ở bếp nhà tại Quy Nhơn. Không
+            hàn the, không chất bảo quản. Nhà ăn sao, bán cho khách vậy.
           </p>
 
           {/* Contact info */}
@@ -149,7 +148,7 @@ export function Footer() {
         {/* Cửa hàng */}
         <div>
           <h3 className="text-xs max-[375px]:text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400 mb-6 max-[375px]:mb-4">
-            Cửa Hàng
+            Cửa hàng
           </h3>
           <ul className="space-y-3">
             {SHOP_LINKS.map((link) => (
@@ -175,7 +174,7 @@ export function Footer() {
         {/* Thông tin */}
         <div>
           <h3 className="text-xs max-[375px]:text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400 mb-6 max-[375px]:mb-4">
-            Thông Tin
+            Thông tin
           </h3>
           <ul className="space-y-3">
             {INFO_LINKS.map((link) => (
@@ -197,7 +196,7 @@ export function Footer() {
         {/* Cam kết */}
         <div>
           <h3 className="text-xs max-[375px]:text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400 mb-6 max-[375px]:mb-4">
-            Cam Kết
+            Cam kết
           </h3>
           <div className="space-y-4">
             {[
@@ -207,7 +206,7 @@ export function Footer() {
               },
               {
                 emoji: <Leaf className="w-4 h-4" />,
-                text: "Lên men tự nhiên bằng lá ổi",
+                text: "Lên men tự nhiên trong lá ổi",
               },
               {
                 emoji: <House className="w-4 h-4" />,
@@ -235,11 +234,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 max-[375px]:px-3 md:px-6 py-5 max-[375px]:py-4 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs max-[375px]:text-[11px] text-emerald-400/60 text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} Tré Bà Liên · Bình Định, Việt Nam. Mọi
+            © {new Date().getFullYear()} Tré Bà Liên · Quy Nhơn, Bình Định. Mọi
             quyền được bảo lưu.
-          </p>
-          <p className="flex items-center gap-1">
-            Làm với <span className="text-red-400 mx-0.5">❤</span> từ Xứ Nẫu
           </p>
         </div>
       </div>

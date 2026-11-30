@@ -14,9 +14,9 @@ import {
 import ZaloIcon from "@/components/icons/ZaloIcon";
 
 export const metadata = {
-  title: "Về Bếp Tré Thủ Công Ở Bình Định",
+  title: "Về bếp tré thủ công ở Quy Nhơn",
   description:
-    "Khám phá câu chuyện bếp tré thủ công của Tré Bà Liên tại Bình Định, quy trình làm sạch và cam kết chất lượng trong từng mẻ sản phẩm.",
+    "Bà Liên làm tré rơm thủ công hơn 20 năm ở Quy Nhơn, Bình Định. Thịt lấy mỗi sáng, giã tay, không hàn the, không chất bảo quản.",
   alternates: {
     canonical: "/gioi-thieu",
   },
@@ -41,22 +41,20 @@ export default function AboutPage() {
               vậy.
             </h1>
             <p className="text-emerald-100/80 text-lg leading-relaxed max-w-lg">
-              Từ góc bếp nhỏ ở Chợ Huyện, Phù Cát, Bình Định, bà Liên cần mẫn
-              giữ trọn cách làm tré rơm thủ công, không vì lợi nhuận mà đánh
-              đổi chất lượng.
+              Bếp nhỏ ở Quy Nhơn, Bình Định. Bà Liên làm tré rơm bằng tay hơn
+              20 năm, nhà ăn sao thì bán cho khách vậy.
             </p>
           </div>
 
           {/* Floating stat cards */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { num: "❤️", label: "Từ đam mê nấu ăn", icon: "🏡" },
-              { num: "0", label: "Chất bảo quản", icon: "🚫" },
-              { num: "100%", label: "Làm thủ công", icon: "🤲" },
+              { num: "20+ năm", label: "Làm tré" },
+              { num: "0", label: "Chất bảo quản" },
+              { num: "Gói tay", label: "Từng cây tré" },
               {
                 num: "Bình Định",
-                label: "Chợ Huyện, Phù Cát",
-                icon: "📍",
+                label: "Quy Nhơn",
               },
             ].map((s) => (
               <div
@@ -64,7 +62,6 @@ export default function AboutPage() {
                 className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5"
               >
                 <div className="flex items-center gap-3">
-                  <p className="text-2xl mb-1">{s.icon}</p>
                   <p className="text-lg md:text-2xl font-bold text-emerald-300">
                     {s.num}
                   </p>
@@ -95,9 +92,9 @@ export default function AboutPage() {
                 />
               </div>
               <div className="absolute -bottom-4 -right-4 bg-white rounded-2xl px-5 py-3 shadow-xl border border-slate-100">
-                <p className="text-2xl font-bold text-[#3a7851]">❤️</p>
+                <p className="text-2xl font-bold text-[#3a7851]">20+ năm</p>
                 <p className="text-slate-500 text-xs font-medium">
-                  Từ đam mê nấu ăn
+                  làm tré ở Quy Nhơn
                 </p>
               </div>
             </div>
@@ -110,16 +107,14 @@ export default function AboutPage() {
               </Badge>
 
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 leading-tight">
-                Ăn Sao <span className="text-[#3a7851]">Bán Vậy.</span>
+                Ăn sao <span className="text-[#3a7851]">bán vậy.</span>
               </h2>
 
               <div className="space-y-5 text-slate-600 text-base leading-relaxed italic">
                 <p>
-                  Là một người sinh ra và lớn lên tại Bình Định và Tré là một
-                  món ăn truyền thống. Tôi đã tự mình tìm tòi, học hỏi cách làm.
-                  Tôi dần cải tiến công thức theo cách riêng, giữ nguyên cái hồn
-                  truyền thống nhưng tinh chỉnh để phù hợp với khẩu vị nhiều
-                  người hơn.
+                  Tôi sinh ra và lớn lên ở Bình Định, ăn tré từ nhỏ. Tôi tự tìm
+                  tòi, học hỏi cách làm, rồi chỉnh công thức dần theo cách riêng:
+                  vẫn đúng vị tré quê nhưng hợp khẩu vị nhiều người hơn.
                 </p>
                 <p>
                   Nguyên tắc của tôi rất đơn giản:{" "}
@@ -150,7 +145,7 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              Ba nguyên tắc không bao giờ thay đổi.
+              Ba điều nhà giữ.
             </h2>
           </div>
 
@@ -158,21 +153,21 @@ export default function AboutPage() {
             {[
               {
                 icon: <Leaf className="h-7 w-7" />,
-                title: "Nói không với phụ gia",
-                desc: "Không hàn the. Không chất bảo quản. Không phẩm màu. Vị tré đến từ lên men tự nhiên bằng lá ổi, đúng cách của bà xưa.",
+                title: "Không phụ gia",
+                desc: "Không hàn the, không chất bảo quản, không phẩm màu. Tré lên men tự nhiên trong lá ổi.",
                 color: "emerald",
               },
               {
                 icon: <ShieldCheck className="h-7 w-7" />,
-                title: "Nguyên liệu chất lượng",
-                desc: "Tai heo, bì heo lấy từ lò mổ quen, sả riềng tỏi mua sáng dùng sáng. Không dùng đồ đông lạnh, không dùng hàng tồn.",
+                title: "Nguyên liệu trong ngày",
+                desc: "Thịt heo, tai heo lấy từ lò mổ quen, sả riềng tỏi mua sáng dùng sáng. Không dùng thịt đông lạnh.",
                 color: "teal",
                 offset: true,
               },
               {
                 icon: <HeartHandshake className="h-7 w-7" />,
                 title: "Ăn sao bán vậy",
-                desc: "Mỗi phần Tré đều được làm cẩn thận, tỉ mỉ, đảm bảo chất lượng.",
+                desc: "Tré bán cho khách là tré nhà vẫn ăn. Mẻ nào bà cũng nếm trước khi gói.",
                 color: "emerald",
               },
             ].map((v) => (
@@ -206,11 +201,10 @@ export default function AboutPage() {
             </div>
             <div className="relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
-                Thử một lần, nhớ mãi mãi.
+                Muốn ăn thử tré nhà làm?
               </h2>
               <p className="text-emerald-200 text-lg mb-8 max-w-lg mx-auto">
-                Đặt hàng ngay hôm nay và cảm nhận sự khác biệt của tré thủ công
-                Bình Định chính gốc.
+                Nhắn Zalo hoặc Facebook, mình tư vấn món và gửi đi toàn quốc.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

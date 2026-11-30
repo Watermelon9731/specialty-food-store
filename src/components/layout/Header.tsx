@@ -71,7 +71,6 @@ export function Header() {
             href={PATH.TRE}
             className="ml-1 flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-all duration-200 shadow-sm"
           >
-            <span>🥩</span>
             Tré Bình Định
           </Link>
         </nav>
@@ -162,10 +161,10 @@ export function Header() {
                   Đặc sản nổi bật
                 </p>
                 <p className="font-bold text-slate-900 text-base max-[375px]:text-sm mb-0.5">
-                  🥩 Tré Rơm Thủ Công
+                  Tré rơm làm tay
                 </p>
                 <p className="text-xs text-slate-500 mb-3">
-                  Bình Định · Lên men tự nhiên · Thủ công
+                  Bình Định · Lên men trong lá ổi · Gói tay
                 </p>
                 <Link href={PATH.TRE} className="block">
                   <Button className="w-full rounded-full bg-amber-800 hover:bg-amber-900 text-white h-10 font-semibold text-sm">
