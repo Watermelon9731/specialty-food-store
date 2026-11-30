@@ -3,6 +3,7 @@ import { getCategoriesService } from "@/server/categories/service";
 import { ArrowRight, Fish, ChefHat, Beef, Leaf, Package2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PATH } from "@/constants/path";
+import { slugifyCategory } from "@/lib/utils";
 import Image from "next/image";
 
 export const revalidate = 60;
@@ -15,16 +16,6 @@ export const metadata = {
     canonical: "/danh-muc",
   },
 };
-
-function slugifyCategory(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .replace(/đ/g, "d")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 // Map category names to icons and colours (extend as needed)
 const CATEGORY_META: Record<
