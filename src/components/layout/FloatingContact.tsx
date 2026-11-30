@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Facebook, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/path";
 import ZaloIcon from "../icons/ZaloIcon";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 
 const CONTACT_CHANNELS = [
   {
@@ -37,7 +37,7 @@ const CONTACT_CHANNELS = [
 ];
 
 export function FloatingContact() {
-  const pathname = usePathname();
+  const segment = useSelectedLayoutSegment(); // route nội bộ, xem Header
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -68,7 +68,7 @@ export function FloatingContact() {
     return () => document.removeEventListener("keydown", handleEsc);
   }, []);
 
-  if (pathname?.startsWith("/admin")) {
+  if (segment === "admin") {
     return null;
   }
 

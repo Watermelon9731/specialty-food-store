@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <Link
-            href={PATH.HOME}
+            href={PATH.STORE}
             className="inline-flex flex-col items-center gap-2 group"
           >
             <div className="bg-white/10 group-hover:bg-[#3a7851] p-3.5 rounded-2xl text-white transition-all duration-200">

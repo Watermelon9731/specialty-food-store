@@ -131,6 +131,7 @@ function evaluateBlogRateLimit(fingerprint: string, now: number) {
 }
 
 const ADMIN_HOST_PREFIX = "admin.";
+const ADMIN_ROUTE = "/admin";
 
 // Ghi dữ liệu admin: mọi /api/admin/* và các method ghi của products/categories.
 function isAdminApi(req: NextRequest, pathname: string) {
@@ -158,9 +159,9 @@ export async function middleware(req: NextRequest) {
   const proto =
     req.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
   const isAdminHost = host.startsWith(ADMIN_HOST_PREFIX);
-  const isAdminPath =
-    pathname === PATH.ADMIN.DASHBOARD || pathname.startsWith("/admin/");
-  const isLoginPath = pathname === PATH.ADMIN.LOGIN;
+  // Trang admin nằm ở src/app/admin (route nội bộ /admin/*), URL public là admin.<domain>/*.
+  const isAdminRoute =
+    pathname === ADMIN_ROUTE || pathname.startsWith(`${ADMIN_ROUTE}/`);
   const isPublicBlogPath = isBlogPath(pathname);
 
   if (isAdminApi(req, pathname)) {
@@ -174,24 +175,17 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Admin chỉ chạy trên admin.<domain> (T-019). Cookie _at là host-only của host admin.
-  if (isAdminPath && !isAdminHost) {
-    return NextResponse.redirect(
-      `${proto}://${ADMIN_HOST_PREFIX}${host}${pathname}${search}`,
-    );
-  }
-
-  if (isAdminHost && !isAdminPath) {
-    if (pathname === "/") {
-      url.pathname = PATH.ADMIN.DASHBOARD;
-      return NextResponse.redirect(url);
-    }
-    const mainHost = host.slice(ADMIN_HOST_PREFIX.length);
-    return NextResponse.redirect(`${proto}://${mainHost}${pathname}${search}`);
+  // URL cũ có /admin (domain chính hoặc host admin) → admin.<domain> không prefix (T-019).
+  if (isAdminRoute) {
+    const adminHost = isAdminHost ? host : `${ADMIN_HOST_PREFIX}${host}`;
+    const cleanPath = pathname.slice(ADMIN_ROUTE.length) || "/";
+    return NextResponse.redirect(`${proto}://${adminHost}${cleanPath}${search}`);
   }
 
   if (isAdminHost) {
+    // Cookie _at là host-only của host admin.
     const isAuthed = await hasAdminSession(adminToken);
+    const isLoginPath = pathname === PATH.ADMIN.LOGIN;
 
     if (!isLoginPath && !isAuthed) {
       url.pathname = PATH.ADMIN.LOGIN;
@@ -203,7 +197,8 @@ export async function middleware(req: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    const response = NextResponse.next();
+    url.pathname = pathname === "/" ? ADMIN_ROUTE : `${ADMIN_ROUTE}${pathname}`;
+    const response = NextResponse.rewrite(url);
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     return response;
   }
@@ -250,6 +245,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Mọi page + API (host admin cần redirect cả trang public); bỏ asset tĩnh.
+  // Mọi page + API (host admin rewrite mọi path); bỏ asset tĩnh.
   matcher: ["/((?!_next/|.*\\..*).*)"],
 };

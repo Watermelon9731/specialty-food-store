@@ -47,7 +47,7 @@ export default function AdminLayout({
           <div className="hidden md:flex" />
           <div className="ml-auto flex items-center gap-4">
             <Link
-              href={PATH.HOME}
+              href={PATH.STORE}
               className="text-stone-500 hover:text-stone-900 p-2 transition-colors flex items-center gap-2 text-sm font-medium"
               title="Về trang chủ"
             >

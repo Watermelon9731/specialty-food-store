@@ -10,20 +10,21 @@ import {
   Home,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PATH } from "@/constants/path";
 import { AddOrderDialog } from "./AddOrderDialog";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
 
   const navItems = [
-    { href: "/admin", icon: LayoutDashboard, label: "Tổng quan" },
-    { href: "/admin/orders", icon: ShoppingCart, label: "Đơn hàng" },
+    { href: PATH.ADMIN.DASHBOARD, icon: LayoutDashboard, label: "Tổng quan" },
+    { href: PATH.ADMIN.ORDERS, icon: ShoppingCart, label: "Đơn hàng" },
   ];
 
   const trailingNavItems = [
-    { href: "/admin/inventory", icon: Package, label: "Sản phẩm" },
+    { href: PATH.ADMIN.INVENTORY, icon: Package, label: "Sản phẩm" },
     {
-      href: "/",
+      href: PATH.STORE,
       icon: Home,
       label: "Cửa hàng",
     },

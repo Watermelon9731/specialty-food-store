@@ -11,7 +11,7 @@ import { PATH, CONTACT_INFO } from "@/constants/path";
 import { useCart } from "@/hooks/use-cart";
 import { ChefHat, Menu, ShoppingBag, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useState } from "react";
 import BrandLogo from "../brand-logo/BrandLogo";
 import ZaloIcon from "../icons/ZaloIcon";
@@ -28,8 +28,8 @@ export function Header() {
   const { items, setOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
 
-  const pathName = usePathname();
-  const isDisabled = pathName.includes("/admin");
+  // Segment theo route nội bộ: host admin rewrite URL nên pathname không còn /admin.
+  const isDisabled = useSelectedLayoutSegment() === "admin";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
