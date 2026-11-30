@@ -23,7 +23,7 @@ import { PATH, CONTACT_INFO } from "@/constants/path";
 import Image from "next/image";
 import ZaloIcon from "@/components/icons/ZaloIcon";
 import type { Metadata } from "next";
-import { BASE_OPEN_GRAPH } from "@/constants/seo";
+import { BASE_OPEN_GRAPH, SITE_NAME } from "@/constants/seo";
 
 export const revalidate = 60;
 
@@ -75,12 +75,24 @@ export default async function Home() {
     priceRange: "$$",
     sameAs: [CONTACT_INFO.FACEBOOK, CONTACT_INFO.ZALO],
   };
+  // Google reads the SERP site name from WebSite.name on the homepage.
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${baseUrl}/#website`,
+    name: SITE_NAME,
+    alternateName: ["Tré Bình Định", "trebinhdinh.com"],
+    url: `${baseUrl}/`,
+    inLanguage: "vi-VN",
+    publisher: { "@id": `${baseUrl}/#local-business` },
+  };
+  const jsonLd = JSON.stringify([websiteSchema, localBusinessSchema]).replace(/</g, "\\u003c");
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8f7f4] text-slate-800 overflow-hidden selection:bg-emerald-200">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
       {/* ═══════════════════════════════════════
           1. HERO — Full-width, editorial style
