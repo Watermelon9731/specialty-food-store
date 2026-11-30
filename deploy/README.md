@@ -101,3 +101,12 @@ Studio hosted `trebalien-cms.sanity.studio` vẫn chạy song song.
 3. VM: `sudo cp Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy`
 4. Sanity CORS (đã làm 2026-11-28): `npx sanity cors add https://cms.trebinhdinh.com --credentials`
 5. Mỗi lần đổi schema, ở máy local trong repo cms: `yarn deploy:vm` (build + rsync tới `potato`, đổi host bằng `VM_SSH=...`). Nên chạy cả `yarn deploy` để Studio hosted cùng schema.
+
+## Admin tại admin.trebinhdinh.com (T-019)
+
+Cùng app Next.js; `src/middleware.ts` tách theo host: `trebinhdinh.com/admin*` → redirect sang `admin.trebinhdinh.com`, host admin chỉ phục vụ `/admin*` + `/api/*` (header `X-Robots-Tag: noindex`). `/api/admin/*` và POST `/api/products|categories` cần cookie `_at` (401 nếu thiếu). Cookie host-only trên host admin, nên đăng nhập lại một lần ở subdomain.
+
+1. Cloudflare DNS: `A admin -> IP VM`, **Proxied** (origin cert `*.trebinhdinh.com` đã phủ).
+2. VM: `sudo cp Caddyfile /etc/caddy/Caddyfile && sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`
+3. Deploy code (push `main`). Thứ tự: DNS + Caddy trước, rồi push, để `/admin` không redirect sang host chưa có DNS.
+4. Local: http://admin.localhost:3939

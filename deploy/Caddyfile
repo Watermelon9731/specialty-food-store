@@ -1,7 +1,8 @@
 # Cloudflare (proxy, SSL Full strict) -> Caddy :443 -> Next.js 127.0.0.1:3000
 # Cert là Cloudflare Origin Certificate (xem deploy/README.md bước 7).
+# admin.trebinhdinh.com dùng chung Next.js; src/middleware.ts tách admin theo host (T-019).
 
-trebinhdinh.com {
+trebinhdinh.com, admin.trebinhdinh.com {
 	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
 	encode zstd gzip
 
