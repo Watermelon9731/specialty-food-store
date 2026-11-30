@@ -104,7 +104,7 @@ Studio hosted `trebalien-cms.sanity.studio` vẫn chạy song song.
 
 ## Admin tại admin.trebinhdinh.com (T-019)
 
-Cùng app Next.js; `src/middleware.ts` tách theo host: `trebinhdinh.com/admin*` → redirect sang `admin.trebinhdinh.com`, host admin chỉ phục vụ `/admin*` + `/api/*` (header `X-Robots-Tag: noindex`). `/api/admin/*` và POST `/api/products|categories` cần cookie `_at` (401 nếu thiếu). Cookie host-only trên host admin, nên đăng nhập lại một lần ở subdomain.
+Cùng app Next.js; `src/middleware.ts` tách theo host: URL sạch `admin.trebinhdinh.com/orders` được rewrite sang route nội bộ `/admin/orders` (code ở `src/app/admin`); URL cũ có `/admin` (cả domain chính) redirect sang URL sạch trên host admin. Host admin có header `X-Robots-Tag: noindex`. `/api/admin/*` và POST `/api/products|categories` cần cookie `_at` (401 nếu thiếu). Cookie host-only trên host admin.
 
 1. Cloudflare DNS: `A admin -> IP VM`, **Proxied** (origin cert `*.trebinhdinh.com` đã phủ).
 2. VM: `sudo cp Caddyfile /etc/caddy/Caddyfile && sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`

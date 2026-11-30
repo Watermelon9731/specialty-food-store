@@ -19,15 +19,18 @@ export const PATH = {
     ALL: "/tin-tuc",
     DETAIL: (slug: string) => `/tin-tuc/${slug}`,
   },
+  // URL trên admin.<domain>; middleware rewrite sang route nội bộ /admin/* (T-019).
   ADMIN: {
-    LOGIN: "/admin/login",
-    DASHBOARD: "/admin",
-    ORDERS: "/admin/orders",
-    INVENTORY: "/admin/inventory",
-    CUSTOMERS: "/admin/customers",
-    ANALYTICS: "/admin/analytics",
-    SETTINGS: "/admin/settings",
+    LOGIN: "/login",
+    DASHBOARD: "/",
+    ORDERS: "/orders",
+    INVENTORY: "/inventory",
+    CUSTOMERS: "/customers",
+    ANALYTICS: "/analytics",
+    SETTINGS: "/settings",
   },
+  // Link từ admin về cửa hàng (khác host nên phải tuyệt đối).
+  STORE: process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com",
   AUTH: {
     LOGIN: "/auth/login",
     LOGOUT: "/auth/logout",
