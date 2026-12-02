@@ -1,37 +1,9 @@
-"use client";
-
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_INFO } from "@/constants/path";
 import { formatPhoneNumber } from "@/lib/utils";
-import {
-  ChefHat,
-  Phone,
-  Mail,
-  MapPin,
-  CheckCircle2,
-  Loader2,
-  Facebook,
-  MessageCircle,
-} from "lucide-react";
+import { ChefHat, Phone, Mail, MapPin, Facebook } from "lucide-react";
 
 export default function ContactPage() {
-  const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    // Simulate network
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSent(true);
-  }
-
   return (
     <div className="min-h-screen bg-[#f8f7f4]">
       {/* ── Hero ── */}
@@ -52,7 +24,7 @@ export default function ContactPage() {
       </div>
 
       {/* ── Content ── */}
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 py-16 grid lg:grid-cols-2 gap-16 items-start">
+      <div className="container mx-auto max-w-3xl px-4 md:px-6 py-16">
         {/* Left — info */}
         <div className="space-y-10">
           <div>
@@ -147,106 +119,6 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Right — form */}
-        <div className="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm">
-          {sent ? (
-            <div className="flex flex-col items-center justify-center py-16 text-center gap-4">
-              <CheckCircle2 className="w-16 h-16 text-[#3a7851]" />
-              <h3 className="text-2xl font-bold text-slate-900">
-                Đã nhận được!
-              </h3>
-              <p className="text-slate-500 max-w-xs leading-relaxed">
-                Cảm ơn bạn. Mình sẽ trả lời trong vòng 24 giờ.
-              </p>
-              <Button
-                onClick={() => setSent(false)}
-                variant="outline"
-                className="mt-4 rounded-full border-[#3a7851] text-[#3a7851] hover:bg-[#3a7851] hover:text-white"
-              >
-                Gửi tin nhắn khác
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-1">
-                  Gửi tin nhắn
-                </h3>
-                <p className="text-slate-500 text-sm">
-                  Điền form bên dưới, mình sẽ liên hệ lại sớm.
-                </p>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="name">Họ và tên</Label>
-                  <Input
-                    id="name"
-                    required
-                    placeholder="Nguyễn Văn A"
-                    className="rounded-xl border-slate-200 focus-visible:ring-[#3a7851]"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="phone">Số điện thoại</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="0901 234 567"
-                    className="rounded-xl border-slate-200 focus-visible:ring-[#3a7851]"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  required
-                  placeholder="ban@gmail.com"
-                  className="rounded-xl border-slate-200 focus-visible:ring-[#3a7851]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="subject">Chủ đề</Label>
-                <Input
-                  id="subject"
-                  placeholder="Hỏi về sản phẩm / Đặt số lượng lớn..."
-                  className="rounded-xl border-slate-200 focus-visible:ring-[#3a7851]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="message">Nội dung</Label>
-                <Textarea
-                  id="message"
-                  required
-                  rows={5}
-                  placeholder="Mình muốn hỏi về..."
-                  className="rounded-xl border-slate-200 focus-visible:ring-[#3a7851] resize-none"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 rounded-full bg-[#1a3d2b] hover:bg-[#3a7851] text-white font-semibold text-base transition-all"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Đang gửi...
-                  </>
-                ) : (
-                  "Gửi tin nhắn →"
-                )}
-              </Button>
-            </form>
-          )}
         </div>
       </div>
     </div>
