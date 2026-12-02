@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
+import { blogPath, blogCanonical, blogAlternates } from "../src/i18n/blog.ts";
 import { readFileSync } from "node:fs";
 import { enContact, trackEnContact, formatEnPhone } from "../src/i18n/contact.ts";
 import { buildOrderMessage } from "../src/i18n/order.ts";
@@ -14,8 +15,8 @@ test("routing", () => {
   assert.equal(counterpartPath("/en/tre-fermented-pork", "", "vi"), "/tre-binh-dinh");
   assert.equal(counterpartPath("/", "", "en"), "/en");
   assert.equal(counterpartPath("/en", "", "vi"), "/");
-  assert.equal(counterpartPath("/tin-tuc/x", "", "en"), "/en");
-  assert.equal(counterpartPath("/blog/x", "", "en"), "/en");
+  assert.equal(counterpartPath("/tin-tuc/x", "", "en"), "/en/blog");
+  assert.equal(counterpartPath("/blog/x", "", "en"), "/en/blog");
   assert.equal(counterpartPath("/en/about/", "", "vi"), "/gioi-thieu");
   assert.equal(counterpartPath("/en/products/x", "?q=1", "vi"), "/san-pham/x?q=1");
   assert.deepEqual(languageAlternates("tre").languages, {
@@ -23,6 +24,22 @@ test("routing", () => {
     en: "https://trebinhdinh.com/en/tre-fermented-pork",
     "x-default": "https://trebinhdinh.com/tre-binh-dinh",
   });
+});
+
+test("blog helpers", () => {
+  assert.equal(blogPath("en", "how-to-eat-tre"), "/en/blog/how-to-eat-tre");
+  assert.equal(blogPath("vi"), "/tin-tuc");
+  assert.equal(blogCanonical("en", "a", "https://trebinhdinh.com/tin-tuc/a"), "/en/blog/a");
+  assert.equal(blogCanonical("en", "a", "  "), "/en/blog/a");
+  assert.equal(blogCanonical("vi", "a", "/tin-tuc/b"), "/tin-tuc/b");
+  assert.equal(blogAlternates("en", "a", null), undefined);
+  assert.equal(blogAlternates("en", "a", { slug: "b", noIndex: true }), undefined);
+  assert.deepEqual(blogAlternates("en", "a", { slug: "b" }), { languages: {
+    vi: "https://trebinhdinh.com/tin-tuc/b", en: "https://trebinhdinh.com/en/blog/a",
+    "x-default": "https://trebinhdinh.com/tin-tuc/b" } });
+  assert.deepEqual(blogAlternates("vi", "b", { slug: "a" }), blogAlternates("en", "a", { slug: "b" }));
+  assert.equal(counterpartPath("/en/blog/x", "", "vi"), "/tin-tuc");
+  assert.equal(counterpartPath("/tin-tuc", "", "en"), "/en/blog");
 });
 
 test("enContact", () => {

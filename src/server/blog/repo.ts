@@ -1,7 +1,10 @@
 import { client } from "@/sanity/client";
+import type { Lang } from "@/i18n/routing";
 import type { SanityPost } from "@/types/sanity";
 
 export type BlogSitemapItem = {
+  language: "vi" | "en";
+  pairSlug?: string | null;
   slug: { current: string };
   publishedAt?: string;
   _updatedAt?: string;
@@ -13,6 +16,7 @@ const BLOG_LIST_QUERY = `
   *[
     _type == "post" &&
     defined(slug.current) &&
+    coalesce(language, "vi") == $lang &&
     !(_id in path("drafts.**")) &&
     (!defined(publishedAt) || publishedAt <= now())
   ] | order(coalesce(publishedAt, _createdAt) desc) {
@@ -34,6 +38,7 @@ const BLOG_DETAIL_QUERY = `
   *[
     _type == "post" &&
     slug.current == $slug &&
+    coalesce(language, "vi") == $lang &&
     !(_id in path("drafts.**")) &&
     (!defined(publishedAt) || publishedAt <= now())
   ][0] {
@@ -51,11 +56,27 @@ const BLOG_DETAIL_QUERY = `
     _updatedAt,
     "authorName": author->name,
     "authorBio": pt::text(author->bio),
+    language,
+    "pair": select(
+      coalesce(language, "vi") == "en" => *[
+        _id == ^.translationOf._ref &&
+        !(_id in path("drafts.**")) &&
+        (!defined(publishedAt) || publishedAt <= now())
+      ][0] { "slug": slug.current, noIndex },
+      *[
+        _type == "post" &&
+        language == "en" &&
+        translationOf._ref == ^._id &&
+        !(_id in path("drafts.**")) &&
+        (!defined(publishedAt) || publishedAt <= now())
+      ] | order(coalesce(publishedAt, _createdAt) desc)[0] { "slug": slug.current, noIndex }
+    ),
     // Same-category posts first, then newest.
     "related": *[
       _type == "post" &&
       _id != ^._id &&
       defined(slug.current) &&
+      coalesce(language, "vi") == $lang &&
       !(_id in path("drafts.**")) &&
       (!defined(publishedAt) || publishedAt <= now())
     ] | order(count(categories[_ref in ^.^.categories[]._ref]) desc, coalesce(publishedAt, _createdAt) desc)[0...3] {
@@ -78,6 +99,7 @@ const BLOG_SLUGS_QUERY = `
   *[
     _type == "post" &&
     defined(slug.current) &&
+    coalesce(language, "vi") == $lang &&
     !(_id in path("drafts.**")) &&
     (!defined(publishedAt) || publishedAt <= now())
   ] | order(coalesce(publishedAt, _createdAt) desc) {
@@ -94,15 +116,26 @@ const BLOG_SITEMAP_QUERY = `
   ] {
     slug,
     publishedAt,
-    _updatedAt
+    _updatedAt,
+    "language": coalesce(language, "vi"),
+    "pairSlug": select(
+      coalesce(language, "vi") == "en" => *[_id == ^.translationOf._ref][0].slug.current,
+      *[
+        _type == "post" &&
+        language == "en" &&
+        translationOf._ref == ^._id &&
+        !(_id in path("drafts.**")) &&
+        (!defined(publishedAt) || publishedAt <= now())
+      ] | order(coalesce(publishedAt, _createdAt) desc)[0].slug.current
+    )
   }
 `;
 
-export const getBlogPosts = async (): Promise<SanityPost[]> => {
+export const getBlogPosts = async (lang: Lang): Promise<SanityPost[]> => {
   try {
     const posts = await client.fetch<SanityPost[]>(
       BLOG_LIST_QUERY,
-      {},
+      { lang },
       {
         next: {
           revalidate: BLOG_REVALIDATE_SECONDS,
@@ -120,6 +153,7 @@ export const getBlogPosts = async (): Promise<SanityPost[]> => {
 
 export const getBlogPostBySlug = async (
   slug: string,
+  lang: Lang,
 ): Promise<SanityPost | null> => {
   if (!slug?.trim()) {
     return null;
@@ -128,11 +162,11 @@ export const getBlogPostBySlug = async (
   try {
     const post = await client.fetch<SanityPost | null>(
       BLOG_DETAIL_QUERY,
-      { slug },
+      { slug, lang },
       {
         next: {
           revalidate: BLOG_REVALIDATE_SECONDS,
-          tags: ["sanity:blog", "sanity:blog:detail", `sanity:blog:${slug}`],
+          tags: ["sanity:blog", "sanity:blog:detail", `sanity:blog:${lang}:${slug}`],
         },
         // Keep post detail strictly on published perspective for safe public SEO.
         perspective: "published",
@@ -146,11 +180,11 @@ export const getBlogPostBySlug = async (
   }
 };
 
-export const getBlogPostSlugs = async (): Promise<string[]> => {
+export const getBlogPostSlugs = async (lang: Lang): Promise<string[]> => {
   try {
     const posts = await client.fetch<Array<{ slug?: { current?: string } }>>(
       BLOG_SLUGS_QUERY,
-      {},
+      { lang },
       {
         next: {
           revalidate: BLOG_REVALIDATE_SECONDS,

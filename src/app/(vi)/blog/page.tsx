@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 export default async function BlogIndexPage() {
-  const posts: SanityPost[] = await getBlogPostsService();
+  const posts: SanityPost[] = await getBlogPostsService("vi");
 
   // Highlight the first post if any exists
   const featuredPost = posts[0];

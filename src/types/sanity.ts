@@ -14,6 +14,8 @@ export interface SanityPost {
   _updatedAt?: string;
   authorName?: string;
   authorBio?: string;
+  language?: "vi" | "en";
+  pair?: { slug: string; noIndex?: boolean } | null;
   related?: Pick<SanityPost, "_id" | "title" | "slug" | "mainImage">[];
   mainImage?: {
     alt?: string;

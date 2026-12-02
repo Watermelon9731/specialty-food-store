@@ -79,7 +79,7 @@ function resolveCanonicalUrl(slug: string, canonicalUrl?: string) {
 
 // Generate Static Params if we want ISR
 export async function generateStaticParams() {
-  const slugs = await getBlogPostSlugsService();
+  const slugs = await getBlogPostSlugsService("vi");
   return slugs.map((slug) => ({
     slug,
   }));
@@ -224,7 +224,7 @@ function getPortableTextComponents(postTitle: string) {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const post = await getBlogPostBySlugService(slug);
+  const post = await getBlogPostBySlugService(slug, "vi");
   if (!post) {
     return {
       title: "Không tìm thấy bài viết",
@@ -282,7 +282,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post: SanityPost | null = await getBlogPostBySlugService(slug);
+  const post: SanityPost | null = await getBlogPostBySlugService(slug, "vi");
 
   if (!post) {
     notFound();

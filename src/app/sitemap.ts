@@ -68,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // EN twins of the static routes; both sides of each pair carry hreflang alternates.
-  const enKeys = (Object.keys(ROUTES) as RouteKey[]).filter((k) => k !== "productDetail");
+  const enKeys = (Object.keys(ROUTES) as RouteKey[]).filter((k) => k !== "productDetail" && k !== "blog"); // ponytail: Task 3 adds EN blog index
   const enStaticRoutes: MetadataRoute.Sitemap = enKeys.map((k) => ({
     url: baseUrl + localizedPath("en", k),
     lastModified: new Date(),
@@ -115,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const posts = await getBlogPostsForSitemapService();
-    postRoutes = posts.map((post) => ({
+    postRoutes = posts.filter((post) => post.language === "vi").map((post) => ({
       url: `${baseUrl}/tin-tuc/${post.slug.current}`,
       lastModified: new Date(post._updatedAt || post.publishedAt || new Date()),
       changeFrequency: "weekly",

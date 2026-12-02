@@ -1,7 +1,7 @@
 export type Lang = "vi" | "en";
 export type RouteKey =
   | "home" | "tre" | "products" | "productDetail"
-  | "categories" | "about" | "contact" | "terms" | "privacy";
+  | "categories" | "blog" | "about" | "contact" | "terms" | "privacy";
 
 export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   home: { vi: "/", en: "/en" },
@@ -9,6 +9,7 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   products: { vi: "/san-pham", en: "/en/products" },
   productDetail: { vi: "/san-pham/:slug", en: "/en/products/:slug" },
   categories: { vi: "/danh-muc", en: "/en/categories" },
+  blog: { vi: "/tin-tuc", en: "/en/blog" },
   about: { vi: "/gioi-thieu", en: "/en/about" },
   contact: { vi: "/lien-he", en: "/en/contact" },
   terms: { vi: "/dieu-khoan", en: "/en/terms" },
@@ -18,7 +19,7 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
 // Internal folders behind the VN rewrites in next.config.ts.
 const INTERNAL: Partial<Record<string, RouteKey>> = {
   "/products": "products", "/products/:slug": "productDetail",
-  "/categories": "categories", "/about": "about", "/contact": "contact",
+  "/categories": "categories", "/blog": "blog", "/about": "about", "/contact": "contact",
   "/terms": "terms", "/privacy": "privacy",
 };
 
@@ -35,13 +36,14 @@ function match(pathname: string): { key: RouteKey; slug?: string } | null {
   }
   const detail = /^(?:\/san-pham|\/products|\/en\/products)\/([^/]+)$/.exec(path);
   if (detail) return { key: "productDetail", slug: detail[1] };
+  if (/^(?:\/tin-tuc|\/blog|\/en\/blog)\/[^/]+$/.test(path)) return { key: "blog" };
   const key = INTERNAL[path];
   return key ? { key } : null;
 }
 
 export function counterpartPath(pathname: string, search: string, to: Lang): string {
   const m = match(pathname);
-  // ponytail: blog and unknown paths -> target home until blog is translated
+  // unknown paths -> target home
   if (!m) return localizedPath(to, "home");
   return localizedPath(to, m.key, m.slug) + search;
 }
