@@ -238,7 +238,7 @@ export async function blogPostMetadata(lang: Lang, slug: string) {
       description,
       type: "article",
       url: canonical,
-      publishedTime: post.publishedAt,
+      publishedTime: post.publishedAt ?? post._updatedAt,
       modifiedTime: post._updatedAt,
       authors: post.authorName ? [post.authorName] : undefined,
       images: imageUrl
@@ -272,7 +272,7 @@ export async function BlogPostView({ lang, slug }: { lang: Lang; slug: string })
     headline: displayTitle,
     description: post.metaDescription || post.excerpt || t.description,
     image: [post.mainImage?.asset?.url || `${baseUrl}/og-image.jpg`],
-    datePublished: post.publishedAt,
+    datePublished: post.publishedAt ?? post._updatedAt,
     dateModified: post._updatedAt || post.publishedAt,
     inLanguage: lang === "vi" ? "vi-VN" : "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
@@ -326,8 +326,8 @@ export async function BlogPostView({ lang, slug }: { lang: Lang; slug: string })
 
           <div className="flex items-center justify-center gap-2 text-sm text-slate-500 font-medium mb-8">
             <Calendar className="w-4 h-4 text-[#3a7851]" />
-            <time dateTime={post.publishedAt}>
-              {new Date(post.publishedAt).toLocaleDateString(locale, {
+            <time dateTime={post.publishedAt ?? post._updatedAt ?? ""}>
+              {new Date((post.publishedAt ?? post._updatedAt ?? "")).toLocaleDateString(locale, {
                 day: "numeric",
                 month: "long",
                 year: "numeric",

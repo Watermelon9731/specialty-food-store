@@ -95,8 +95,8 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
               <div className="p-8 md:p-12 flex flex-col justify-center">
                 <div className="flex items-center gap-2 text-sm text-[#3a7851] font-semibold mb-4">
                   <Calendar className="w-4 h-4" />
-                  <time dateTime={featuredPost.publishedAt}>
-                    {new Date(featuredPost.publishedAt).toLocaleDateString(
+                  <time dateTime={featuredPost.publishedAt ?? featuredPost._updatedAt ?? ""}>
+                    {new Date((featuredPost.publishedAt ?? featuredPost._updatedAt ?? "")).toLocaleDateString(
                       locale,
                       {
                         day: "numeric",
@@ -153,8 +153,8 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
                   <div className="p-6 flex flex-col flex-1">
                     <div className="flex items-center gap-2 text-xs text-slate-400 font-medium mb-3">
                       <Calendar className="w-3.5 h-3.5" />
-                      <time dateTime={post.publishedAt}>
-                        {new Date(post.publishedAt).toLocaleDateString(
+                      <time dateTime={post.publishedAt ?? post._updatedAt ?? ""}>
+                        {new Date((post.publishedAt ?? post._updatedAt ?? "")).toLocaleDateString(
                           locale,
                           {
                             day: "2-digit",

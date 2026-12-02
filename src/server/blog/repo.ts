@@ -25,6 +25,7 @@ const BLOG_LIST_QUERY = `
     title,
     slug,
     publishedAt,
+    _updatedAt,
     excerpt,
     mainImage {
       asset->{

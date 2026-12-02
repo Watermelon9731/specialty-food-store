@@ -4,7 +4,7 @@ export interface SanityPost {
   _id: string;
   title: string;
   slug: { current: string };
-  publishedAt: string;
+  publishedAt?: string;
   excerpt?: string;
   metaTitle?: string;
   metaDescription?: string;
