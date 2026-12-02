@@ -44,3 +44,7 @@ Verification (read-only; drafts need token with perspective=raw, public query re
  "pubEn": 0
 }
 author bioEn query: returns name "Tré Bà Liên" with bioEn set to the new bio text.
+
+## Fix round 1
+how-to-eat-tre metaTitle changed to "How to Eat Tré: 7 Ways to Serve It at Home" (42 chars, 56 with suffix). Re-uploaded; read-only query output:
+{"query":"*[_id==\"drafts.how-to-eat-tre\"]{_id,metaTitle,language}","result":[{"_id":"drafts.how-to-eat-tre","language":"en","metaTitle":"How to Eat Tré: 7 Ways to Serve It at Home"}],"syncTags":["s1:GFVFBw"],"ms":3}
