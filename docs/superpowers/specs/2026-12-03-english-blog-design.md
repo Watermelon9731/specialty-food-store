@@ -82,7 +82,7 @@ Must-have, in priority order:
 7. **GEO structure.** Each dish section opens with a one-sentence definition ("Tré is a fermented pork dish from Binh Dinh, wrapped in guava leaves…"), 120–180 words, self-contained. Visible "Last updated" date. A short FAQ at the end of the guide (shipping, shelf life, how to order) built from site facts.
 8. **Sitemap and llms.txt.** Sitemap lists EN posts with `lastModified` and alternates only for valid pairs. `llms.txt` English section lists each EN post with a one-line answer.
 
-Open (owner): the only Sanity author is the brand "Tré Bà Liên". A named person with a short English bio (e.g. the person behind 20+ years of tré making) would strengthen trust signals for Google and AI answers. Until the owner gives a name, posts keep the brand as author (Organization), with an English bio added to the author document (`bioEn`).
+Author (owner decision 2026-12-03): posts keep the brand "Tré Bà Liên" as author (Organization in JSON-LD). The author document gets an English bio field (`bioEn`) shown on EN posts, written from facts on the About page (family recipe, 20+ years making tré, Quy Nhon).
 
 ## Constraints
 
