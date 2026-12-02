@@ -5,7 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Badge } from "@/components/ui/badge";
-import { PATH } from "@/constants/path";
+import { localizedPath } from "@/i18n/routing";
+import { getDictionary } from "@/i18n";
+import { fmt } from "@/i18n/units";
+import { useLang } from "@/components/layout/LangProvider";
 import { slugifyCategory } from "@/lib/utils";
 
 type CatalogProduct = ComponentProps<typeof ProductGrid>["products"][number] & {
@@ -34,6 +37,9 @@ export function ProductCatalog({
   products: CatalogProduct[];
   categories: { id: string; name: string; slug: string }[];
 }) {
+  const lang = useLang();
+  const t = getDictionary(lang).products;
+  const listPath = localizedPath(lang, "products");
   const searchParams = useSearchParams();
   const rawCategory = searchParams.get("category");
   const activeCategory =
@@ -47,7 +53,7 @@ export function ProductCatalog({
   );
   const activeLabel =
     activeCategory === "all"
-      ? "Tất cả sản phẩm"
+      ? t.allProducts
       : (categories.find((c) => c.slug === activeCategory)?.name ??
         activeCategory);
 
@@ -58,17 +64,17 @@ export function ProductCatalog({
         <div className="container mx-auto max-w-7xl px-4 max-[375px]:px-3 md:px-6 py-3 max-[375px]:py-2.5 flex items-center gap-3 max-[375px]:gap-2 overflow-x-auto no-scrollbar">
           <SlidersHorizontal className="w-4 h-4 max-[375px]:w-3.5 max-[375px]:h-3.5 text-slate-500 shrink-0" />
           <a
-            href={PATH.PRODUCTS.ALL}
+            href={listPath}
             onClick={selectCategory}
             aria-current={activeCategory === "all" ? "page" : undefined}
             className={`${PILL} ${activeCategory === "all" ? PILL_ACTIVE : PILL_IDLE}`}
           >
-            Tất cả
+            {t.all}
           </a>
           {categories.map((cat) => (
             <a
               key={cat.id}
-              href={PATH.PRODUCTS.CATEGORY(cat.slug)}
+              href={`${listPath}?category=${cat.slug}`}
               onClick={selectCategory}
               aria-current={activeCategory === cat.slug ? "page" : undefined}
               className={`${PILL} ${activeCategory === cat.slug ? PILL_ACTIVE : PILL_IDLE}`}
@@ -87,7 +93,7 @@ export function ProductCatalog({
               {activeLabel}
             </h2>
             <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 rounded-full font-semibold">
-              {filtered.length} món
+              {fmt(t.count, { n: filtered.length })}
             </Badge>
           </div>
         </div>

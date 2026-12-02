@@ -5,7 +5,10 @@ import { ShoppingBag, MapPin, Check } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useState, useCallback } from "react";
 import Image from "next/image";
-import { PATH } from "@/constants/path";
+import { localizedPath } from "@/i18n/routing";
+import { getDictionary } from "@/i18n";
+import { fmt, unitLabel } from "@/i18n/units";
+import { useLang } from "@/components/layout/LangProvider";
 
 type ProductProps = {
   id: string;
@@ -21,8 +24,8 @@ type ProductProps = {
   isMarketPrice?: boolean | null;
 };
 
-function formatVND(amount: number) {
-  return new Intl.NumberFormat("vi-VN", {
+function formatVND(amount: number, locale: string) {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "VND",
   }).format(amount);
@@ -34,6 +37,8 @@ function ProductCard({
   product: ProductProps;
 }) {
   const { addItem } = useCart();
+  const lang = useLang();
+  const t = getDictionary(lang).product;
   const [justAdded, setJustAdded] = useState(false);
 
   const isLowStock =
@@ -72,9 +77,9 @@ function ProductCard({
       {/* ── Image area ── */}
       <div className="relative aspect-square bg-[#f5f3ef] overflow-hidden">
         <Link
-          href={PATH.PRODUCTS.DETAIL(product.slug)}
+          href={localizedPath(lang, "productDetail", product.slug)}
           className="absolute inset-0 z-10"
-          aria-label={`Xem ${product.name}`}
+          aria-label={fmt(t.viewAria, { name: product.name })}
         />
 
         {/* Placeholder / actual image */}
@@ -97,12 +102,12 @@ function ProductCard({
           )}
           {isLowStock && (
             <span className="bg-amber-500 text-white text-[10px] max-[375px]:text-[9px] font-bold uppercase tracking-wide px-2.5 max-[375px]:px-2 py-1 max-[375px]:py-0.5 rounded-full shadow-sm">
-              Sắp hết
+              {t.lowStock}
             </span>
           )}
           {isOutOfStock && (
             <span className="bg-red-500 text-white text-[10px] max-[375px]:text-[9px] font-bold uppercase tracking-wide px-2.5 max-[375px]:px-2 py-1 max-[375px]:py-0.5 rounded-full shadow-sm">
-              Hết hàng
+              {t.soldOut}
             </span>
           )}
         </div>
@@ -122,12 +127,12 @@ function ProductCard({
                 {justAdded ? (
                   <>
                     <Check className="w-4 h-4" />
-                    Đã thêm vào giỏ
+                    {t.addedShort}
                   </>
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" />
-                    Thêm vào giỏ
+                    {t.addShort}
                   </>
                 )}
               </button>
@@ -147,7 +152,7 @@ function ProductCard({
         )}
 
         {/* Name */}
-        <Link href={PATH.PRODUCTS.DETAIL(product.slug)}>
+        <Link href={localizedPath(lang, "productDetail", product.slug)}>
           <h3 className="font-bold text-slate-900 text-sm max-[375px]:text-[13px] sm:text-base leading-snug group-hover:text-[#3a7851] transition-colors duration-200 line-clamp-2 mb-1">
             {product.name}
           </h3>
@@ -164,15 +169,15 @@ function ProductCard({
           <div>
             {isMarketPrice ? (
               <span className="text-sm font-bold text-amber-600">
-                Giá theo thời điểm
+                {t.marketPriceShort}
               </span>
             ) : (
               <>
                 <span className="text-base max-[375px]:text-sm sm:text-lg font-bold text-[#3a7851]">
-                  {formatVND(product.pricePerUnit)}
+                  {formatVND(product.pricePerUnit, lang === "en" ? "en-US" : "vi-VN")}
                 </span>
                 <span className="text-slate-400 text-xs sm:text-sm ml-1">
-                  / {product.unitType}
+                  / {unitLabel(lang, product.unitType)}
                 </span>
               </>
             )}
@@ -180,7 +185,7 @@ function ProductCard({
           {!isOutOfStock && !isMarketPrice && (
             <button
               onClick={handleAddToCart}
-              aria-label={`Thêm ${product.name} vào giỏ`}
+              aria-label={fmt(t.addAria, { name: product.name })}
               className={`h-7 w-7 max-[375px]:h-[26px] max-[375px]:w-[26px] sm:h-8 sm:w-8 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
                 justAdded
                   ? "bg-emerald-500 text-white scale-110"
@@ -201,12 +206,13 @@ function ProductCard({
 }
 
 export function ProductGrid({ products }: { products: ProductProps[] }) {
+  const t = getDictionary(useLang()).product;
   if (products.length === 0) {
     return (
       <div className="py-24 text-center">
         <p className="text-5xl mb-4">🐟</p>
-        <p className="text-xl font-semibold text-slate-600">Chưa có sản phẩm</p>
-        <p className="text-slate-400 mt-2">Vui lòng quay lại sau.</p>
+        <p className="text-xl font-semibold text-slate-600">{t.emptyTitle}</p>
+        <p className="text-slate-400 mt-2">{t.emptySub}</p>
       </div>
     );
   }

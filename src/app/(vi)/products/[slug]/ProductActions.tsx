@@ -4,6 +4,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, Minus, Plus, Check } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
+import { localizedPath } from "@/i18n/routing";
+import { getDictionary } from "@/i18n";
+import { fmt, unitLabel } from "@/i18n/units";
+import { useLang } from "@/components/layout/LangProvider";
 
 type ProductActionsProps = {
   product: {
@@ -20,6 +24,8 @@ type ProductActionsProps = {
 
 export function ProductActions({ product }: ProductActionsProps) {
   const { addItem } = useCart();
+  const lang = useLang();
+  const t = getDictionary(lang).product;
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
   const isMarketPrice =
@@ -52,10 +58,10 @@ export function ProductActions({ product }: ProductActionsProps) {
     return (
       <div className="flex flex-col gap-4 mt-2">
         <a
-          href="/lien-he"
+          href={localizedPath(lang, "contact")}
           className="flex-1 h-12 max-[375px]:h-11 sm:h-14 rounded-full text-base max-[375px]:text-sm sm:text-lg font-bold shadow-lg transition-all duration-300 bg-amber-500 hover:bg-amber-600 shadow-amber-500/25 flex items-center justify-center text-white"
         >
-          <span className="flex items-center gap-2">Liên hệ đặt hàng ngay</span>
+          <span className="flex items-center gap-2">{t.contactToOrder}</span>
         </a>
       </div>
     );
@@ -64,7 +70,7 @@ export function ProductActions({ product }: ProductActionsProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3 max-[375px]:gap-2.5 sm:gap-4">
-        <span className="font-semibold text-slate-700 max-[375px]:text-sm">Số lượng:</span>
+        <span className="font-semibold text-slate-700 max-[375px]:text-sm">{t.quantity}</span>
         <div className="flex items-center border border-slate-200 rounded-full bg-white h-11 max-[375px]:h-10 sm:h-12 px-2 shadow-xs">
           <button
             onClick={handleDecrease}
@@ -86,8 +92,8 @@ export function ProductActions({ product }: ProductActionsProps) {
         </div>
         <span className="text-xs max-[375px]:text-[11px] sm:text-sm text-slate-500 w-full sm:w-auto">
           {product.stockQuantity > 0
-            ? "(Còn hàng)"
-            : "(Hết hàng)"}
+            ? t.inStock
+            : t.outOfStock}
         </span>
       </div>
 
@@ -104,12 +110,12 @@ export function ProductActions({ product }: ProductActionsProps) {
           {justAdded ? (
             <span className="flex items-center gap-2">
               <Check className="w-5 h-5" />
-              Đã thêm {quantity} {product.unitType}
+              {fmt(t.added, { qty: quantity, unit: unitLabel(lang, product.unitType) })}
             </span>
           ) : (
             <span className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5" />
-              Thêm vào giỏ hàng
+              {t.addToCart}
             </span>
           )}
         </Button>
