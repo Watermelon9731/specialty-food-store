@@ -1,42 +1,72 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { MessageCircle, X, Facebook, Mail } from "lucide-react";
+import { MessageCircle, X, Facebook, Mail, Phone } from "lucide-react";
+import { getDictionary } from "@/i18n";
+import { enContact } from "@/i18n/contact";
+import { useLang } from "./LangProvider";
 import { CONTACT_INFO } from "@/constants/path";
 import ZaloIcon from "../icons/ZaloIcon";
 import { useSelectedLayoutSegment } from "next/navigation";
 
-const CONTACT_CHANNELS = [
-  {
-    id: "zalo",
-    label: "Zalo",
-    href: CONTACT_INFO.ZALO,
-    icon: <ZaloIcon />,
-    bg: "bg-[#0068FF]",
-    hoverBg: "hover:bg-[#0055d4]",
-    shadow: "shadow-[#0068FF]/30",
-  },
-  {
-    id: "facebook",
-    label: "Facebook",
-    href: CONTACT_INFO.FACEBOOK,
-    icon: <Facebook className="w-5 h-5" />,
-    bg: "bg-[#1877F2]",
-    hoverBg: "hover:bg-[#1466d8]",
-    shadow: "shadow-[#1877F2]/30",
-  },
-  {
+const GREEN = {
+  bg: "bg-[#1a3d2b]",
+  hoverBg: "hover:bg-[#3a7851]",
+  shadow: "shadow-[#1a3d2b]/30",
+};
+
+function channelsFor(lang: "vi" | "en") {
+  const t = getDictionary(lang).contactWidget;
+  const email = {
     id: "email",
-    label: "Email",
+    label: t.email,
     href: `mailto:${CONTACT_INFO.EMAIL}`,
     icon: <Mail className="w-5 h-5" />,
-    bg: "bg-[#1a3d2b]",
-    hoverBg: "hover:bg-[#3a7851]",
-    shadow: "shadow-[#1a3d2b]/30",
-  },
-];
+    ...GREEN,
+  };
+  if (lang === "vi") {
+    return [
+      {
+        id: "zalo",
+        label: t.zalo,
+        href: CONTACT_INFO.ZALO,
+        icon: <ZaloIcon />,
+        bg: "bg-[#0068FF]",
+        hoverBg: "hover:bg-[#0055d4]",
+        shadow: "shadow-[#0068FF]/30",
+      },
+      {
+        id: "facebook",
+        label: t.facebook,
+        href: CONTACT_INFO.FACEBOOK,
+        icon: <Facebook className="w-5 h-5" />,
+        bg: "bg-[#1877F2]",
+        hoverBg: "hover:bg-[#1466d8]",
+        shadow: "shadow-[#1877F2]/30",
+      },
+      email,
+    ];
+  }
+  const c = enContact({
+    phone: process.env.NEXT_PUBLIC_EN_PHONE,
+    whatsapp: process.env.NEXT_PUBLIC_EN_WHATSAPP,
+  });
+  const wa = c.whatsappUrl(t.waText);
+  return [
+    ...(wa
+      ? [{ id: "whatsapp", label: t.whatsapp, href: wa, icon: <MessageCircle className="w-5 h-5" />, bg: "bg-[#25D366]", hoverBg: "hover:bg-[#1ebe5b]", shadow: "shadow-[#25D366]/30" }]
+      : []),
+    ...(c.tel
+      ? [{ id: "call", label: t.call, href: c.tel, icon: <Phone className="w-5 h-5" />, ...GREEN }]
+      : []),
+    email,
+  ];
+}
 
 export function FloatingContact() {
+  const lang = useLang();
+  const t = getDictionary(lang).contactWidget;
+  const CONTACT_CHANNELS = channelsFor(lang);
   const segment = useSelectedLayoutSegment(); // route nội bộ, xem Header
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -95,7 +125,7 @@ export function FloatingContact() {
               ? "bg-slate-500 hover:bg-slate-700 shadow-slate-900/30"
               : "bg-[#3a7851] hover:bg-[#0055d4] shadow-[#0068FF]/40"
           }`}
-          aria-label={isOpen ? "Đóng menu liên hệ" : "Mở menu liên hệ"}
+          aria-label={isOpen ? t.close : t.open}
         >
           {isOpen ? (
             <X className="w-6 h-6 max-[375px]:w-5 max-[375px]:h-5" />
@@ -116,7 +146,7 @@ export function FloatingContact() {
               <a
                 key={channel.id}
                 href={channel.href}
-                target={channel.href.startsWith("mailto:") ? undefined : "_blank"}
+                target={/^(mailto|tel):/.test(channel.href) ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 max-[375px]:gap-2 group"
                 style={{ transitionDelay: `${idx * 60}ms` }}

@@ -5,6 +5,7 @@ import "../globals.css";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LangProvider } from "@/components/layout/LangProvider";
 import { ClientOverlays } from "@/components/layout/ClientOverlays";
 import { BASE_OPEN_GRAPH } from "@/constants/seo";
 
@@ -85,12 +86,14 @@ export default function RootLayout({
           `}
         </Script>
         <Providers>
+          <LangProvider lang="vi">
           <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
           <ClientOverlays />
+          </LangProvider>
         </Providers>
       </body>
     </html>
