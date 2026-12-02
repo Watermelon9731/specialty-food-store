@@ -66,6 +66,24 @@ Expats in Vietnam and foreign visitors to Quy Nhon search Google in English. A b
 - Claude drafts each post in English (Sonnet), runs marketing:brand-review against `planing/POST_BRIEF.md`, then writes it to Sanity as a draft with `language: "en"` (and `translationOf` when adapting) using `SANITY_WRITE_TOKEN`. Images reuse the VI post's images where adapting; the guide reuses product images.
 - The owner reviews and publishes in https://cms.trebinhdinh.com.
 
+## SEO review (seo-geo-consultant, 2026-12-03)
+
+Must-have, in priority order:
+1. **Self canonical per language.** `resolveCanonicalUrl` builds `/tin-tuc/...`; on EN it must build `/en/blog/<slug>`. An EN post never canonicals to its VI pair (that would de-index the EN page). The Sanity `canonicalUrl` override is honoured only when it points inside the same language.
+2. **Reciprocal hreflang only between published, indexable pairs.** Pair = EN `translationOf` → VI post, both published and neither `noIndex`. Then both pages emit `vi`, `en`, `x-default` (→ VI). EN-only posts (the guide) emit no `languages` alternates. The same rule feeds the sitemap.
+3. **Localized structured data.** EN `BlogPosting` gets `inLanguage: "en"`, English `BreadcrumbList` names ("Home" → "Blog" → title, URLs `/en`, `/en/blog`), `dateModified` from `_updatedAt`, publisher Organization as today. Escape `<` as `<`.
+4. **English metadata.** `og:locale en_US`, `og:type article`, `twitter:card summary_large_image`. `metaTitle` ≤45 chars so the full title with " | Tré Bà Liên" stays 50–60; `metaDescription` 150–160 with a delivery CTA. English slugs: `binh-dinh-specialties-guide` (proposed), `tre-rom-vs-tre-hu`, `how-to-eat-tre`.
+5. **Image alt text in English.** EN documents reuse VI image assets but carry their own English `alt`.
+6. **Internal links (avoid cannibalization).**
+   - Guide targets "Binh Dinh / Quy Nhon specialties, what to eat"; each sold dish gets a short section linking to its product page; the tré section links to `/en/tre-fermented-pork` rather than repeating it.
+   - `/en/tre-fermented-pork` variants section links to the tré rơm vs tré hũ post; its FAQ "how to eat" links to the how-to-eat post.
+   - `/en` and `/en/products` link once to the guide.
+   - Each post links back to the guide and to 1–3 product pages.
+7. **GEO structure.** Each dish section opens with a one-sentence definition ("Tré is a fermented pork dish from Binh Dinh, wrapped in guava leaves…"), 120–180 words, self-contained. Visible "Last updated" date. A short FAQ at the end of the guide (shipping, shelf life, how to order) built from site facts.
+8. **Sitemap and llms.txt.** Sitemap lists EN posts with `lastModified` and alternates only for valid pairs. `llms.txt` English section lists each EN post with a one-line answer.
+
+Open (owner): the only Sanity author is the brand "Tré Bà Liên". A named person with a short English bio (e.g. the person behind 20+ years of tré making) would strengthen trust signals for Google and AI answers. Until the owner gives a name, posts keep the brand as author (Organization), with an English bio added to the author document (`bioEn`).
+
 ## Constraints
 
 - Next.js 16, Node 22, push `main` = production deploy; `yarn build` and the i18n smoke must pass.
