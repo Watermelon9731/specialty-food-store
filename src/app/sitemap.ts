@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProductsService } from "@/server/products/service";
 import { getBlogPostsForSitemapService } from "@/server/blog/service";
 import { ROUTES, localizedPath, languageAlternates, type RouteKey } from "@/i18n/routing";
+import { blogAlternates, blogPath } from "@/i18n/blog";
 import { isEnIndexable } from "@/i18n/product";
 
 export const revalidate = 3600;
@@ -68,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // EN twins of the static routes; both sides of each pair carry hreflang alternates.
-  const enKeys = (Object.keys(ROUTES) as RouteKey[]).filter((k) => k !== "productDetail" && k !== "blog"); // ponytail: Task 3 adds EN blog index
+  const enKeys = (Object.keys(ROUTES) as RouteKey[]).filter((k) => k !== "productDetail");
   const enStaticRoutes: MetadataRoute.Sitemap = enKeys.map((k) => ({
     url: baseUrl + localizedPath("en", k),
     lastModified: new Date(),
@@ -115,12 +116,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const posts = await getBlogPostsForSitemapService();
-    postRoutes = posts.filter((post) => post.language === "vi").map((post) => ({
-      url: `${baseUrl}/tin-tuc/${post.slug.current}`,
-      lastModified: new Date(post._updatedAt || post.publishedAt || new Date()),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    // EN posts marked noIndex stay out of the sitemap; hreflang only for published, indexable pairs.
+    postRoutes = posts
+      .filter((post) => post.language === "vi" || !post.noIndex)
+      .map((post) => ({
+        url: baseUrl + blogPath(post.language, post.slug.current),
+        lastModified: new Date(post._updatedAt || post.publishedAt || new Date()),
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+        alternates: blogAlternates(post.language, post.slug.current, post.pair, post.noIndex),
+      }));
   } catch (error) {
     console.error("Error generating blog sitemap routes:", error);
   }

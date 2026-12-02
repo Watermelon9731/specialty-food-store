@@ -40,7 +40,9 @@ function isBlogPath(pathname: string) {
     pathname === PATH.BLOG.ALL ||
     pathname.startsWith(`${PATH.BLOG.ALL}/`) ||
     pathname === "/blog" ||
-    pathname.startsWith("/blog/")
+    pathname.startsWith("/blog/") ||
+    pathname === "/en/blog" ||
+    pathname.startsWith("/en/blog/")
   );
 }
 

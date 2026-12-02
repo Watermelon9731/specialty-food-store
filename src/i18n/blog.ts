@@ -7,18 +7,22 @@ export function blogPath(lang: Lang, slug?: string): string {
   return slug ? `${base}/${slug}` : base;
 }
 
-// Admin override is honoured only when it is blank-free and stays inside this language's blog.
+// Admin override is honoured only when it stays inside this language's blog (relative or on our own host).
 export function blogCanonical(lang: Lang, slug: string, override?: string): string {
   const o = override?.trim();
-  return o && o.startsWith(blogPath(lang)) ? o : blogPath(lang, slug);
+  if (!o) return blogPath(lang, slug);
+  const base = blogPath(lang);
+  const path = o.startsWith("http") ? o.replace(/^https?:\/\/[^/]+/, "") : o;
+  return path === base || path.startsWith(base + "/") ? o : blogPath(lang, slug);
 }
 
 export function blogAlternates(
   lang: Lang,
   slug: string,
-  pair: { slug: string; noIndex?: boolean } | null,
+  pair: { slug: string; noIndex?: boolean } | null | undefined,
+  selfNoIndex?: boolean,
 ) {
-  if (!pair || pair.noIndex) return undefined;
+  if (!pair || pair.noIndex || selfNoIndex) return undefined;
   const vi = BASE_URL + blogPath("vi", lang === "vi" ? slug : pair.slug);
   const en = BASE_URL + blogPath("en", lang === "en" ? slug : pair.slug);
   return { languages: { vi, en, "x-default": vi } };

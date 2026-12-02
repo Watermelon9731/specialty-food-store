@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { counterpartPath } from "@/i18n/routing";
 import { getDictionary } from "@/i18n";
@@ -9,10 +9,25 @@ import { useLang } from "./LangProvider";
 function SwitchLink({ search }: { search: string }) {
   const lang = useLang();
   const other = lang === "en" ? "vi" : "en";
-  const href = counterpartPath(usePathname(), search, other);
+  const pathname = usePathname();
+  const href = counterpartPath(pathname, search, other);
+  // Pages with a real translation (blog posts) announce it as a hreflang link; prefer that over the static route map.
+  const ref = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const h = document
+      .querySelector(`link[rel="alternate"][hreflang="${other}"]`)
+      ?.getAttribute("href");
+    if (!h || !ref.current) return;
+    try {
+      ref.current.href = new URL(h, location.href).pathname + search;
+    } catch {
+      // keep the static fallback
+    }
+  }, [pathname, search, other]);
   const t = getDictionary(lang).header;
   return (
     <a
+      ref={ref}
       href={href}
       hrefLang={other}
       lang={other}

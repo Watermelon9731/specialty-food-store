@@ -417,6 +417,43 @@ const vi = {
       { h: "7. Cập nhật chính sách", p: "Chính sách có thể được điều chỉnh theo thay đổi pháp lý hoặc hoạt động vận hành. Phiên bản mới nhất luôn được đăng công khai tại trang này." },
     ],
   },
+  blog: {
+    index: {
+      title: "Tin Tức & Mẹo Hay Về Đặc Sản Bình Định",
+      description:
+        "Đọc mẹo bếp thủ công, cách bảo quản và câu chuyện ẩm thực Bình Định. Cập nhật bài mới đều đặn từ Tré Bà Liên.",
+      eyebrow: "Chuyện Bếp Nhà",
+      h1a: "Ẩm thực Xứ Nẫu &",
+      h1b: "Nhịp Sống Quê Mình.",
+      sub: "Mẹo bếp thủ công, văn hóa ẩm thực và những mẩu chuyện mộc mạc làm nên thương hiệu Tré Bà Liên.",
+      emptyTitle: "Chưa Có Bài Viết Nào",
+      emptyText: "Chúng tôi đang chuẩn bị những câu chuyện thú vị gửi đến bạn. Hãy quay lại sau nhé!",
+      emptyCta: "Xem sản phẩm",
+      featured: "Bài Nổi Bật",
+      readMore: "Đọc tiếp",
+      excerptFeatured: "Khám phá câu chuyện ẩm thực Bình Định và mẹo dùng đặc sản theo cách mộc mạc, dễ áp dụng hằng ngày.",
+      excerpt: "Bài viết chia sẻ mẹo chọn đặc sản, cách ăn ngon và câu chuyện bếp nhà xứ Nẫu.",
+    },
+    post: {
+      home: "Trang chủ",
+      blog: "Tin tức",
+      notFound: "Không tìm thấy bài viết",
+      description: "Bài viết chia sẻ mẹo dùng đặc sản Bình Định và kinh nghiệm chọn mua thực phẩm thủ công an toàn.",
+      back: "Về trang tin tức",
+      updatedLabel: "Cập nhật",
+      empty: "Nội dung bài viết đang được cập nhật...",
+      aboutAuthor: "Về tác giả",
+      aboutBrand: "Tìm hiểu thêm về Tré Bà Liên",
+      related: "Bài viết liên quan",
+      moreArticles: "Đọc thêm bài khác",
+      explore: "Khám phá Đặc Sản",
+      imageAlt: "Hình minh họa đặc sản Bình Định trong bài {title}",
+      watchVideo: "Xem video",
+      videoTitle: "Video trong bài {title}",
+      ctaTitle: "",
+      ctaText: "",
+    },
+  },
 };
 
 export default vi;

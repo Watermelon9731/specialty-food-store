@@ -4,7 +4,8 @@ import type { SanityPost } from "@/types/sanity";
 
 export type BlogSitemapItem = {
   language: "vi" | "en";
-  pairSlug?: string | null;
+  noIndex?: boolean;
+  pair?: { slug: string; noIndex?: boolean } | null;
   slug: { current: string };
   publishedAt?: string;
   _updatedAt?: string;
@@ -55,7 +56,7 @@ const BLOG_DETAIL_QUERY = `
     noIndex,
     _updatedAt,
     "authorName": author->name,
-    "authorBio": pt::text(author->bio),
+    "authorBio": select(coalesce(language, "vi") == "en" => author->bioEn, pt::text(author->bio)),
     language,
     "pair": select(
       coalesce(language, "vi") == "en" => *[
@@ -118,15 +119,20 @@ const BLOG_SITEMAP_QUERY = `
     publishedAt,
     _updatedAt,
     "language": coalesce(language, "vi"),
-    "pairSlug": select(
-      coalesce(language, "vi") == "en" => *[_id == ^.translationOf._ref][0].slug.current,
+    noIndex,
+    "pair": select(
+      coalesce(language, "vi") == "en" => *[
+        _id == ^.translationOf._ref &&
+        !(_id in path("drafts.**")) &&
+        (!defined(publishedAt) || publishedAt <= now())
+      ][0] { "slug": slug.current, noIndex },
       *[
         _type == "post" &&
         language == "en" &&
         translationOf._ref == ^._id &&
         !(_id in path("drafts.**")) &&
         (!defined(publishedAt) || publishedAt <= now())
-      ] | order(coalesce(publishedAt, _createdAt) desc)[0].slug.current
+      ] | order(coalesce(publishedAt, _createdAt) desc)[0] { "slug": slug.current, noIndex }
     )
   }
 `;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
-import { CONTACT_INFO, PATH } from "@/constants/path";
+import { CONTACT_INFO } from "@/constants/path";
 import { getDictionary } from "@/i18n";
 import { enContact, formatEnPhone } from "@/i18n/contact";
 import { localizedPath } from "@/i18n/routing";
@@ -37,8 +37,7 @@ export function Footer() {
     { href: treHref, label: t.shop.tre, highlight: true },
     { href: productsHref, label: t.shop.products, highlight: false },
     { href: localizedPath(lang, "categories"), label: t.shop.categories, highlight: false },
-    // ponytail: blog is not translated yet, so hidden in EN
-    ...(vi ? [{ href: PATH.BLOG.ALL, label: t.shop.blog, highlight: false }] : []),
+    { href: localizedPath(lang, "blog"), label: t.shop.blog, highlight: false },
   ];
   const INFO_LINKS = [
     { href: localizedPath(lang, "about"), label: t.info.about },

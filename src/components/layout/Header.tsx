@@ -7,7 +7,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { CONTACT_INFO, PATH } from "@/constants/path";
+import { CONTACT_INFO } from "@/constants/path";
 import { getDictionary } from "@/i18n";
 import { enContact, trackEnContact } from "@/i18n/contact";
 import { localizedPath } from "@/i18n/routing";
@@ -29,8 +29,7 @@ export function Header() {
   const NAV_LINKS = [
     { href: localizedPath(lang, "products"), label: t.nav.products },
     { href: localizedPath(lang, "categories"), label: t.nav.categories },
-    // ponytail: blog is not translated yet, so hidden in EN
-    ...(lang === "vi" ? [{ href: PATH.BLOG.ALL, label: t.nav.blog }] : []),
+    { href: localizedPath(lang, "blog"), label: t.nav.blog },
     { href: localizedPath(lang, "about"), label: t.nav.about },
     { href: localizedPath(lang, "contact"), label: t.nav.contact },
   ];

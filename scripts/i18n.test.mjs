@@ -32,6 +32,11 @@ test("blog helpers", () => {
   assert.equal(blogCanonical("en", "a", "https://trebinhdinh.com/tin-tuc/a"), "/en/blog/a");
   assert.equal(blogCanonical("en", "a", "  "), "/en/blog/a");
   assert.equal(blogCanonical("vi", "a", "/tin-tuc/b"), "/tin-tuc/b");
+  assert.equal(blogCanonical("en", "a", "/en/blogger"), "/en/blog/a");
+  assert.equal(blogCanonical("en", "a", "/en/blog/b"), "/en/blog/b");
+  assert.equal(blogCanonical("vi", "a", "https://trebinhdinh.com/tin-tuc/b"), "https://trebinhdinh.com/tin-tuc/b");
+  assert.equal(blogCanonical("vi", "a", "https://trebinhdinh.com/en/blog/b"), "/tin-tuc/a");
+  assert.equal(blogAlternates("en", "a", { slug: "b" }, true), undefined);
   assert.equal(blogAlternates("en", "a", null), undefined);
   assert.equal(blogAlternates("en", "a", { slug: "b", noIndex: true }), undefined);
   assert.deepEqual(blogAlternates("en", "a", { slug: "b" }), { languages: {
