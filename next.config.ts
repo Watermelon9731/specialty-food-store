@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Self-host trên Oracle VM: build ra .next/standalone (server.js + node_modules tối thiểu)
   output: "standalone",
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       { source: "/products", destination: "/san-pham", permanent: true },
