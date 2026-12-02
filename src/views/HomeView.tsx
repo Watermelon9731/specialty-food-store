@@ -1,0 +1,746 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import { getFeaturedProductsService } from "@/server/products/service";
+import {
+  Leaf,
+  ArrowRight,
+  ShieldCheck,
+  HeartHandshake,
+  Sparkles,
+  ChefHat,
+  Search,
+  PackageCheck,
+  Truck,
+  CheckCircle2,
+  MapPin,
+  Quote,
+  Facebook,
+  Mail,
+} from "lucide-react";
+import { CONTACT_INFO } from "@/constants/path";
+import Image from "next/image";
+import ZaloIcon from "@/components/icons/ZaloIcon";
+import { SITE_NAME } from "@/constants/seo";
+import { getDictionary } from "@/i18n";
+import { localizeProduct, localizeCategoryName } from "@/i18n/product";
+import { localizedPath, type Lang } from "@/i18n/routing";
+import { rich } from "@/i18n/rich";
+import { EnContactButtons } from "@/components/EnContactButtons";
+
+export async function HomeView({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang).home;
+  const en = lang === "en";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com";
+  const featuredProducts = (await getFeaturedProductsService(8)).map((p) => {
+    const loc = localizeProduct(p, lang);
+    return {
+    id: p.id,
+    slug: p.slug,
+    name: loc.name,
+    nameVi: p.name,
+    nameEn: p.nameEn,
+    pricePerUnit: Number(p.pricePerUnit),
+    unitType: p.unitType,
+    stockQuantity: p.stockQuantity,
+    origin: loc.origin,
+    category: p.ProductCategory?.[0]?.Category
+      ? { name: localizeCategoryName(p.ProductCategory[0].Category, lang) }
+      : undefined,
+    note: loc.note,
+    img: p.img,
+    isMarketPrice: p.isMarketPrice,
+    };
+  });
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${baseUrl}/#local-business`,
+    name: "Tré Bà Liên",
+    url: baseUrl,
+    image: `${baseUrl}/og-image.jpg`,
+    telephone: `${CONTACT_INFO.PHONE_CODE}${CONTACT_INFO.PHONE}`,
+    email: CONTACT_INFO.EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT_INFO.ADDRESS,
+      addressLocality: "Quy Nhơn",
+      addressRegion: "Bình Định",
+      addressCountry: "VN",
+    },
+    areaServed: "VN",
+    priceRange: "$$",
+    sameAs: [CONTACT_INFO.FACEBOOK, CONTACT_INFO.ZALO],
+  };
+  // Google reads the SERP site name from WebSite.name on the homepage.
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${baseUrl}/#website`,
+    name: SITE_NAME,
+    alternateName: ["Tré Bình Định", "trebinhdinh.com"],
+    url: `${baseUrl}/`,
+    inLanguage: "vi-VN",
+    publisher: { "@id": `${baseUrl}/#local-business` },
+  };
+  const enPhone = process.env.NEXT_PUBLIC_EN_PHONE || undefined;
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${baseUrl}/en#organization`,
+    name: "Tré Bà Liên",
+    url: `${baseUrl}/en`,
+    logo: `${baseUrl}/og-image.jpg`,
+    address: localBusinessSchema.address,
+    sameAs: [CONTACT_INFO.FACEBOOK],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      ...(enPhone ? { telephone: enPhone } : {}),
+      email: CONTACT_INFO.EMAIL,
+      availableLanguage: "English",
+    },
+  };
+  const jsonLd = JSON.stringify(en ? [organizationSchema] : [websiteSchema, localBusinessSchema]).replace(/</g, "\\u003c");
+
+  return (
+    <div className="flex flex-col min-h-screen bg-[#f8f7f4] text-slate-800 overflow-hidden selection:bg-emerald-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
+      {/* ═══════════════════════════════════════
+          1. HERO — Full-width, editorial style
+          ═══════════════════════════════════════ */}
+      <section className="relative min-h-[78vh] max-[375px]:min-h-[72vh] md:min-h-[92vh] flex items-center px-4 max-[375px]:px-3 md:px-6 overflow-hidden bg-[#f8f7f4]">
+        {/* Warm dot-grid texture */}
+        <div className="absolute inset-0 bg-[radial-gradient(#d6d3c8_1px,transparent_1px)] bg-size-[28px_28px] opacity-60 pointer-events-none" />
+
+        {/* Ambient blobs */}
+        <div className="absolute top-1/4 right-0 w-[720px] h-[720px] bg-emerald-100/50 rounded-full blur-[120px] translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-teal-50/60 rounded-full blur-[100px] -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+
+        <div className="container mx-auto max-w-7xl relative z-10 grid md:grid-cols-2 gap-8 max-[375px]:gap-6 md:gap-12 items-center py-20 max-[375px]:py-14 md:py-0">
+          {/* Left — copy */}
+          <div className="flex flex-col items-start">
+            <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-emerald-200/60 rounded-full px-4 max-[375px]:px-3 py-2 max-[375px]:py-1.5 mb-8 max-[375px]:mb-6 shadow-sm">
+              <MapPin className="w-4 h-4 max-[375px]:w-3.5 max-[375px]:h-3.5 text-[#3a7851]" />
+              <span className="text-sm max-[375px]:text-xs font-semibold text-[#3a7851]">
+                {t.badge}
+              </span>
+            </div>
+
+            <h1 className="text-4xl max-[375px]:text-[2rem] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.08] max-[375px]:leading-[1.12] mb-6 max-[375px]:mb-5">
+              {t.h1a}{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10 text-[#3a7851]">{t.h1b}</span>
+                {/* Hand-drawn underline effect */}
+                <svg
+                  className="absolute -bottom-2 left-0 w-full"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                >
+                  <path
+                    d="M2 8 C 40 2, 100 10, 198 6"
+                    stroke="#3a7851"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    opacity="0.5"
+                  />
+                </svg>
+              </span>
+              <br />
+              {t.h1c}
+            </h1>
+
+            <p className="text-base max-[375px]:text-sm sm:text-lg md:text-xl text-slate-600 mb-10 max-[375px]:mb-7 max-w-lg leading-relaxed">
+              {rich(t.lead, "text-slate-800 font-semibold")}
+            </p>
+
+            <div className="flex flex-wrap gap-4 max-[375px]:gap-3">
+              <Link href={localizedPath(lang, "products")} className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="h-14 max-[375px]:h-12 px-8 max-[375px]:px-5 rounded-full bg-[#3a7851] hover:bg-[#2f6342] text-white text-base max-[375px]:text-sm font-semibold shadow-lg shadow-[#3a7851]/25 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+                >
+                  {t.ctaProducts}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href={localizedPath(lang, "about")} className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-14 max-[375px]:h-12 px-8 max-[375px]:px-5 rounded-full border-slate-300 text-slate-700 hover:bg-white hover:border-[#3a7851] hover:text-[#3a7851] text-base max-[375px]:text-sm font-semibold transition-all duration-200 bg-white/60 backdrop-blur-sm w-full sm:w-auto"
+                >
+                  {t.ctaStory}
+                </Button>
+              </Link>
+            </div>
+
+            {/* Social proof strip */}
+            <div className="flex flex-wrap items-center gap-4 max-[375px]:gap-3 sm:gap-6 mt-10 max-[375px]:mt-7 sm:mt-12 pt-6 max-[375px]:pt-4 sm:pt-8 border-t border-slate-200/60 w-full">
+              {t.stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-2xl max-[375px]:text-xl font-bold text-[#3a7851]">
+                    {stat.value}
+                  </p>
+                  <p className="text-sm max-[375px]:text-xs text-slate-500 font-medium">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right — hero image collage */}
+          <div className="relative hidden md:flex items-center justify-center">
+            {/* Main image placeholder - tall portrait */}
+            <div className="w-[340px] h-[460px] bg-linear-to-br from-emerald-100 to-teal-200 rounded-[2.5rem] shadow-2xl shadow-emerald-900/15 overflow-hidden flex items-end justify-center relative">
+              <Image
+                src={
+                  "https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/tre-ruot.jpg"
+                }
+                fill
+                sizes="(max-width: 768px) 100vw, 340px"
+                priority
+                alt={t.heroAlt}
+                className="object-cover"
+              />
+            </div>
+
+            {/* Secondary image — offset */}
+            <div className="absolute top-10 -right-6 w-[180px] h-[220px] bg-linear-to-br from-amber-50 to-orange-100 rounded-[1.5rem] shadow-xl overflow-hidden flex items-end justify-center border-4 border-white">
+              <Image
+                src={
+                  "https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/cha-ram-tom-dat.jpg"
+                }
+                fill
+                sizes="(max-width: 768px) 100vw, 180px"
+                alt={t.chaRamName}
+                className="object-cover"
+              />
+              <div className="text-center pb-6 relative z-10">
+                <p className="text-amber-900 font-bold text-md px-2 py-1 bg-white rounded-full">
+                  {t.chaRamName}
+                </p>
+              </div>
+            </div>
+
+            {/* Floating badge */}
+            <div className="absolute -bottom-2 -left-8 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 flex items-center gap-3">
+              <div className="h-10 w-10 bg-emerald-100 rounded-xl flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-[#3a7851]" />
+              </div>
+              <div>
+                <p className="font-bold text-slate-900 text-sm">
+                  {t.shipTitle}
+                </p>
+                <p className="text-slate-500 text-xs">{t.shipSub}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          2. COMMITMENTS — Icon cards, staggered
+          ═══════════════════════════════════════ */}
+      <section className="py-16 max-[375px]:py-12 md:py-20 bg-white px-4 max-[375px]:px-3">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-8 max-[375px]:mb-6 md:mb-10 gap-4">
+            <div className="flex flex-col items-center md:items-start">
+              <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 mb-4 rounded-full px-4 py-1.5">
+                <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                {t.motto}
+              </Badge>
+              <h2 className="text-3xl max-[375px]:text-2xl md:text-5xl font-bold text-slate-900 leading-tight">
+                {t.mottoTitle}
+              </h2>
+            </div>
+            <p className="text-[#3a7851] font-semibold max-w-sm text-lg max-[375px]:text-base md:text-right leading-relaxed">
+              {t.mottoSub}
+            </p>
+          </div>
+
+          {/* Mobile visual for the "we sell what we eat" motto */}
+          <div className="md:hidden grid grid-cols-2 gap-3 max-[375px]:gap-2.5 mb-6 sm:mb-8">
+            <div className="relative aspect-4/3 rounded-[1.5rem] max-[375px]:rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+              <Image
+                src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/bep-tong-hop.jpg"
+                alt={t.kitchenAlt}
+                fill
+                sizes="(max-width: 768px) 50vw, 0px"
+                loading="lazy"
+                className="object-cover"
+              />
+              <span className="absolute left-2.5 bottom-2.5 bg-white/85 backdrop-blur-sm text-[#1a3d2b] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
+                {t.kitchenCaption}
+              </span>
+            </div>
+            <div className="relative aspect-4/3 rounded-[1.5rem] max-[375px]:rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+              <Image
+                src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/tre-ruot.jpg"
+                alt={t.treAlt}
+                fill
+                sizes="(max-width: 768px) 50vw, 0px"
+                loading="lazy"
+                className="object-cover"
+              />
+              <span className="absolute left-2.5 bottom-2.5 bg-white/85 backdrop-blur-sm text-[#1a3d2b] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
+                {t.treCaption}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 max-[375px]:gap-2.5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+            {[
+              {
+                icon: <Leaf className="h-6 w-6" />,
+                color: "emerald",
+                title: t.commitments[0].title,
+                desc: t.commitments[0].desc,
+                offset: false,
+              },
+              {
+                icon: <ShieldCheck className="h-6 w-6" />,
+                color: "teal",
+                title: t.commitments[1].title,
+                desc: t.commitments[1].desc,
+                offset: true,
+              },
+              {
+                icon: <HeartHandshake className="h-6 w-6" />,
+                color: "emerald",
+                title: t.commitments[2].title,
+                desc: t.commitments[2].desc,
+                offset: false,
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className={`group bg-slate-50 hover:bg-white border border-slate-100 hover:border-emerald-200 rounded-2xl max-[375px]:rounded-xl md:rounded-[2rem] p-4 max-[375px]:p-3.5 md:p-8 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-0.5 md:hover:-translate-y-1 ${
+                  item.offset ? "md:mt-8" : ""
+                }`}
+              >
+                <div className="flex items-start gap-3 max-[375px]:gap-2.5 md:block">
+                  <div
+                    className={`h-11 w-11 max-[375px]:h-10 max-[375px]:w-10 md:h-14 md:w-14 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center mb-0 md:mb-6 max-[375px]:mb-0 text-${item.color}-600 bg-${item.color}-50 border border-${item.color}-100 group-hover:bg-${item.color}-600 group-hover:text-white group-hover:border-transparent transition-all duration-300`}
+                  >
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base max-[375px]:text-[15px] md:text-xl font-bold text-slate-900 mb-1.5 md:mb-3">
+                      {item.title}
+                    </h3>
+                    <p className="text-slate-500 text-xs md:text-sm leading-snug md:leading-relaxed line-clamp-3 md:line-clamp-none">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          3. STORY — Dark green editorial block
+          ═══════════════════════════════════════ */}
+      <section className="bg-[#1a3d2b] text-white py-20 md:py-24 overflow-hidden relative">
+        {/* Decorative large leaf outline */}
+        <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 opacity-5 pointer-events-none">
+          <Leaf className="w-[500px] h-[500px]" />
+        </div>
+
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
+          <div className="grid md:grid-cols-2 gap-20 items-center">
+            {/* Image side */}
+            <div className="relative">
+              <div className="aspect-4/5 bg-[#2a5c3e] rounded-[2.5rem] overflow-hidden shadow-2xl ring-1 ring-white/10">
+                {/* Placeholder for actual image */}
+                <Image
+                  src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/bep-tong-hop.jpg"
+                  alt={t.storyImgAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 45vw"
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                />
+              </div>
+              {/* Floating stat card */}
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-3 max-[375px]:bottom-2 md:left-auto md:translate-x-0 md:-bottom-6 bg-linear-to-br from-amber-50 to-orange-100 border border-white/20 p-3.5 max-[375px]:p-3 md:p-5 rounded-2xl md:rounded-3xl shadow-xl md:shadow-2xl w-[86%] max-w-[260px] md:w-[220px]">
+                <div className="flex items-center gap-2.5 max-[375px]:gap-2 md:gap-3">
+                  <span className="font-bold text-2xl max-[375px]:text-xl md:text-3xl text-amber-600">
+                    {t.yearsBig}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-amber-700 font-semibold text-sm max-[375px]:text-xs md:text-base leading-tight">
+                      {t.yearsLabel}
+                    </p>
+                    <p className="text-amber-700/80 text-[11px] max-[375px]:text-[10px] md:text-xs leading-snug">
+                      {t.place}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Text side */}
+            <div className="pt-0">
+              <Badge className="bg-white/10 text-emerald-300 border-white/10 mb-6 px-4 py-1.5 rounded-full text-xs tracking-widest uppercase font-semibold">
+                {t.storyBadge}
+              </Badge>
+
+              <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-[1.2]">
+                {t.storyH2a}{" "}
+                <span className="text-emerald-400 italic">
+                  {t.storyH2b}
+                </span>
+              </h2>
+
+              <div className="space-y-5 text-emerald-50/80 text-base leading-relaxed">
+                <p>{t.storyP1}</p>
+                <p>{t.storyP2}</p>
+              </div>
+
+              {/* Pull quote */}
+              <div className="mt-8 border-l-2 border-emerald-400 pl-5">
+                <Quote className="w-5 h-5 text-emerald-400 mb-2" />
+                <p className="text-emerald-200 italic font-medium">
+                  {t.storyQuote}
+                </p>
+              </div>
+
+              <Link href={localizedPath(lang, "about")} className="inline-block mt-10">
+                <Button
+                  variant="outline"
+                  className="rounded-full border-emerald-500/40 text-emerald-300 hover:bg-white hover:border-emerald-400 h-12 px-7 gap-2 group bg-transparent"
+                >
+                  {t.storyCta}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          4. PROCESS — Horizontal timeline
+          ═══════════════════════════════════════ */}
+      <section className="py-16 max-[375px]:py-12 md:py-24 bg-[#f8f7f4] px-4 max-[375px]:px-3 md:px-6 border-b border-slate-200/60">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-10 max-[375px]:mb-8 md:mb-20">
+            <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 mb-4 rounded-full px-4 py-1.5">
+              {t.processBadge}
+            </Badge>
+            <h2 className="text-3xl max-[375px]:text-2xl md:text-4xl font-bold text-slate-900 mb-3 md:mb-4">
+              {t.processTitle}
+            </h2>
+            <p className="text-slate-500 text-base max-[375px]:text-sm md:text-lg">
+              {t.processSub}
+            </p>
+          </div>
+
+          <div className="relative grid grid-cols-1 gap-3 max-[375px]:gap-2.5 md:grid-cols-4 md:gap-4">
+            {/* Connector line */}
+            <div className="hidden md:block absolute top-13 left-[15%] right-[15%] border-t-2 border-dashed border-slate-300" />
+
+            {[
+              {
+                num: "01",
+                icon: <Search className="w-6 h-6" />,
+                title: t.steps[0].title,
+                desc: t.steps[0].desc,
+              },
+              {
+                num: "02",
+                icon: <ChefHat className="w-6 h-6" />,
+                title: t.steps[1].title,
+                desc: t.steps[1].desc,
+              },
+              {
+                num: "03",
+                icon: <PackageCheck className="w-6 h-6" />,
+                title: t.steps[2].title,
+                desc: t.steps[2].desc,
+              },
+              {
+                num: "04",
+                icon: <Truck className="w-6 h-6" />,
+                title: t.steps[3].title,
+                desc: t.steps[3].desc,
+              },
+            ].map((step, idx) => (
+              <div
+                key={idx}
+                className="relative group z-10 bg-white md:bg-transparent rounded-2xl max-[375px]:rounded-xl md:rounded-none border border-slate-100 md:border-0 p-3.5 max-[375px]:p-3 md:p-0 shadow-sm md:shadow-none"
+              >
+                <div className="flex items-start gap-3 max-[375px]:gap-2.5 md:flex-col md:items-center md:text-center">
+                  <div className="w-14 h-14 max-[375px]:w-12 max-[375px]:h-12 md:w-26 md:h-26 bg-white border-2 border-slate-200 group-hover:border-[#3a7851] rounded-2xl md:rounded-3xl flex flex-col items-center justify-center mb-0 md:mb-5 shadow-sm group-hover:shadow-lg group-hover:shadow-emerald-900/10 transition-all duration-300 shrink-0">
+                    <span className="text-[#3a7851] mb-0.5 md:mb-1">
+                      {step.icon}
+                    </span>
+                    <span className="text-[10px] max-[375px]:text-[9px] md:text-xs font-bold text-slate-400 tracking-widest">
+                      {step.num}
+                    </span>
+                  </div>
+                  <div className="min-w-0 pt-0.5 md:pt-0">
+                    <h3 className="text-base max-[375px]:text-[15px] md:text-lg font-bold text-slate-900 mb-1 md:mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-slate-500 text-xs md:text-sm leading-snug md:leading-relaxed max-w-none md:max-w-[180px]">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          5. FEATURED PRODUCTS
+          ═══════════════════════════════════════ */}
+      <section className="py-24 px-4 md:px-6 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-5">
+            <div>
+              <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 mb-4 rounded-full px-4 py-1.5">
+                <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                {t.featuredBadge}
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+                {t.featuredTitle}
+              </h2>
+            </div>
+            <Link href={localizedPath(lang, "products")}>
+              <Button
+                variant="outline"
+                className="rounded-full border-[#3a7851] text-[#3a7851] hover:bg-[#3a7851] hover:text-white px-7 h-11 font-semibold transition-all duration-200"
+              >
+                {t.viewAll}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <ProductGrid products={featuredProducts} />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          5b. TRÉ SPOTLIGHT — full-width editorial CTA
+          ═══════════════════════════════════════ */}
+      <section className="relative overflow-hidden bg-[#1a1208] py-20 px-4 md:px-6">
+        {/* Warm amber ambient glow */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[700px] h-[400px] bg-amber-600/20 rounded-full blur-[120px]" />
+        </div>
+        {/* Dot texture */}
+        <div className="absolute inset-0 bg-[radial-gradient(#6b4c1e33_1px,transparent_1px)] bg-size-[24px_24px] pointer-events-none" />
+
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* ── Left: visual ── */}
+            <div className="relative flex items-center justify-center">
+              {/* Main product card */}
+              <div className="w-[300px] md:w-[340px] h-[380px] md:h-[440px] bg-linear-to-br from-amber-900/60 to-amber-950 rounded-[2.5rem] border border-amber-700/30 shadow-2xl shadow-amber-900/40 flex flex-col items-center justify-end pb-14 relative overflow-hidden">
+                <Image
+                  src="https://oepinbezzuykjqxxdrzn.supabase.co/storage/v1/object/public/tre-ba-lien/chen-tre.jpg"
+                  alt={t.spotAlt}
+                  fill
+                  sizes="(max-width: 768px) 85vw, 340px"
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="text-center relative z-10">
+                  <p className="text-white font-bold text-xl tracking-tight drop-shadow">
+                    {t.spotName}
+                  </p>
+                  <p className="text-amber-300 text-sm mt-1 font-medium">
+                    {t.spotPlace}
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating leaf chip */}
+              <div className="absolute top-4 -right-2 md:-right-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
+                <Leaf className="w-6 h-6 text-amber-200" />
+                <div>
+                  <p className="text-white font-bold text-sm">{t.leafChip}</p>
+                  <p className="text-amber-300/80 text-xs">{t.leafChipSub}</p>
+                </div>
+              </div>
+
+              {/* Floating rơm chip */}
+              <div className="absolute -bottom-2 -left-2 md:-left-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl px-4 py-3 shadow-xl">
+                <p className="text-xs text-amber-300/70 font-semibold uppercase tracking-wider">
+                  {t.strawChip}
+                </p>
+                <p className="text-white font-bold text-sm">{t.strawChipSub}</p>
+              </div>
+            </div>
+
+            {/* ── Right: copy ── */}
+            <div className="flex flex-col">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-400 mb-5">
+                <span className="h-px w-8 bg-amber-600 block" />
+                {t.spotLabel}
+              </span>
+
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">
+                {t.spotH2a}
+                <br />
+                <span className="text-amber-400">{t.spotH2b}</span>
+                <br />
+                {t.spotH2c}
+              </h2>
+
+              <p className="text-amber-100/70 text-base leading-relaxed mb-8 max-w-md">
+                {rich(t.spotDesc, "text-amber-200")}
+              </p>
+
+              {/* Ingredient badges */}
+              <div className="flex flex-wrap gap-2 mb-10">
+                {t.spotTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 text-amber-200 border border-white/15"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Trust stats */}
+              <div className="flex gap-8 mb-10 pb-10 border-b border-white/10">
+                {t.spotStats.map((s) => (
+                  <div key={s.label}>
+                    <p className="text-2xl font-bold text-amber-400">
+                      {s.value}
+                    </p>
+                    <p className="text-xs text-amber-200/60 font-medium mt-0.5">
+                      {s.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <Link href={localizedPath(lang, "tre")} className="inline-flex self-start">
+                <Button
+                  size="lg"
+                  className="h-14 px-12 rounded-full bg-amber-300 hover:bg-amber-400 text-amber-950 font-bold text-md shadow-2xl shadow-amber-900/40 hover:scale-105 transition-all duration-200 gap-2"
+                >
+                  {t.spotCta}
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {!en && (
+        <>
+      {/* ═══════════════════════════════════════
+          6. TESTIMONIAL — Simple, warm quote
+          ═══════════════════════════════════════ */}
+      <section className="py-20 bg-emerald-50 px-4">
+        <div className="container mx-auto max-w-3xl text-center">
+          <Quote className="w-10 h-10 text-emerald-300 mx-auto mb-6" />
+          <p className="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed italic mb-8">
+            "Đặt thử một lần vì tò mò, giờ cứ 2 tuần là order lại. Tré rơm ở đây
+            chua vừa, dai giòn, hoàn toàn khác với loại ngoài chợ."
+          </p>
+          <div className="flex items-center justify-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold">
+              L
+            </div>
+            <div className="text-left">
+              <p className="font-semibold text-slate-900 text-sm">
+                Nguyễn Thuỳ Linh
+              </p>
+              <p className="text-slate-500 text-xs">
+                Khách hàng tại TP. Hồ Chí Minh
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+        </>
+      )}
+
+      {/* ═══════════════════════════════════════
+          7. BOTTOM CTA — Bold & clean
+          ═══════════════════════════════════════ */}
+      <section className="py-20 px-4 md:px-6 bg-white border-t border-slate-100">
+        <div className="container mx-auto max-w-5xl">
+          <div className="bg-[#1a3d2b] rounded-[3rem] py-20 px-8 md:px-20 relative overflow-hidden text-center">
+            {/* Glow */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[500px] h-[300px] bg-emerald-500/20 rounded-full blur-[80px]" />
+            </div>
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
+                {t.ctaH2a}
+                <br className="hidden md:block" /> {t.ctaH2b}
+              </h2>
+              <p className="text-emerald-200 text-lg md:text-xl font-light mb-10 max-w-xl mx-auto leading-relaxed">
+                {t.ctaDesc}
+              </p>
+              {en ? (
+                <EnContactButtons
+                  tone="dark"
+                  className="justify-center"
+                  text={getDictionary("en").contactWidget.waText}
+                />
+              ) : (
+              <div className="flex flex-col sm:flex-row gap-5 justify-center">
+                <a
+                  href={CONTACT_INFO.ZALO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    size="lg"
+                    className="h-14 px-8 rounded-full bg-[#0068FF] text-white hover:bg-[#0055d4] font-bold text-base shadow-2xl hover:scale-105 transition-all duration-200 gap-2 w-full sm:w-auto"
+                  >
+                    <ZaloIcon />
+                    Zalo
+                  </Button>
+                </a>
+                <a
+                  href={CONTACT_INFO.FACEBOOK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    size="lg"
+                    className="h-14 px-8 rounded-full bg-[#1877F2] text-white hover:bg-[#1466d8] font-bold text-base shadow-2xl hover:scale-105 transition-all duration-200 gap-2 w-full sm:w-auto"
+                  >
+                    <Facebook className="h-5 w-5" />
+                    Facebook
+                  </Button>
+                </a>
+                <a href={`mailto:${CONTACT_INFO.EMAIL}`}>
+                  <Button
+                    size="lg"
+                    className="h-14 px-8 rounded-full bg-white/15 text-white hover:bg-white/25 font-bold text-base shadow-2xl hover:scale-105 transition-all duration-200 gap-2 border border-white/30 w-full sm:w-auto"
+                  >
+                    <Mail className="h-5 w-5" />
+                    Email
+                  </Button>
+                </a>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,6 +1,17 @@
-// Temporary stub (Task 3); replaced by the real home page in a later task.
-export const dynamic = "error";
+import { HomeView } from "@/views/HomeView";
+import { languageAlternates, localizedPath } from "@/i18n/routing";
 
-export default function EnHome() {
-  return <h1>Tre Ba Lien</h1>;
+export const revalidate = 60;
+
+export const metadata = {
+  description:
+    "Handmade tré rơm, nem chả, chả ram and dried squid from a home kitchen in Quy Nhon, Binh Dinh. No borax, no preservatives. Cold-packed and shipped nationwide.",
+  alternates: {
+    canonical: localizedPath("en", "home"),
+    ...languageAlternates("home"),
+  },
+};
+
+export default function EnHomePage() {
+  return <HomeView lang="en" />;
 }
