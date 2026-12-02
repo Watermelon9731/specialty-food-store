@@ -17,6 +17,6 @@ out() {
 }
 case "$MODE" in
   --baseline) out | tee "$FILE" ;;
-  --compare) out > "$FILE.now"; diff "$FILE" "$FILE.now" && echo "NO DIFF"; rc=$?; cat "$FILE.now" >/dev/null; exit $rc ;;
+  --compare) diff "$FILE" <(out) && echo "NO DIFF" ;;
   *) out ;;
 esac

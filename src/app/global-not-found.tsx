@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "404 | Trẻ Bình Định",
+  title: "404 | Tré Bà Liên",
   robots: { index: false, follow: false },
 };
 
