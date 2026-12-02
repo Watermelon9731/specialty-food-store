@@ -201,6 +201,15 @@ export function TreView({ lang }: { lang: Lang }) {
                   {t.story}
                 </Button>
               </Link>
+              {!en && (
+                <Link
+                  href={localizedPath("en", "tre")}
+                  hrefLang="en"
+                  className="self-center text-sm font-semibold text-slate-500 underline underline-offset-4 hover:text-[#3a7851]"
+                >
+                  English
+                </Link>
+              )}
             </div>
 
             {/* Trust strip */}

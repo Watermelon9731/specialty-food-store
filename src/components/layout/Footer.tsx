@@ -257,6 +257,11 @@ export function Footer() {
             © {new Date().getFullYear()}
             {t.copyright}
           </p>
+          {vi && (
+            <Link href={localizedPath("en", "home")} hrefLang="en" className="hover:text-white transition-colors">
+              English
+            </Link>
+          )}
         </div>
       </div>
     </footer>

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getProductsService } from "@/server/products/service";
 import { getBlogPostsForSitemapService } from "@/server/blog/service";
+import { ROUTES, localizedPath, languageAlternates, type RouteKey } from "@/i18n/routing";
+import { isEnIndexable } from "@/i18n/product";
 
 export const revalidate = 3600;
 
@@ -65,22 +67,47 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  // EN twins of the static routes; both sides of each pair carry hreflang alternates.
+  const enKeys = (Object.keys(ROUTES) as RouteKey[]).filter((k) => k !== "productDetail");
+  const enStaticRoutes: MetadataRoute.Sitemap = enKeys.map((k) => ({
+    url: baseUrl + localizedPath("en", k),
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: k === "home" || k === "tre" ? 0.9 : 0.6,
+    alternates: languageAlternates(k),
+  }));
+  const viKeyByUrl = new Map(enKeys.map((k) => [baseUrl + localizedPath("vi", k), k]));
+  for (const r of staticRoutes) {
+    const k = viKeyByUrl.get(r.url === baseUrl ? baseUrl + "/" : r.url);
+    if (k) r.alternates = languageAlternates(k);
+  }
+
   // NOTE: Admin routes (/admin, /admin/orders, /admin/login, etc.)
   // are intentionally excluded — they are blocked in robots.ts as well.
 
   let productRoutes: MetadataRoute.Sitemap = [];
+  let enProductRoutes: MetadataRoute.Sitemap = [];
   let postRoutes: MetadataRoute.Sitemap = [];
 
   try {
     const products = await getProductsService();
 
-    productRoutes = products.map((product) => ({
-      url: `${baseUrl}/san-pham/${product.slug}`,
+    const entry = (product: (typeof products)[number], lang: "vi" | "en") => ({
+      url: baseUrl + localizedPath(lang, "productDetail", product.slug),
       lastModified: new Date(
         product.updatedAt || product.createdAt || new Date(),
       ),
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.8,
+    });
+    // Only products with an English name get an EN URL, and only those carry hreflang.
+    productRoutes = products.map((p) => ({
+      ...entry(p, "vi"),
+      ...(isEnIndexable(p) && { alternates: languageAlternates("productDetail", p.slug) }),
+    }));
+    enProductRoutes = products.filter(isEnIndexable).map((p) => ({
+      ...entry(p, "en"),
+      alternates: languageAlternates("productDetail", p.slug),
     }));
   } catch (error) {
     console.error("Error generating product sitemap routes:", error);
@@ -98,5 +125,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error generating blog sitemap routes:", error);
   }
 
-  return [...staticRoutes, ...productRoutes, ...postRoutes];
+  return [...staticRoutes, ...enStaticRoutes, ...productRoutes, ...enProductRoutes, ...postRoutes];
 }
