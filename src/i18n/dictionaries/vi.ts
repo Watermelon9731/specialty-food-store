@@ -82,7 +82,7 @@ const vi = {
     increaseAria: "Tăng",
     clearAll: "Xoá tất cả sản phẩm",
     freeShipPre: "Miễn phí vận chuyển cho đơn từ",
-    freeShipAmount: "300.000₫",
+    freeShipAmount: "500.000₫",
     subtotal: "Tạm tính ({n} món)",
     shipping: "Phí vận chuyển",
     shipFree: "Miễn phí",
@@ -94,7 +94,7 @@ const vi = {
     orderWhatsapp: "Order via WhatsApp",
     orderCall: "Call to order",
     continue: "Tiếp tục mua sắm",
-    footnote: "Zalo · Facebook · Email · Đổi trả 7 ngày · Giao toàn quốc",
+    footnote: "Zalo · Facebook · Email · Đổi trả trong 24 giờ · Giao toàn quốc",
     emailSubject: "Đơn hàng mới - Tré Bà Liên",
   },
   product: {
@@ -289,7 +289,7 @@ const vi = {
     huTags: ["Dễ gửi xa", "Cấp đông 30 ngày", "Ăn dần"],
     variants: {
       "tre-rom-binh-dinh": { name: "Tré Rơm Truyền Thống", weight: "150g / 1 cây", badge: "Đẹp mắt" },
-      "combo-tre-rom-5-cay": { name: "Tré Rơm Combo", weight: "5 cây (~750g tré)", badge: "Tiết kiệm" },
+      "combo-tre-rom-5-cay": { name: "Tré Rơm Combo", weight: "5 cây (~750g, chỉ tính nhân thịt)", badge: "Tiết kiệm" },
       "tre-hu-binh-dinh": { name: "Tré Hũ Tiện Lợi", weight: "500g / 1 hũ", badge: "Ăn dần" },
       "combo-tre-hu-2-hu": { name: "Tré Hũ Combo", weight: "1kg / 2 hũ", badge: "Tiết kiệm" },
     } as Record<string, { name: string; weight: string; badge: string }>,

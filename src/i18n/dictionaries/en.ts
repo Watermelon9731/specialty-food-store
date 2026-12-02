@@ -84,7 +84,7 @@ const en: Dictionary = {
     increaseAria: "Increase quantity",
     clearAll: "Remove all items",
     freeShipPre: "Free shipping on orders from",
-    freeShipAmount: "300,000₫",
+    freeShipAmount: "500,000₫",
     subtotal: "Subtotal ({n} items)",
     shipping: "Shipping",
     shipFree: "Free",
@@ -96,7 +96,7 @@ const en: Dictionary = {
     orderWhatsapp: "Order via WhatsApp",
     orderCall: "Call to order",
     continue: "Continue shopping",
-    footnote: "7-day returns · Delivery across Vietnam",
+    footnote: "Returns within 24 hours · Delivery across Vietnam",
     emailSubject: "New order - Tré Bà Liên",
   },
   product: {
@@ -289,10 +289,9 @@ const en: Dictionary = {
     huTitle: "Tré in jars",
     huDesc: "Sealed in plastic jars, it **keeps longer**, travels easily, and suits eating a little at a time or shipping far.",
     huTags: ["Easy to ship", "30 days frozen", "Eat a little at a time"],
-    // TODO(owner): confirm 750g vs 1kg for the rơm combo (VN page says ~750g)
     variants: {
       "tre-rom-binh-dinh": { name: "Traditional Tré Rơm", weight: "150g / 1 stick", badge: "Eye-catching" },
-      "combo-tre-rom-5-cay": { name: "Tré Rơm Combo", weight: "5 sticks (~750g tré)", badge: "Save more" },
+      "combo-tre-rom-5-cay": { name: "Tré Rơm Combo", weight: "5 sticks (~750g, meat filling only)", badge: "Save more" },
       "tre-hu-binh-dinh": { name: "Convenient Tré in a Jar", weight: "500g / 1 jar", badge: "Eat over time" },
       "combo-tre-hu-2-hu": { name: "Tré in Jars Combo", weight: "1kg / 2 jars", badge: "Save more" },
     } as Record<string, { name: string; weight: string; badge: string }>,

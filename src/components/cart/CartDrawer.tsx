@@ -260,7 +260,7 @@ export function CartDrawer() {
               <div className="flex justify-between text-slate-500">
                 <span>{t.shipping}</span>
                 <span className="text-emerald-600 font-medium">
-                  {subtotal >= 300000 ? t.shipFree : t.shipLater}
+                  {subtotal >= 500000 ? t.shipFree : t.shipLater}
                 </span>
               </div>
               <div className="flex justify-between font-bold text-base text-slate-900 pt-2 border-t border-slate-100">

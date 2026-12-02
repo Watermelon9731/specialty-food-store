@@ -28,7 +28,6 @@ import { EnContactButtons } from "@/components/EnContactButtons";
 // ─── Product variants ─────────────────────────────────────────────────────────
 // Shared by both languages: slug, price (VND) and highlight live here; name, weight and badge
 // come from the dictionary (tre.variants[slug]).
-// TODO(owner): confirm 750g vs 1kg for the rơm combo (VN page shows ~750g).
 const TRE_ROM = [
   { slug: "tre-rom-binh-dinh", price: 40000, highlight: true },
   { slug: "combo-tre-rom-5-cay", price: 180000, highlight: false },
