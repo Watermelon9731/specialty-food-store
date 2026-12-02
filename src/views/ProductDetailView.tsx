@@ -59,6 +59,8 @@ export async function ProductDetailView({ lang, slug }: { lang: Lang; slug: stri
       id: p.id,
       slug: p.slug,
       name: l.name,
+      nameVi: p.name,
+      nameEn: p.nameEn,
       pricePerUnit: Number(p.pricePerUnit),
       unitType: p.unitType,
       stockQuantity: p.stockQuantity,
@@ -263,6 +265,8 @@ export async function ProductDetailView({ lang, slug }: { lang: Lang; slug: stri
                 product={{
                   id: product.id,
                   name: loc.name,
+                  nameVi: product.name,
+                  nameEn: product.nameEn,
                   slug: product.slug,
                   pricePerUnit: Number(product.pricePerUnit),
                   unitType: product.unitType,

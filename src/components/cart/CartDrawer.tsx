@@ -8,8 +8,9 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useCart, type CartItem } from "@/hooks/use-cart";
-import { CONTACT_INFO, PATH } from "@/constants/path";
+import { useCart } from "@/hooks/use-cart";
+import { CONTACT_INFO } from "@/constants/path";
+import { localizedPath } from "@/i18n/routing";
 import {
   Trash2,
   Plus,
@@ -21,59 +22,24 @@ import {
   MessageCircle,
   Facebook,
   Mail,
+  Phone,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-
-function formatVND(amount: number) {
-  return new Intl.NumberFormat("vi-VN", {
-    style: "currency",
-    currency: "VND",
-  }).format(amount);
-}
-
-/**
- * Build the order message text used across all channels.
- */
-function buildOrderMessage(items: CartItem[], subtotal: number): string {
-  const lines = [
-    "🛒 ĐƠN HÀNG MỚI - Tré Bà Liên",
-    "━━━━━━━━━━━━━━━━━",
-    "",
-    ...items.map(
-      (item, idx) =>
-        `${idx + 1}. ${item.name}\n   Số lượng: ${item.quantity} ${item.unitType}\n   Đơn giá: ${formatVND(item.price)}\n   Thành tiền: ${formatVND(item.price * item.quantity)}`,
-    ),
-    "",
-    "━━━━━━━━━━━━━━━━━",
-    `💰 Tổng cộng: ${formatVND(subtotal)}`,
-    "",
-    "📦 Thông tin giao hàng:",
-    "Họ tên: ",
-    "SĐT: ",
-    "Địa chỉ: ",
-    "",
-    "Cảm ơn bạn đã đặt hàng tại Tré Bà Liên! 🙏",
-  ];
-  return lines.join("\n");
-}
+import { getDictionary } from "@/i18n";
+import { fmt, unitLabel } from "@/i18n/units";
+import { buildOrderMessage, formatVND as fmtVND } from "@/i18n/order";
+import { enContact, trackEnContact } from "@/i18n/contact";
+import { useLang } from "@/components/layout/LangProvider";
 
 /** Zalo deep-link with pre-filled message */
-function buildZaloOrderUrl(items: CartItem[], subtotal: number): string {
-  const message = encodeURIComponent(buildOrderMessage(items, subtotal));
-  return `${CONTACT_INFO.ZALO}?text=${message}`;
-}
-
-/** Facebook Messenger deep-link */
-function buildFacebookOrderUrl(): string {
-  return CONTACT_INFO.FACEBOOK_MESSENGER;
+function buildZaloOrderUrl(message: string): string {
+  return `${CONTACT_INFO.ZALO}?text=${encodeURIComponent(message)}`;
 }
 
 /** mailto: link with pre-filled subject and body */
-function buildEmailOrderUrl(items: CartItem[], subtotal: number): string {
-  const subject = encodeURIComponent("Đơn hàng mới - Tré Bà Liên");
-  const body = encodeURIComponent(buildOrderMessage(items, subtotal));
-  return `mailto:${CONTACT_INFO.EMAIL}?subject=${subject}&body=${body}`;
+function buildEmailOrderUrl(subject: string, message: string): string {
+  return `mailto:${CONTACT_INFO.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
 export function CartDrawer() {
@@ -86,19 +52,42 @@ export function CartDrawer() {
   );
   const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
 
+  const lang = useLang();
+  const en = lang === "en";
+  const t = getDictionary(lang).cart;
+  const locale = en ? "en-US" : "vi-VN";
+  const formatVND = (n: number) => fmtVND(n, locale);
+  const units = getDictionary(lang).units as Record<string, string>;
+  const itemName = (i: { name: string; nameEn?: string }) =>
+    en ? i.nameEn || i.name : i.name;
+  const message = () => buildOrderMessage(items, subtotal, lang, units);
+  const c = enContact({
+    phone: process.env.NEXT_PUBLIC_EN_PHONE,
+    whatsapp: process.env.NEXT_PUBLIC_EN_WHATSAPP,
+  });
+
   const handleOrderViaZalo = () => {
-    const url = buildZaloOrderUrl(items, subtotal);
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(buildZaloOrderUrl(message()), "_blank", "noopener,noreferrer");
   };
 
   const handleOrderViaFacebook = () => {
-    const url = buildFacebookOrderUrl();
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(CONTACT_INFO.FACEBOOK_MESSENGER, "_blank", "noopener,noreferrer");
   };
 
   const handleOrderViaEmail = () => {
-    const url = buildEmailOrderUrl(items, subtotal);
-    window.location.href = url;
+    if (en) trackEnContact("email");
+    window.location.assign(buildEmailOrderUrl(t.emailSubject, message()));
+  };
+
+  const handleOrderViaWhatsapp = () => {
+    trackEnContact("whatsapp");
+    const url = c.whatsappUrl(message());
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleOrderViaCall = () => {
+    trackEnContact("call");
+    if (c.tel) window.location.assign(c.tel);
   };
 
   return (
@@ -116,19 +105,19 @@ export function CartDrawer() {
               </div>
               <div>
                 <SheetTitle className="text-white font-bold text-lg leading-none">
-                  Giỏ hàng
+                  {t.title}
                 </SheetTitle>
                 <p className="text-emerald-300 text-xs mt-0.5 font-medium">
                   {totalItems > 0
-                    ? `${totalItems} sản phẩm trong giỏ`
-                    : "Giỏ hàng trống"}
+                    ? fmt(t.countInCart, { n: totalItems })
+                    : t.empty}
                 </p>
               </div>
             </div>
             <button
               onClick={() => setOpen(false)}
               className="h-8 w-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-              aria-label="Đóng giỏ hàng"
+              aria-label={t.closeAria}
             >
               <X className="h-4 w-4 text-white" />
             </button>
@@ -145,10 +134,10 @@ export function CartDrawer() {
               </div>
               <div>
                 <p className="text-lg font-bold text-slate-700 mb-1">
-                  Giỏ hàng đang trống
+                  {t.emptyTitle}
                 </p>
                 <p className="text-slate-400 text-sm max-w-[200px] mx-auto leading-relaxed">
-                  Thêm đặc sản Bình Định vào giỏ để bắt đầu đặt hàng.
+                  {t.emptySub}
                 </p>
               </div>
               <Button
@@ -156,7 +145,7 @@ export function CartDrawer() {
                 asChild
                 className="rounded-full bg-[#1a3d2b] hover:bg-[#3a7851] text-white px-7 h-11 font-semibold"
               >
-                <Link href={PATH.PRODUCTS.ALL}>Khám phá sản phẩm →</Link>
+                <Link href={localizedPath(lang, "products")}>{t.explore}</Link>
               </Button>
             </div>
           ) : (
@@ -171,7 +160,7 @@ export function CartDrawer() {
                     {item.image ? (
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={itemName(item)}
                         fill
                         sizes="72px"
                         className="object-cover"
@@ -185,19 +174,19 @@ export function CartDrawer() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2 mb-1">
                       <p className="text-sm font-bold text-slate-900 line-clamp-2 leading-snug">
-                        {item.name}
+                        {itemName(item)}
                       </p>
                       <button
                         onClick={() => removeItem(item.id)}
                         className="shrink-0 h-6 w-6 rounded-full bg-slate-100 hover:bg-red-50 hover:text-red-500 flex items-center justify-center text-slate-400 transition-colors"
-                        aria-label="Xoá sản phẩm"
+                        aria-label={t.removeAria}
                       >
                         <X className="h-3 w-3" />
                       </button>
                     </div>
 
                     <p className="text-xs text-slate-400 mb-3 font-medium">
-                      / {item.unitType}
+                      / {en ? unitLabel(lang, item.unitType) : item.unitType}
                     </p>
 
                     <div className="flex items-center justify-between">
@@ -210,7 +199,7 @@ export function CartDrawer() {
                               ? updateQuantity(item.id, item.quantity - 1)
                               : removeItem(item.id)
                           }
-                          aria-label="Giảm"
+                          aria-label={t.decreaseAria}
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -223,7 +212,7 @@ export function CartDrawer() {
                             updateQuantity(item.id, item.quantity + 1)
                           }
                           disabled={item.quantity >= item.stock}
-                          aria-label="Tăng"
+                          aria-label={t.increaseAria}
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -244,7 +233,7 @@ export function CartDrawer() {
                 className="w-full flex items-center justify-center gap-2 text-xs text-slate-400 hover:text-red-500 transition-colors py-2 font-medium"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                Xoá tất cả sản phẩm
+                {t.clearAll}
               </button>
             </div>
           )}
@@ -257,25 +246,25 @@ export function CartDrawer() {
             <div className="flex items-center gap-2.5 bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2.5">
               <Tag className="w-4 h-4 text-emerald-600 shrink-0" />
               <p className="text-xs text-emerald-700 font-medium">
-                Miễn phí vận chuyển cho đơn từ{" "}
-                <span className="font-bold">300.000₫</span>
+                {t.freeShipPre}{" "}
+                <span className="font-bold">{t.freeShipAmount}</span>
               </p>
             </div>
 
             {/* Totals */}
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-500">
-                <span>Tạm tính ({totalItems} món)</span>
+                <span>{fmt(t.subtotal, { n: totalItems })}</span>
                 <span>{formatVND(subtotal)}</span>
               </div>
               <div className="flex justify-between text-slate-500">
-                <span>Phí vận chuyển</span>
+                <span>{t.shipping}</span>
                 <span className="text-emerald-600 font-medium">
-                  {subtotal >= 300000 ? "Miễn phí" : "Tính khi đặt hàng"}
+                  {subtotal >= 300000 ? t.shipFree : t.shipLater}
                 </span>
               </div>
               <div className="flex justify-between font-bold text-base text-slate-900 pt-2 border-t border-slate-100">
-                <span>Tổng cộng</span>
+                <span>{t.total}</span>
                 <span className="text-[#1a3d2b] text-lg">
                   {formatVND(subtotal)}
                 </span>
@@ -284,38 +273,64 @@ export function CartDrawer() {
 
             {/* CTA buttons — 3 checkout channels */}
             <div className="space-y-2">
+              {!en && (
+                <>
               <Button
                 className="w-full h-12 rounded-full bg-[#0068FF] hover:bg-[#0055d4] text-white font-bold text-sm shadow-lg shadow-[#0068FF]/20 transition-all hover:scale-[1.02] gap-2"
                 onClick={handleOrderViaZalo}
               >
                 <MessageCircle className="h-4 w-4" />
-                Đặt hàng qua Zalo
+                {t.orderZalo}
               </Button>
               <Button
                 className="w-full h-12 rounded-full bg-[#1877F2] hover:bg-[#1466d8] text-white font-bold text-sm shadow-lg shadow-[#1877F2]/20 transition-all hover:scale-[1.02] gap-2"
                 onClick={handleOrderViaFacebook}
               >
                 <Facebook className="h-4 w-4" />
-                Nhắn tin qua Facebook
+                {t.orderFacebook}
               </Button>
+                </>
+              )}
+              {en && (
+                <>
+              {c.whatsappUrl("") && (
+                <Button
+                  className="w-full h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-sm shadow-lg shadow-[#25D366]/20 transition-all hover:scale-[1.02] gap-2"
+                  onClick={handleOrderViaWhatsapp}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t.orderWhatsapp}
+                </Button>
+              )}
+              {c.tel && (
+                <Button
+                  className="w-full h-12 rounded-full bg-[#1a3d2b] hover:bg-[#3a7851] text-white font-bold text-sm shadow-lg shadow-[#1a3d2b]/20 transition-all hover:scale-[1.02] gap-2"
+                  onClick={handleOrderViaCall}
+                >
+                  <Phone className="h-4 w-4" />
+                  {t.orderCall}
+                </Button>
+              )}
+                </>
+              )}
               <Button
                 className="w-full h-12 rounded-full bg-[#1a3d2b] hover:bg-[#3a7851] text-white font-bold text-sm shadow-lg shadow-[#1a3d2b]/20 transition-all hover:scale-[1.02] gap-2"
                 onClick={handleOrderViaEmail}
               >
                 <Mail className="h-4 w-4" />
-                Gửi đơn qua Email
+                {t.orderEmail}
               </Button>
               <Button
                 variant="ghost"
                 className="w-full h-10 rounded-full text-slate-500 hover:text-[#1a3d2b] hover:bg-slate-100 font-medium text-sm"
                 onClick={() => setOpen(false)}
               >
-                Tiếp tục mua sắm
+                {t.continue}
               </Button>
             </div>
 
             <p className="text-[10px] text-slate-400 text-center leading-relaxed">
-              Zalo · Facebook · Email · Đổi trả 7 ngày · Giao toàn quốc
+              {t.footnote}
             </p>
           </div>
         )}

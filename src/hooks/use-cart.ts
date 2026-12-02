@@ -4,6 +4,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export interface CartItem {
   id: string;
   name: string;
+  nameEn?: string;
   price: number;
   quantity: number;
   unitType: string;

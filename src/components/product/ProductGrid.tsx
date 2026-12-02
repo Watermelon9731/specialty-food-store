@@ -14,6 +14,8 @@ type ProductProps = {
   id: string;
   slug: string;
   name: string;
+  nameVi?: string;
+  nameEn?: string | null;
   pricePerUnit: number;
   unitType: string;
   stockQuantity?: number;
@@ -58,7 +60,8 @@ function ProductCard({
 
       addItem({
         id: product.id,
-        name: product.name,
+        name: product.nameVi ?? product.name,
+        nameEn: product.nameEn || undefined,
         price: product.pricePerUnit,
         quantity: 1,
         unitType: product.unitType,

@@ -13,6 +13,8 @@ type ProductActionsProps = {
   product: {
     id: string;
     name: string;
+    nameVi?: string;
+    nameEn?: string | null;
     slug: string;
     pricePerUnit: number;
     unitType: string;
@@ -40,7 +42,8 @@ export function ProductActions({ product }: ProductActionsProps) {
 
     addItem({
       id: product.id,
-      name: product.name,
+      name: product.nameVi ?? product.name,
+      nameEn: product.nameEn || undefined,
       price: product.pricePerUnit,
       quantity,
       unitType: product.unitType,

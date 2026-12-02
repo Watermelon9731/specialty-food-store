@@ -23,6 +23,8 @@ export async function ProductsView({ lang }: { lang: Lang }) {
     id: p.id,
     slug: p.slug,
     name: loc.name,
+    nameVi: p.name,
+    nameEn: p.nameEn,
     pricePerUnit: Number(p.pricePerUnit),
     unitType: p.unitType,
     stockQuantity: p.stockQuantity,

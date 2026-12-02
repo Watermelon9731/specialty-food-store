@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Facebook, Mail, Phone } from "lucide-react";
 import { getDictionary } from "@/i18n";
-import { enContact } from "@/i18n/contact";
+import { enContact, trackEnContact } from "@/i18n/contact";
 import { useLang } from "./LangProvider";
 import { CONTACT_INFO } from "@/constants/path";
 import ZaloIcon from "../icons/ZaloIcon";
@@ -150,7 +150,10 @@ export function FloatingContact() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 max-[375px]:gap-2 group"
                 style={{ transitionDelay: `${idx * 60}ms` }}
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  if (lang === "en") trackEnContact(channel.id as "whatsapp" | "call" | "email");
+                  setIsOpen(false);
+                }}
               >
                 {/* Label tooltip */}
                 <span className="bg-[#3a7851] text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap sm:block hidden">
