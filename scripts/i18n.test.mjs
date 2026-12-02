@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
+import { readFileSync } from "node:fs";
 import { enContact } from "../src/i18n/contact.ts";
 
 test("routing", () => {
@@ -13,6 +14,8 @@ test("routing", () => {
   assert.equal(counterpartPath("/en", "", "vi"), "/");
   assert.equal(counterpartPath("/tin-tuc/x", "", "en"), "/en");
   assert.equal(counterpartPath("/blog/x", "", "en"), "/en");
+  assert.equal(counterpartPath("/en/about/", "", "vi"), "/gioi-thieu");
+  assert.equal(counterpartPath("/en/products/x", "?q=1", "vi"), "/san-pham/x?q=1");
   assert.deepEqual(languageAlternates("tre").languages, {
     vi: "https://trebinhdinh.com/tre-binh-dinh",
     en: "https://trebinhdinh.com/en/tre-fermented-pork",
@@ -27,5 +30,8 @@ test("enContact", () => {
   assert.equal(enContact({ phone: "+84912345678" }).tel, "tel:+84912345678");
   assert.equal(enContact({ phone: "+84912345678" }).primary, "call");
   assert.equal(enContact({ phone: "+84912345678", whatsapp: "true" }).whatsappUrl("Hi there"), "https://wa.me/84912345678?text=Hi%20there");
-  assert.ok(!JSON.stringify(enContact({})).includes("939062018"));
+  assert.equal(enContact({}).whatsappUrl("x"), null);
+  assert.ok(!readFileSync(new URL("../src/i18n/contact.ts", import.meta.url), "utf8").includes("939062018"));
+  assert.equal(enContact({ whatsapp: "true" }).primary, "email");
+  assert.equal(enContact({ whatsapp: "true" }).whatsappUrl("x"), null);
 });
