@@ -1,15 +1,15 @@
 "use client";
 
+import { Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { counterpartPath } from "@/i18n/routing";
 import { getDictionary } from "@/i18n";
 import { useLang } from "./LangProvider";
 
-export function LanguageSwitch() {
+function SwitchLink({ search }: { search: string }) {
   const lang = useLang();
   const other = lang === "en" ? "vi" : "en";
-  const qs = useSearchParams().toString();
-  const href = counterpartPath(usePathname(), qs ? `?${qs}` : "", other);
+  const href = counterpartPath(usePathname(), search, other);
   const t = getDictionary(lang).header;
   return (
     <a
@@ -21,5 +21,19 @@ export function LanguageSwitch() {
     >
       {t.switchLabel}
     </a>
+  );
+}
+
+function WithSearch() {
+  const qs = useSearchParams().toString();
+  return <SwitchLink search={qs ? `?${qs}` : ""} />;
+}
+
+// useSearchParams needs a Suspense boundary on static pages; the fallback keeps the link in static HTML.
+export function LanguageSwitch() {
+  return (
+    <Suspense fallback={<SwitchLink search="" />}>
+      <WithSearch />
+    </Suspense>
   );
 }

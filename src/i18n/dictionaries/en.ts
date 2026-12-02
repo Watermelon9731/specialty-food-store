@@ -2,8 +2,8 @@ import type { Dictionary } from "../index";
 
 const en: Dictionary = {
   common: {
-    brand: "Tre Ba Lien",
-    tagline: "Tre & Nem Cha from Binh Dinh",
+    brand: "Tré Bà Liên",
+    tagline: "Tré & Nem Chả from Binh Dinh",
   },
   header: {
     nav: {
@@ -12,7 +12,7 @@ const en: Dictionary = {
       blog: "",
       about: "About us",
       contact: "Contact",
-      tre: "Binh Dinh Tre",
+      tre: "Binh Dinh Tré",
     },
     cartAria: "Open cart",
     cart: "Cart",
@@ -21,7 +21,7 @@ const en: Dictionary = {
     menuAria: "Open menu",
     menuTitle: "Navigation menu",
     featuredEyebrow: "Featured specialty",
-    featuredTitle: "Handmade tre rom",
+    featuredTitle: "Handmade tré rơm",
     featuredSub: "Binh Dinh · Fermented in guava leaves · Hand-wrapped",
     featuredCta: "View now →",
     switchLabel: "Tiếng Việt",
@@ -29,16 +29,16 @@ const en: Dictionary = {
   },
   footer: {
     eyebrow: "The house specialty",
-    heading: "Handmade Binh Dinh tre rom",
+    heading: "Handmade Binh Dinh tré rơm",
     sub: "Fermented in guava leaves · No borax · Wrapped by hand, one roll at a time",
-    ctaTre: "See Binh Dinh tre",
+    ctaTre: "See Binh Dinh tré",
     ctaAll: "See all products",
     blurb:
-      "Tre rom, nem cha and cha ram made by hand in our home kitchen in Quy Nhon. No borax, no preservatives. What we eat at home is what we sell.",
+      "Tré rơm, nem chả and chả ram made by hand in our home kitchen in Quy Nhon. No borax, no preservatives. What we eat at home is what we sell.",
     address: "Quy Nhon, Binh Dinh",
     shopTitle: "Shop",
     shop: {
-      tre: "Binh Dinh Tre",
+      tre: "Binh Dinh Tré",
       products: "All products",
       categories: "Specialty categories",
       blog: "",
@@ -57,7 +57,7 @@ const en: Dictionary = {
       "Small-scale handmade production",
       "Nationwide delivery, cold-packed",
     ],
-    copyright: " Tre Ba Lien · Quy Nhon, Binh Dinh. All rights reserved.",
+    copyright: " Tré Bà Liên · Quy Nhon, Binh Dinh. All rights reserved.",
   },
   contactWidget: {
     close: "Close contact menu",
@@ -67,7 +67,7 @@ const en: Dictionary = {
     email: "Email",
     call: "Call",
     whatsapp: "WhatsApp",
-    waText: "Hi, I'd like to order from Tre Ba Lien.",
+    waText: "Hi, I'd like to order from Tré Bà Liên.",
   },
   cart: {},
   product: {},

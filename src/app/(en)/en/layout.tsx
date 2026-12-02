@@ -18,16 +18,21 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_BASE_URL ?? "https://trebinhdinh.com",
   ),
   title: {
-    default: "Tre Ba Lien | Handmade Binh Dinh Tre Rom & Nem Cha",
-    template: "%s | Tre Ba Lien",
+    default: "Tré Bà Liên | Handmade Binh Dinh Tré Rơm & Nem Chả",
+    template: "%s | Tré Bà Liên",
   },
   description:
-    "Handmade tre rom, nem cha and cha ram from a home kitchen in Quy Nhon, Binh Dinh. Naturally fermented in guava leaves, no borax, no preservatives. Delivered nationwide.",
-  authors: [{ name: "Tre Ba Lien" }],
-  creator: "Tre Ba Lien",
-  publisher: "Tre Ba Lien",
+    "Handmade tré rơm, nem chả and chả ram from a home kitchen in Quy Nhơn, Binh Dinh. Fermented naturally in guava leaves, no borax, no preservatives. Cold-packed.",
+  authors: [{ name: "Tré Bà Liên" }],
+  creator: "Tré Bà Liên",
+  publisher: "Tré Bà Liên",
   formatDetection: { email: false, address: false, telephone: false },
-  openGraph: { ...BASE_OPEN_GRAPH, type: "website", locale: "en_US" },
+  openGraph: {
+    ...BASE_OPEN_GRAPH,
+    type: "website",
+    locale: "en_US",
+    images: [{ ...BASE_OPEN_GRAPH.images[0], alt: "Tré Bà Liên - Binh Dinh specialties" }],
+  },
   twitter: { card: "summary_large_image" },
   robots: {
     index: true,

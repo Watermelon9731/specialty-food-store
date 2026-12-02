@@ -15,7 +15,7 @@ import { useCart } from "@/hooks/use-cart";
 import { ChefHat, Menu, ShoppingBag, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BrandLogo from "../brand-logo/BrandLogo";
 import ZaloIcon from "../icons/ZaloIcon";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -102,9 +102,7 @@ export function Header() {
 
         {/* ── Right actions ── */}
         <div className="flex items-center gap-1.5 max-[375px]:gap-1 sm:gap-2">
-          <Suspense fallback={null}>
-            <LanguageSwitch />
-          </Suspense>
+          <LanguageSwitch />
 
           {/* Cart */}
           <button
