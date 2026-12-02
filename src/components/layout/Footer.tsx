@@ -3,7 +3,7 @@
 import { useSelectedLayoutSegment } from "next/navigation";
 import { CONTACT_INFO, PATH } from "@/constants/path";
 import { getDictionary } from "@/i18n";
-import { enContact } from "@/i18n/contact";
+import { enContact, formatEnPhone } from "@/i18n/contact";
 import { localizedPath } from "@/i18n/routing";
 import { useLang } from "./LangProvider";
 import { formatPhoneNumber } from "@/lib/utils";
@@ -122,7 +122,7 @@ export function Footer() {
                     className="flex items-center gap-2.5 text-emerald-200/80 hover:text-emerald-300 transition-colors group"
                   >
                     <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
-                    {enPhone.slice(4)}
+                    {formatEnPhone(enPhone.slice(4))}
                   </a>
                 )}
                 <a

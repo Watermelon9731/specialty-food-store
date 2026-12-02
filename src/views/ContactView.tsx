@@ -4,6 +4,7 @@ import { ChefHat, Mail, MapPin, Phone } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import type { Lang } from "@/i18n/routing";
 import { EnContactButtons } from "@/components/EnContactButtons";
+import { formatEnPhone } from "@/i18n/contact";
 
 // English contact page: no form, just WhatsApp / call / email. The Vietnamese page keeps its own client page.
 export function ContactView({ lang }: { lang: Lang }) {
@@ -11,7 +12,7 @@ export function ContactView({ lang }: { lang: Lang }) {
   const phone = process.env.NEXT_PUBLIC_EN_PHONE || undefined;
   const cards = [
     ...(phone
-      ? [{ icon: <Phone className="w-5 h-5" />, label: t.phoneLabel, value: phone, color: "bg-[#25D366]" }]
+      ? [{ icon: <Phone className="w-5 h-5" />, label: t.phoneLabel, value: formatEnPhone(phone), color: "bg-[#25D366]" }]
       : []),
     { icon: <Mail className="w-5 h-5" />, label: t.emailLabel, value: CONTACT_INFO.EMAIL, color: "bg-[#1a3d2b]" },
     { icon: <MapPin className="w-5 h-5" />, label: t.addressLabel, value: t.address, color: "bg-emerald-600" },

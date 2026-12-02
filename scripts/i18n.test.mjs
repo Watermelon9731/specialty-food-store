@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
 import { readFileSync } from "node:fs";
-import { enContact, trackEnContact } from "../src/i18n/contact.ts";
+import { enContact, trackEnContact, formatEnPhone } from "../src/i18n/contact.ts";
 import { buildOrderMessage } from "../src/i18n/order.ts";
 import { localizeProduct, isEnIndexable, localizeCategoryName, enProductTitle, enProductDescription } from "../src/i18n/product.ts";
 
@@ -83,4 +83,9 @@ test("trackEnContact", () => {
   assert.deepEqual(calls, [["event", "en_contact_click", { method: "call", page: "/en/products" }]]);
   globalThis.window = {};
   trackEnContact("email"); // no gtag: must not throw
+});
+
+test("formatEnPhone groups VN mobile numbers", () => {
+  assert.equal(formatEnPhone("+84353526385"), "+84 353 526 385");
+  assert.equal(formatEnPhone("+6591234567"), "+6591234567");
 });
