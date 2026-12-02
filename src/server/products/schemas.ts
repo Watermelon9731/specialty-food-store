@@ -18,6 +18,10 @@ export const ProductSchema = z.object({
     .optional()
     .default([]),
   note: z.string().optional().or(z.literal("")),
+  nameEn: z.string().optional().or(z.literal("")),
+  descriptionEn: z.string().optional().or(z.literal("")),
+  noteEn: z.string().optional().or(z.literal("")),
+  originEn: z.string().optional().or(z.literal("")),
   isMarketPrice: z.boolean().default(false).optional(),
 });
 

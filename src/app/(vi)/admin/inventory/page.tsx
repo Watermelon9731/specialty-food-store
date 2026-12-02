@@ -81,6 +81,10 @@ const BLANK: CreateProductPayload = {
   img: "",
   images: [],
   note: "",
+  nameEn: "",
+  descriptionEn: "",
+  noteEn: "",
+  originEn: "",
 };
 
 export default function InventoryPage() {
@@ -167,6 +171,10 @@ export default function InventoryPage() {
       img: product.img ?? "",
       images: product.images ?? [],
       note: product.note ?? "",
+      nameEn: product.nameEn ?? "",
+      descriptionEn: product.descriptionEn ?? "",
+      noteEn: product.noteEn ?? "",
+      originEn: product.originEn ?? "",
     });
     setFormError(null);
     setDialogOpen(true);
@@ -338,6 +346,48 @@ export default function InventoryPage() {
                     className="h-10 rounded-xl"
                   />
                 </FormField>
+
+                <div className="space-y-3 rounded-xl border border-dashed p-3">
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Tiếng Anh (tùy chọn). Để trống tên EN thì trang /en không
+                    được index.
+                  </p>
+                  <FormField label="Tên (EN)">
+                    <Input
+                      id="nameEn"
+                      value={form.nameEn || ""}
+                      onChange={handleField("nameEn")}
+                      className="h-10 rounded-xl"
+                    />
+                  </FormField>
+                  <FormField label="Mô tả (EN)">
+                    <textarea
+                      id="descriptionEn"
+                      value={form.descriptionEn || ""}
+                      onChange={handleField("descriptionEn")}
+                      rows={2}
+                      className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-xs resize-none focus:outline-none focus:ring-1 focus:ring-ring"
+                    />
+                  </FormField>
+                  <div className="grid grid-cols-2 gap-3">
+                    <FormField label="Ghi chú thẻ (EN)">
+                      <Input
+                        id="noteEn"
+                        value={form.noteEn || ""}
+                        onChange={handleField("noteEn")}
+                        className="h-10 rounded-xl"
+                      />
+                    </FormField>
+                    <FormField label="Xuất xứ (EN)">
+                      <Input
+                        id="originEn"
+                        value={form.originEn || ""}
+                        onChange={handleField("originEn")}
+                        className="h-10 rounded-xl"
+                      />
+                    </FormField>
+                  </div>
+                </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <FormField label="URL Hình ảnh chính (Thumbnail)">

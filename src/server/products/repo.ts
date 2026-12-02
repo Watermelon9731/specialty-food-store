@@ -10,9 +10,13 @@ const PUBLIC_PRODUCT_SELECT = `
   stockQuantity,
   origin,
   note,
+  nameEn,
+  descriptionEn,
+  noteEn,
+  originEn,
   img,
   isMarketPrice,
-  ProductCategory(Category(id, name))
+  ProductCategory(Category(id, name, nameEn))
 `;
 
 export const getProducts = async () => {

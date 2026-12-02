@@ -23,7 +23,7 @@ export async function GET(request: Request) {
 
     let query = db
       .from("Product")
-      .select("*, ProductCategory(categoryId, Category(id, name))", {
+      .select("*, ProductCategory(categoryId, Category(id, name, nameEn))", {
         count: "exact",
       })
       .eq("isDeleted", false)
@@ -87,6 +87,10 @@ export async function POST(request: Request) {
       images,
       note,
       isMarketPrice,
+      nameEn,
+      descriptionEn,
+      noteEn,
+      originEn,
     } = body;
     const cleanedDescription = sanitizeDescription(description);
 
@@ -124,6 +128,10 @@ export async function POST(request: Request) {
         img: img || null,
         images: Array.isArray(images) ? images : [],
         note: note || null,
+        nameEn: nameEn || null,
+        descriptionEn: descriptionEn || null,
+        noteEn: noteEn || null,
+        originEn: originEn || null,
         isMarketPrice: !!isMarketPrice,
       })
       .select()
@@ -151,7 +159,7 @@ export async function POST(request: Request) {
     // Refetch to get the joined data
     const { data: completeProduct } = await db
       .from("Product")
-      .select("*, ProductCategory(categoryId, Category(id, name))")
+      .select("*, ProductCategory(categoryId, Category(id, name, nameEn))")
       .eq("id", product.id)
       .single();
 
@@ -208,6 +216,9 @@ export async function PATCH(request: Request) {
     if (updates.img !== undefined) updateData.img = updates.img;
     if (updates.images !== undefined) updateData.images = updates.images;
     if (updates.note !== undefined) updateData.note = updates.note;
+    for (const k of ["nameEn", "descriptionEn", "noteEn", "originEn"] as const) {
+      if (updates[k] !== undefined) updateData[k] = updates[k] || null;
+    }
     if (updates.isMarketPrice !== undefined)
       updateData.isMarketPrice = updates.isMarketPrice;
     if (isMarketPrice === true) {
@@ -243,7 +254,7 @@ export async function PATCH(request: Request) {
     // Refetch to get the joined data
     const { data: completeProduct } = await db
       .from("Product")
-      .select("*, ProductCategory(categoryId, Category(id, name))")
+      .select("*, ProductCategory(categoryId, Category(id, name, nameEn))")
       .eq("id", id)
       .single();
 

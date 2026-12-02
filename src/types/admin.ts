@@ -83,6 +83,7 @@ export type DashboardStats = {
 export type ProductCategory = {
   id: string;
   name: string;
+  nameEn?: string | null;
   description?: string | null;
   image?: string | null;
 };
@@ -104,6 +105,10 @@ export type Product = {
   img: string | null;
   images: string[] | null;
   note: string | null;
+  nameEn: string | null;
+  descriptionEn: string | null;
+  noteEn: string | null;
+  originEn: string | null;
   isMarketPrice: boolean;
   createdAt: string;
   updatedAt: string;
@@ -124,6 +129,10 @@ export type CreateProductPayload = {
   img?: string | null;
   images?: string[] | null;
   note?: string | null;
+  nameEn?: string | null;
+  descriptionEn?: string | null;
+  noteEn?: string | null;
+  originEn?: string | null;
   isMarketPrice?: boolean;
 };
 

@@ -75,3 +75,12 @@ ON "Order" FOR ALL USING (true);
 -- InventoryLog: Only admins can read/write
 CREATE POLICY "Admins can manage inventory logs" 
 ON "InventoryLog" FOR ALL USING (true);
+
+-- 8. English content columns (i18n phase 1). Safe to re-run.
+ALTER TABLE "Product"
+  ADD COLUMN IF NOT EXISTS "nameEn" TEXT,
+  ADD COLUMN IF NOT EXISTS "descriptionEn" TEXT,
+  ADD COLUMN IF NOT EXISTS "noteEn" TEXT,
+  ADD COLUMN IF NOT EXISTS "originEn" TEXT;
+ALTER TABLE "Category"
+  ADD COLUMN IF NOT EXISTS "nameEn" TEXT;

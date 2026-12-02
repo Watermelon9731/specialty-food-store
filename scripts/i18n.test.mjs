@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
 import { readFileSync } from "node:fs";
 import { enContact } from "../src/i18n/contact.ts";
+import { localizeProduct, isEnIndexable, localizeCategoryName } from "../src/i18n/product.ts";
 
 test("routing", () => {
   assert.equal(localizedPath("en", "productDetail", "abc"), "/en/products/abc");
@@ -34,4 +35,17 @@ test("enContact", () => {
   assert.ok(!readFileSync(new URL("../src/i18n/contact.ts", import.meta.url), "utf8").includes("939062018"));
   assert.equal(enContact({ whatsapp: "true" }).primary, "email");
   assert.equal(enContact({ whatsapp: "true" }).whatsappUrl("x"), null);
+});
+
+test("product localization", () => {
+  const p = { name: "Tré rơm", description: "Mô tả", note: "n", origin: "Quy Nhơn", nameEn: null };
+  assert.deepEqual(localizeProduct(p, "en"), { name: "Tré rơm", description: null, note: null, origin: null });
+  assert.equal(localizeProduct({ ...p, nameEn: "Straw-wrapped tré" }, "en").name, "Straw-wrapped tré");
+  assert.equal(localizeProduct(p, "vi").description, "Mô tả");
+  assert.equal(isEnIndexable(p), false);
+  assert.equal(isEnIndexable({ nameEn: "  " }), false);
+  assert.equal(isEnIndexable({ nameEn: "X" }), true);
+  assert.equal(localizeCategoryName({ name: "Tré", nameEn: null }, "en"), "Tré");
+  assert.equal(localizeCategoryName({ name: "Tré", nameEn: "Fermented pork" }, "en"), "Fermented pork");
+  assert.equal(localizeCategoryName({ name: "Tré", nameEn: "Fermented pork" }, "vi"), "Tré");
 });

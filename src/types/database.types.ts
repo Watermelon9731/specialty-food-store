@@ -29,6 +29,10 @@ export interface Database {
           images: string[] | null;
           note: string | null;
           isMarketPrice: boolean | null;
+          nameEn: string | null;
+          descriptionEn: string | null;
+          noteEn: string | null;
+          originEn: string | null;
         };
         Insert: {
           id?: string;
@@ -49,6 +53,10 @@ export interface Database {
           images?: string[] | null;
           note?: string | null;
           isMarketPrice?: boolean | null;
+          nameEn?: string | null;
+          descriptionEn?: string | null;
+          noteEn?: string | null;
+          originEn?: string | null;
         };
         Update: {
           id?: string;
@@ -68,6 +76,10 @@ export interface Database {
           images?: string[] | null;
           note?: string | null;
           isMarketPrice?: boolean | null;
+          nameEn?: string | null;
+          descriptionEn?: string | null;
+          noteEn?: string | null;
+          originEn?: string | null;
         };
         Relationships: [];
       };
@@ -77,6 +89,7 @@ export interface Database {
           name: string;
           description: string | null;
           image: string | null;
+          nameEn: string | null;
           createdAt: string;
           updatedAt: string;
         };
@@ -85,6 +98,7 @@ export interface Database {
           name: string;
           description?: string | null;
           image?: string | null;
+          nameEn?: string | null;
           createdAt?: string;
           updatedAt?: string;
         };
@@ -93,6 +107,7 @@ export interface Database {
           name?: string;
           description?: string | null;
           image?: string | null;
+          nameEn?: string | null;
           updatedAt?: string;
         };
         Relationships: [];

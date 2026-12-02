@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const { data: categories, error } = await db
       .from("Category")
-      .select("id, name, image, description")
+      .select("id, name, nameEn, image, description")
       .order("name", { ascending: true });
 
     if (error) throw error;
