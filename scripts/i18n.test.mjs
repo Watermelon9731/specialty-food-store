@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
 import { readFileSync } from "node:fs";
 import { enContact } from "../src/i18n/contact.ts";
-import { localizeProduct, isEnIndexable, localizeCategoryName } from "../src/i18n/product.ts";
+import { localizeProduct, isEnIndexable, localizeCategoryName, enProductTitle, enProductDescription } from "../src/i18n/product.ts";
 
 test("routing", () => {
   assert.equal(localizedPath("en", "productDetail", "abc"), "/en/products/abc");
@@ -48,4 +48,18 @@ test("product localization", () => {
   assert.equal(localizeCategoryName({ name: "Tré", nameEn: null }, "en"), "Tré");
   assert.equal(localizeCategoryName({ name: "Tré", nameEn: "Fermented pork" }, "en"), "Fermented pork");
   assert.equal(localizeCategoryName({ name: "Tré", nameEn: "Fermented pork" }, "vi"), "Tré");
+});
+
+test("EN product meta budget", () => {
+  const T = " | Tré Bà Liên".length;
+  const short = enProductTitle("Nem Chả");
+  assert.ok(short.length + T >= 50 && short.length + T <= 60, short);
+  const long = enProductTitle("Handmade Binh Dinh Fermented Pork Tré Gift Combo Box");
+  assert.ok(long.length + T <= 60, long);
+  const longDesc = "Fermented in guava leaves, hand wrapped and cold packed. ".repeat(6);
+  for (const d of [longDesc, "Short tré.", null]) {
+    const out = enProductDescription("Tré Rơm", d);
+    assert.ok(out.length >= 150 && out.length <= 160, `${out.length} ${out}`);
+  }
+  assert.notEqual(enProductDescription("A", null), enProductDescription("B", null));
 });

@@ -1,13 +1,10 @@
 import { getProductBySlugService } from "@/server/products/service";
 import { ProductDetailView, sanitizeProductDescription } from "@/views/ProductDetailView";
-import { isEnIndexable, localizeProduct } from "@/i18n/product";
+import { enProductDescription, enProductTitle, isEnIndexable, localizeProduct } from "@/i18n/product";
 import { languageAlternates, localizedPath } from "@/i18n/routing";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
-
-const FALLBACK_DESCRIPTION =
-  "Handmade Binh Dinh specialty from the Tré Bà Liên home kitchen in Quy Nhơn, cold-packed and shipped across Vietnam. Contact us to order or ask about this item.";
 
 export async function generateMetadata({
   params,
@@ -21,8 +18,8 @@ export async function generateMetadata({
   const loc = localizeProduct(product, "en");
   const indexable = isEnIndexable(product);
   return {
-    title: `${loc.name} | Handmade in Binh Dinh`,
-    description: sanitizeProductDescription(loc.description) || FALLBACK_DESCRIPTION,
+    title: enProductTitle(loc.name),
+    description: enProductDescription(loc.name, sanitizeProductDescription(loc.description)),
     alternates: {
       canonical: localizedPath("en", "productDetail", slug),
       // ponytail: hreflang only once an EN name exists; until then the page is noindex with no pair.
