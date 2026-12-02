@@ -16,6 +16,8 @@ const vi = {
     cart: "Giỏ hàng",
     ctaDesktop: "Zalo",
     ctaMobile: "Đặt mua qua Zalo",
+    ctaMobileCall: "Đặt mua qua Zalo",
+    ctaMobileEmail: "Đặt mua qua Zalo",
     menuAria: "Mở menu",
     menuTitle: "Menu điều hướng",
     featuredEyebrow: "Đặc sản nổi bật",

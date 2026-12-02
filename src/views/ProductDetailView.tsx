@@ -102,6 +102,7 @@ export async function ProductDetailView({ lang, slug }: { lang: Lang; slug: stri
   const productSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
+    ...(lang === "en" ? { inLanguage: "en" } : {}),
     name: loc.name,
     description: descriptionText,
     image: [product.img, ...(product.images ?? [])].filter(Boolean),

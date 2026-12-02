@@ -58,7 +58,7 @@ export function enProductTitle(name: string) {
 export function enProductDescription(name: string, descriptionEn?: string | null) {
   const parts = [
     val(descriptionEn)?.replace(/\s+/g, " ").trim(),
-    `${name} is a handmade Binh Dinh specialty from the Tré Bà Liên home kitchen in Quy Nhơn.`,
+    `${name} is a handmade Binh Dinh specialty from the Tré Bà Liên home kitchen in Quy Nhon.`,
     "Cold-packed and shipped across Vietnam.",
     "Contact us to order.",
     "Message us any time for details.",

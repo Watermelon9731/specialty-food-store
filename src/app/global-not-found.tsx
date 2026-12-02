@@ -14,6 +14,7 @@ export default function GlobalNotFound() {
           <h1>404</h1>
           <p>Không tìm thấy trang / Page not found.</p>
           <p>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- crossing root layouts needs a full reload */}
             <a href="/">Trang chủ</a> · <a href="/en">English</a>
           </p>
         </main>

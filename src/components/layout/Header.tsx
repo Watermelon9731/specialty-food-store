@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/sheet";
 import { CONTACT_INFO, PATH } from "@/constants/path";
 import { getDictionary } from "@/i18n";
-import { enContact } from "@/i18n/contact";
+import { enContact, trackEnContact } from "@/i18n/contact";
 import { localizedPath } from "@/i18n/routing";
 import { useCart } from "@/hooks/use-cart";
 import { ChefHat, Menu, ShoppingBag, MessageCircle } from "lucide-react";
@@ -50,6 +50,13 @@ export function Header() {
           external: en.primary === "whatsapp",
           vi: false,
         };
+  const onCta = lang === "en" ? () => trackEnContact(en.primary) : undefined;
+  const ctaMobileLabel =
+    lang === "vi" || en.primary === "whatsapp"
+      ? t.ctaMobile
+      : en.primary === "call"
+        ? t.ctaMobileCall
+        : t.ctaMobileEmail;
   const { items, setOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
 
@@ -122,6 +129,7 @@ export function Header() {
           {/* CTA — desktop */}
           <a
             href={cta.href}
+            onClick={onCta}
             {...(cta.external && { target: "_blank", rel: "noopener noreferrer" })}
             className="hidden md:inline-flex"
           >
@@ -203,12 +211,13 @@ export function Header() {
               <div className="p-4 max-[375px]:p-3.5 mt-4 border-t border-slate-200/60">
                 <a
                   href={cta.href}
+                  onClick={onCta}
                   {...(cta.external && { target: "_blank", rel: "noopener noreferrer" })}
                   className="block"
                 >
                   <Button className={`w-full rounded-full text-white h-12 max-[375px]:h-11 font-semibold text-base max-[375px]:text-sm gap-2 ${cta.vi ? "bg-[#0068FF] hover:bg-[#0055d4]" : "bg-[#3a7851] hover:bg-[#1a3d2b]"}`}>
                     <MessageCircle className="h-5 w-5 max-[375px]:h-[18px] max-[375px]:w-[18px]" />
-                    {t.ctaMobile}
+                    {ctaMobileLabel}
                   </Button>
                 </a>
               </div>

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Tré Bà Liên",
   },
   description:
-    "Handmade tré rơm, nem chả and chả ram from a home kitchen in Quy Nhơn, Binh Dinh. Fermented naturally in guava leaves, no borax, no preservatives. Cold-packed.",
+    "Handmade tré rơm, nem chả and chả ram from a home kitchen in Quy Nhon, Binh Dinh. Fermented naturally in guava leaves, no borax, no preservatives. Cold-packed.",
   authors: [{ name: "Tré Bà Liên" }],
   creator: "Tré Bà Liên",
   publisher: "Tré Bà Liên",
