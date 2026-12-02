@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { localizedPath, counterpartPath, languageAlternates } from "../src/i18n/routing.ts";
+import { enContact } from "../src/i18n/contact.ts";
+
+test("routing", () => {
+  assert.equal(localizedPath("en", "productDetail", "abc"), "/en/products/abc");
+  assert.equal(localizedPath("vi", "productDetail", "abc"), "/san-pham/abc");
+  assert.equal(counterpartPath("/san-pham/abc", "?category=x", "en"), "/en/products/abc?category=x");
+  assert.equal(counterpartPath("/products/abc", "", "en"), "/en/products/abc");
+  assert.equal(counterpartPath("/en/tre-fermented-pork", "", "vi"), "/tre-binh-dinh");
+  assert.equal(counterpartPath("/", "", "en"), "/en");
+  assert.equal(counterpartPath("/en", "", "vi"), "/");
+  assert.equal(counterpartPath("/tin-tuc/x", "", "en"), "/en");
+  assert.equal(counterpartPath("/blog/x", "", "en"), "/en");
+  assert.deepEqual(languageAlternates("tre").languages, {
+    vi: "https://trebinhdinh.com/tre-binh-dinh",
+    en: "https://trebinhdinh.com/en/tre-fermented-pork",
+    "x-default": "https://trebinhdinh.com/tre-binh-dinh",
+  });
+});
+
+test("enContact", () => {
+  assert.equal(enContact({}).tel, null);
+  assert.equal(enContact({}).primary, "email");
+  assert.equal(enContact({}).whatsappUrl("hi"), null);
+  assert.equal(enContact({ phone: "+84912345678" }).tel, "tel:+84912345678");
+  assert.equal(enContact({ phone: "+84912345678" }).primary, "call");
+  assert.equal(enContact({ phone: "+84912345678", whatsapp: "true" }).whatsappUrl("Hi there"), "https://wa.me/84912345678?text=Hi%20there");
+  assert.ok(!JSON.stringify(enContact({})).includes("939062018"));
+});
