@@ -17,13 +17,14 @@ function SwitchLink({ search }: { search: string }) {
     const h = document
       .querySelector(`link[rel="alternate"][hreflang="${other}"]`)
       ?.getAttribute("href");
-    if (!h || !ref.current) return;
+    if (!ref.current) return;
+    // Always assign so a stale translated link never survives client-side navigation.
     try {
-      ref.current.href = new URL(h, location.href).pathname + search;
+      ref.current.href = h ? new URL(h, location.href).pathname : href;
     } catch {
-      // keep the static fallback
+      ref.current.href = href;
     }
-  }, [pathname, search, other]);
+  }, [pathname, href, other]);
   const t = getDictionary(lang).header;
   return (
     <a
