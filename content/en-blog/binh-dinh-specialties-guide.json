@@ -1,0 +1,803 @@
+{
+  "_type": "post",
+  "_id": "binh-dinh-specialties-guide",
+  "language": "en",
+  "title": "Binh Dinh and Quy Nhon Specialties: What to Eat and Where to Order",
+  "slug": {
+    "_type": "slug",
+    "current": "binh-dinh-specialties-guide"
+  },
+  "excerpt": "A short guide to Binh Dinh specialties: tré, nem Chợ Huyện, chả ram, dried squid and the local dishes worth trying in Quy Nhon.",
+  "metaTitle": "Binh Dinh Food Guide: What to Eat in Quy Nhon",
+  "metaDescription": "What to eat in Binh Dinh and Quy Nhon: tré, nem Chợ Huyện, chả ram, squid and more. We ship chilled across Vietnam, free from 500.000đ. Order on WhatsApp.",
+  "mainImage": {
+    "_type": "image",
+    "alt": "Bundles of straw-wrapped Binh Dinh tré tied with red and yellow string, made by Tré Bà Liên in Quy Nhon",
+    "asset": {
+      "_type": "reference",
+      "_ref": "image-5891ef34f3a876fff7ebf8b257adad48b52197c0-960x960-jpg"
+    }
+  },
+  "author": {
+    "_type": "reference",
+    "_ref": "author-demo"
+  },
+  "body": [
+    {
+      "_key": "k1",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k2",
+          "_type": "span",
+          "marks": [],
+          "text": "Binh Dinh is the coastal province around Quy Nhon, and its food is built on pork, squid, shrimp and fresh herbs. If you live in Vietnam or are visiting Quy Nhon, this guide covers the specialties people actually bring home. Some we make and ship from our kitchen in Quy Nhon. The rest are famous local dishes we do not sell, so we describe them briefly and leave the choosing to you."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k3",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k4",
+          "_type": "span",
+          "marks": [],
+          "text": "Tré: fermented pork wrapped in guava leaves"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k5",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k6",
+          "_type": "span",
+          "marks": [],
+          "text": "Tré is a fermented pork dish from Binh Dinh, and it is the one we are best known for. Pork and pig ear are cut into thin strips and mixed with lemongrass, galangal, garlic, roasted sesame and chili. The mix is wrapped in young guava leaf and banana leaf, tied with straw, and left to ferment naturally for 24 to 36 hours."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k7",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k8",
+          "_type": "span",
+          "marks": [],
+          "text": "The taste is mildly sour, firm and bouncy, with the scent of guava leaf. Most people eat it rolled in rice paper with fresh herbs and a sweet-and-sour dip. One straw-wrapped stick holds about 150g of tré and keeps 5 to 7 days at room temperature. If you are new to it, read our "
+        },
+        {
+          "_key": "ka",
+          "_type": "span",
+          "marks": [
+            "k9"
+          ],
+          "text": "full guide to tré"
+        },
+        {
+          "_key": "kb",
+          "_type": "span",
+          "marks": [],
+          "text": " or see the "
+        },
+        {
+          "_key": "kd",
+          "_type": "span",
+          "marks": [
+            "kc"
+          ],
+          "text": "straw-wrapped tré"
+        },
+        {
+          "_key": "ke",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k9",
+          "_type": "link",
+          "href": "/en/tre-fermented-pork"
+        },
+        {
+          "_key": "kc",
+          "_type": "link",
+          "href": "/en/products/tre-rom-binh-dinh"
+        }
+      ]
+    },
+    {
+      "_key": "kf",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "kg",
+          "_type": "span",
+          "marks": [],
+          "text": "Jar tré: the same tré, packed to keep"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "kh",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "ki",
+          "_type": "span",
+          "marks": [],
+          "text": "Jar tré is the same recipe as straw-wrapped tré, packed in a plastic jar lined with young guava leaves instead of being wrapped and tied. The meat, spices and fermentation are the same. Only the packaging changes."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "kj",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "kk",
+          "_type": "span",
+          "marks": [],
+          "text": "A jar holds 500g. It keeps 5 to 10 days in the fridge and up to 30 days frozen, so it suits a family that eats a little at a time, or a parcel going far away. You eat it the same way as the straw-wrapped kind, with rice paper, herbs and a dipping sauce. Not sure which to pick? Our post on "
+        },
+        {
+          "_key": "km",
+          "_type": "span",
+          "marks": [
+            "kl"
+          ],
+          "text": "straw-wrapped tré versus jar tré"
+        },
+        {
+          "_key": "kn",
+          "_type": "span",
+          "marks": [],
+          "text": " compares them side by side. You can order the "
+        },
+        {
+          "_key": "kp",
+          "_type": "span",
+          "marks": [
+            "ko"
+          ],
+          "text": "jar tré"
+        },
+        {
+          "_key": "kq",
+          "_type": "span",
+          "marks": [],
+          "text": " directly."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "kl",
+          "_type": "link",
+          "href": "/en/blog/tre-rom-vs-tre-hu"
+        },
+        {
+          "_key": "ko",
+          "_type": "link",
+          "href": "/en/products/tre-hu-binh-dinh"
+        }
+      ]
+    },
+    {
+      "_key": "kr",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "ks",
+          "_type": "span",
+          "marks": [],
+          "text": "Nem Chợ Huyện: Binh Dinh nem chua"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "kt",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "ku",
+          "_type": "span",
+          "marks": [],
+          "text": "Nem Chợ Huyện is Binh Dinh's well-known nem chua, a fermented pork sausage that comes originally from the Tuy Phuoc area. It is made from fresh pork and pork skin mixed with garlic, chili and pepper. The mix is wrapped in guava leaf, then banana leaf, and fermented naturally."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "kv",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "kw",
+          "_type": "span",
+          "marks": [],
+          "text": "It tastes mildly sour and fragrant with garlic and chili, and the texture is firm and bouncy. It is sold by the piece, and we offer a discount for bulk orders. Nem is a good snack to put out with drinks or to take to a gathering, since each piece is already a portion. Unwrap it, slice it if you like, and eat it with a little extra chili. Details are on the "
+        },
+        {
+          "_key": "ky",
+          "_type": "span",
+          "marks": [
+            "kx"
+          ],
+          "text": "Nem Chợ Huyện page"
+        },
+        {
+          "_key": "kz",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "kx",
+          "_type": "link",
+          "href": "/en/products/nem-cho-huyen"
+        }
+      ]
+    },
+    {
+      "_key": "k10",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k11",
+          "_type": "span",
+          "marks": [],
+          "text": "Chả ram tôm đất: crisp shrimp spring rolls"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k12",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k13",
+          "_type": "span",
+          "marks": [],
+          "text": "Chả ram is a Binh Dinh spring roll filled with shrimp (tôm đất) and pork, rolled in thin rice paper and fried until crisp. Ours come in 500g trays, frozen so they keep well, with no borax and no preservatives."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k14",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k15",
+          "_type": "span",
+          "marks": [],
+          "text": "To eat them, fry the rolls again until golden and crunchy. Serve them hot with sweet-and-sour fish sauce for dipping, plus a plate of fresh herbs and greens. Many people wrap a piece in a lettuce leaf with herbs, so the crisp roll meets something cool and fresh. They work as a starter, a party plate or a side for rice. See the "
+        },
+        {
+          "_key": "k17",
+          "_type": "span",
+          "marks": [
+            "k16"
+          ],
+          "text": "shrimp spring rolls"
+        },
+        {
+          "_key": "k18",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k16",
+          "_type": "link",
+          "href": "/en/products/cha-ram-tom-dat-binh-dinh"
+        }
+      ]
+    },
+    {
+      "_key": "k19",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k1a",
+          "_type": "span",
+          "marks": [],
+          "text": "Chả thẻ: pepper pork sticks in banana leaf"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1b",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k1c",
+          "_type": "span",
+          "marks": [],
+          "text": "Chả thẻ is a Binh Dinh pork sausage wrapped one small stick at a time in banana leaf. It is firm, bouncy and fragrant with pepper, and it is ready to eat as soon as you unwrap it, with no cooking."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1d",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k1e",
+          "_type": "span",
+          "marks": [],
+          "text": "Eat it the way people in Binh Dinh do: as a snack with drinks, alongside a bowl of rice, or rolled in rice paper with fresh herbs and greens. The banana leaf wrapping keeps each stick as its own portion, which makes it easy to share. We offer a discount on bulk orders. The "
+        },
+        {
+          "_key": "k1g",
+          "_type": "span",
+          "marks": [
+            "k1f"
+          ],
+          "text": "chả thẻ page"
+        },
+        {
+          "_key": "k1h",
+          "_type": "span",
+          "marks": [],
+          "text": " has the details."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k1f",
+          "_type": "link",
+          "href": "/en/products/cha-the-binh-dinh"
+        }
+      ]
+    },
+    {
+      "_key": "k1i",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k1j",
+          "_type": "span",
+          "marks": [],
+          "text": "Dried squid and one-sun dried squid"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1k",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k1l",
+          "_type": "span",
+          "marks": [],
+          "text": "Squid is the other big Binh Dinh specialty, and the shop sells it two ways. Dried line-caught squid (mực khô câu) has thick flesh that is chewy but tender, not hard. One-sun dried squid (mực một nắng) is thick line-caught squid dried for a single day of sun, so it stays sweeter and softer than fully dried squid."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1m",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k1n",
+          "_type": "span",
+          "marks": [],
+          "text": "Both are best grilled lightly over charcoal. For the dried squid, shred it and dip it in chili sauce, a classic snack with drinks. For the one-sun squid, grill or fry it lightly and dip it in chili sauce or in salt, pepper and lime. The one-sun squid is vacuum-packed. There are no preservatives, and the price changes by batch, so ask us for a quote. See "
+        },
+        {
+          "_key": "k1p",
+          "_type": "span",
+          "marks": [
+            "k1o"
+          ],
+          "text": "dried squid"
+        },
+        {
+          "_key": "k1q",
+          "_type": "span",
+          "marks": [],
+          "text": " and "
+        },
+        {
+          "_key": "k1s",
+          "_type": "span",
+          "marks": [
+            "k1r"
+          ],
+          "text": "one-sun dried squid"
+        },
+        {
+          "_key": "k1t",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k1o",
+          "_type": "link",
+          "href": "/en/products/muc-kho-cau"
+        },
+        {
+          "_key": "k1r",
+          "_type": "link",
+          "href": "/en/products/muc-mot-nang"
+        }
+      ]
+    },
+    {
+      "_key": "k1u",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k1v",
+          "_type": "span",
+          "marks": [],
+          "text": "Famous Binh Dinh dishes we do not sell"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1w",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k1x",
+          "_type": "span",
+          "marks": [],
+          "text": "These are widely known local dishes you will meet in Quy Nhon. We do not make them, so this is only a short introduction."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k1y",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k1z",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh xèo tôm nhảy"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k20",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k21",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh xèo is a crisp rice-flour pancake, and the Binh Dinh version is small, thin and usually filled with tiny shrimp, bean sprouts and sometimes pork. It is folded, wrapped in rice paper with herbs and greens, and dipped in a peanut or fish-sauce dip."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k22",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k23",
+          "_type": "span",
+          "marks": [],
+          "text": "Bún chả cá"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k24",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k25",
+          "_type": "span",
+          "marks": [],
+          "text": "Bún chả cá is a noodle soup of rice vermicelli with fried fish cake in a light fish broth. Tomato and herbs go in the bowl, and chili is added at the table."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k26",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k27",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh ít lá gai"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k28",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k29",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh ít lá gai is a small sticky rice cake. The dark green wrapper gets its color from lá gai leaf, and the filling is usually sweet mung bean. It is steamed in a banana leaf and eaten as a snack."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2a",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k2b",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh hỏi"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2c",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k2d",
+          "_type": "span",
+          "marks": [],
+          "text": "Bánh hỏi is a bundle of very fine rice vermicelli woven into thin sheets. It is served with grilled meat, spring onion oil and herbs, then wrapped in lettuce and dipped in fish sauce."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2e",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k2f",
+          "_type": "span",
+          "marks": [],
+          "text": "Get it delivered"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2g",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k2h",
+          "_type": "span",
+          "marks": [],
+          "text": "You do not need to be in Quy Nhon to eat it. We ship chilled to your door across Vietnam. Orders from 500.000đ get free shipping. Message us on WhatsApp or call, tell us what you want to try, and we will help you choose. If you only want one thing to start with, make it the "
+        },
+        {
+          "_key": "k2j",
+          "_type": "span",
+          "marks": [
+            "k2i"
+          ],
+          "text": "straw-wrapped tré"
+        },
+        {
+          "_key": "k2k",
+          "_type": "span",
+          "marks": [],
+          "text": ". Browse everything on our "
+        },
+        {
+          "_key": "k2m",
+          "_type": "span",
+          "marks": [
+            "k2l"
+          ],
+          "text": "products page"
+        },
+        {
+          "_key": "k2n",
+          "_type": "span",
+          "marks": [],
+          "text": "."
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k2i",
+          "_type": "link",
+          "href": "/en/products/tre-rom-binh-dinh"
+        },
+        {
+          "_key": "k2l",
+          "_type": "link",
+          "href": "/en/products"
+        }
+      ]
+    },
+    {
+      "_key": "k2o",
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_key": "k2p",
+          "_type": "span",
+          "marks": [],
+          "text": "Frequently asked questions"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2q",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k2r",
+          "_type": "span",
+          "marks": [],
+          "text": "Do you ship outside Quy Nhon?"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2s",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k2t",
+          "_type": "span",
+          "marks": [],
+          "text": "Yes. We ship chilled to your door anywhere in Vietnam. Orders from 500.000đ get free shipping."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2u",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k2v",
+          "_type": "span",
+          "marks": [],
+          "text": "How long does tré keep?"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2w",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k2x",
+          "_type": "span",
+          "marks": [],
+          "text": "A straw-wrapped stick keeps 5 to 7 days at room temperature. Jar tré keeps 5 to 10 days in the fridge and up to 30 days frozen."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k2y",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k2z",
+          "_type": "span",
+          "marks": [],
+          "text": "How do I order if I do not speak Vietnamese?"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k30",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k31",
+          "_type": "span",
+          "marks": [],
+          "text": "Message us on WhatsApp or call. We handle orders in English and will help you choose."
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k32",
+      "_type": "block",
+      "style": "h3",
+      "children": [
+        {
+          "_key": "k33",
+          "_type": "span",
+          "marks": [],
+          "text": "What if something is wrong with my order?"
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_key": "k34",
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_key": "k35",
+          "_type": "span",
+          "marks": [],
+          "text": "Tell us within 24 hours of receiving it if the wrong item arrived, it was damaged in transit, or there is a clear quality problem. We will check it with you and exchange or return the product as fits the case."
+        }
+      ],
+      "markDefs": []
+    }
+  ]
+}
