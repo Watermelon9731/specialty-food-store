@@ -6,7 +6,7 @@ BEGIN;
 
 -- Categories (no slug column, matched by Supabase id, which is environment-specific)
 UPDATE "Category" SET "nameEn"='Dried Squid - One-Sun Dried Squid' WHERE id='cmlyw7khx0002sasmbsfb0f0n';
-UPDATE "Category" SET "nameEn"='Binh Dinh Tré (Fermented Pork)' WHERE id='cmlyw7j1w0000sasmk2drdr0n';
+UPDATE "Category" SET "nameEn"='Binh Dinh Tré' WHERE id='cmlyw7j1w0000sasmk2drdr0n';
 UPDATE "Category" SET "nameEn"='Binh Dinh Nem and Chả' WHERE id='cmlyw7jsb0001sasmwvkcfo6y';
 UPDATE "Category" SET "nameEn"='Binh Dinh Chả Ram' WHERE id='cmlyw7l7k0003sasmndvvntuv';
 
@@ -28,7 +28,7 @@ UPDATE "Product" SET "nameEn"='One-Sun Dried Squid, Quy Nhon (Mực Một Nắng
 Vacuum-packed. Grill over charcoal or fry lightly, then dip in chili sauce or salt, pepper and lime. Price varies by batch; contact us for a quote.', "originEn"='Binh Dinh' WHERE slug='muc-mot-nang';
 UPDATE "Product" SET "nameEn"='Nem Chợ Huyện Fermented Pork Rolls (Nem Chua)', "descriptionEn"='Nem Chợ Huyện is Binh Dinh''s well-known nem chua (fermented pork), originally from the Tuy Phuoc area. It is made from fresh pork and pork skin mixed with garlic, chili and pepper, wrapped in guava leaf and then banana leaf, and fermented naturally.
 
-Mildly sour, fragrant with garlic and chili, firm and bouncy. Sold by the piece; for bulk orders, contact us for bulk pricing.', "noteEn"='Discount for bulk orders', "originEn"='Binh Dinh' WHERE slug='nem-cho-huyen';
+Mildly sour, fragrant with garlic and chili, firm and bouncy. Sold by the piece; contact us for bulk pricing.', "noteEn"='Discount for bulk orders', "originEn"='Binh Dinh' WHERE slug='nem-cho-huyen';
 UPDATE "Product" SET "nameEn"='Jar Tré (Convenient Fermented Pork in a Jar)', "descriptionEn"='Jar tré comes from the same batch as straw-wrapped tré: pork and pig ear mixed with lemongrass, galangal, garlic, roasted sesame and chili, fermented naturally. The difference is that the tré goes into a plastic jar lined with young guava leaves instead of being wrapped in leaves and tied with straw.
 
 500g jar, keeps 5-10 days in the fridge and up to 30 days frozen. Good for families to eat over time or to send far away.', "noteEn"='1 jar of tré, 500g', "originEn"='Binh Dinh' WHERE slug='tre-hu-binh-dinh';
