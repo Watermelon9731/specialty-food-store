@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { client } from "@/sanity/client";
-import { db } from "@/lib/db";
+import { urlImageUsers, usersOf } from "@/server/images/usage";
 import { PATH } from "@/constants/path";
 import { blogPath } from "@/i18n/blog";
 
@@ -85,31 +85,9 @@ function docUsages(refs: SanityRef[]): ImageUsage[] {
   });
 }
 
-// Products and categories store the CDN URL as text, so match on the asset's file name.
-async function urlUsages(): Promise<(url: string) => ImageUsage[]> {
-  const [products, categories] = await Promise.all([
-    db.from("Product").select("name, slug, img, images").eq("isDeleted", false),
-    db.from("Category").select("name, image"),
-  ]);
-  if (products.error) throw products.error;
-  if (categories.error) throw categories.error;
-  return (url) => {
-    const file = url.split("/").pop()!;
-    const hit = (s?: string | null) => !!s && s.includes(file);
-    return [
-      ...products.data
-        .filter((p) => hit(p.img) || (p.images ?? []).some(hit))
-        .map((p) => ({
-          kind: "product" as const,
-          title: p.name,
-          href: PATH.STORE + PATH.PRODUCTS.DETAIL(p.slug),
-          editHref: PATH.ADMIN.INVENTORY,
-        })),
-      ...categories.data
-        .filter((c) => hit(c.image))
-        .map((c) => ({ kind: "category" as const, title: c.name })),
-    ];
-  };
+async function urlUsages() {
+  const users = await urlImageUsers();
+  return (url: string): ImageUsage[] => usersOf(url, users);
 }
 
 function toImage(a: SanityAsset, byUrl: (url: string) => ImageUsage[]): AdminImage {
