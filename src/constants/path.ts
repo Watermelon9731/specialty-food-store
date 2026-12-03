@@ -25,6 +25,7 @@ export const PATH = {
     DASHBOARD: "/",
     ORDERS: "/orders",
     INVENTORY: "/inventory",
+    IMAGES: "/images",
     CUSTOMERS: "/customers",
     ANALYTICS: "/analytics",
     SETTINGS: "/settings",

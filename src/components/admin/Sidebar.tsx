@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import {
   BarChart,
   Package,
+  Images,
   ShoppingCart,
   Users,
   LayoutDashboard,
@@ -34,6 +35,12 @@ export const adminNavItems = [
     disabled: false,
   },
   {
+    title: "Thư viện ảnh",
+    href: PATH.ADMIN.IMAGES,
+    icon: Images,
+    disabled: false,
+  },
+  {
     title: "Khách hàng",
     href: PATH.ADMIN.CUSTOMERS,
     icon: Users,
@@ -53,7 +60,7 @@ export const adminNavItems = [
   },
 ];
 
-interface AdminSidebarProps extends React.HTMLAttributes<HTMLDivElement> {}
+type AdminSidebarProps = React.HTMLAttributes<HTMLDivElement>;
 
 export function AdminSidebar({ className }: AdminSidebarProps) {
   const pathname = usePathname();

@@ -59,6 +59,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
+import { PATH } from "@/constants/path";
 import { useDebounce } from "use-debounce";
 
 const LOW_STOCK_THRESHOLD = 10;
@@ -237,12 +239,18 @@ export default function InventoryPage() {
       {/* ── Header ── */}
       <div className="flex items-center gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Kho hàng</h1>
+        <Link
+          href={PATH.ADMIN.IMAGES}
+          className="ml-auto text-sm text-blue-600 hover:underline"
+        >
+          Thư viện ảnh
+        </Link>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button
               id="add-product-btn"
               size="sm"
-              className="ml-auto h-9 gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl"
+              className="h-9 gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl"
               onClick={openCreate}
             >
               <Plus className="h-4 w-4" />
