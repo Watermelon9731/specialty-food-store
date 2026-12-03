@@ -17,12 +17,14 @@ const MARGIN_RATIO = 0.02;
 /**
  * Style B (T-018): logo card in the bottom-right corner (credit) plus a faint logo in
  * the middle (so cropping the corner doesn't remove the mark). Returns a WebP.
+ * stamp=false: same resize/WebP, no mark (photos the shop doesn't own).
  */
-export async function watermarkImage(input: Buffer): Promise<Buffer> {
-  const base = await sharp(input)
+export async function watermarkImage(input: Buffer, stamp = true): Promise<Buffer> {
+  const resized = sharp(input)
     .rotate() // apply EXIF orientation from phone photos
-    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-    .toBuffer({ resolveWithObject: true });
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true });
+  if (!stamp) return resized.webp({ quality: 85 }).toBuffer();
+  const base = await resized.toBuffer({ resolveWithObject: true });
   const { width, height } = base.info;
   const side = Math.min(width, height);
 

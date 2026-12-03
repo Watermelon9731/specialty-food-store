@@ -58,7 +58,7 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDebounce } from "use-debounce";
 
 const LOW_STOCK_THRESHOLD = 10;
@@ -97,11 +97,6 @@ export default function InventoryPage() {
   const [editProduct, setEditProduct] = useState<Product | null>(null);
   const [form, setForm] = useState<CreateProductPayload>(BLANK);
   const [formError, setFormError] = useState<string | null>(null);
-
-  // Reset page when search changes
-  useEffect(() => {
-    setPage(1);
-  }, [debouncedSearch]);
 
   const { data, isLoading } = useQuery({
     queryKey: [...QUERY_KEY.ADMIN.INVENTORY, page, debouncedSearch],
@@ -165,7 +160,7 @@ export default function InventoryPage() {
       stockQuantity: product.stockQuantity,
       origin: product.origin,
       shelfLifeDays: product.shelfLifeDays,
-      categoryIds: product.categories?.map((c: any) => c.id) || [],
+      categoryIds: product.categories?.map((c) => c.id) || [],
       isFeatured: !!product.isFeatured,
       isMarketPrice: !!product.isMarketPrice,
       img: product.img ?? "",
@@ -592,7 +587,10 @@ export default function InventoryPage() {
           id="inventory-search"
           type="search"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           placeholder="Tìm theo tên hoặc SKU..."
           className="pl-9 h-10 rounded-xl"
         />
@@ -824,7 +822,8 @@ function FormField({
   );
 }
 
-// Uploads through /api/admin/upload, which stamps the "Tré Bà Liên" watermark (T-018).
+// Uploads through /api/admin/upload, which stamps the "Tré Bà Liên" watermark (T-018)
+// unless "Không gắn watermark" is ticked (photos the shop doesn't own).
 function WatermarkUpload({
   multiple,
   onUploaded,
@@ -833,6 +832,7 @@ function WatermarkUpload({
   onUploaded: (url: string) => void;
 }) {
   const [status, setStatus] = useState<string | null>(null);
+  const [noWatermark, setNoWatermark] = useState(false);
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -841,6 +841,7 @@ function WatermarkUpload({
       setStatus(`Đang upload ${i + 1}/${files.length}…`);
       const body = new FormData();
       body.append("file", file);
+      if (noWatermark) body.append("watermark", "0");
       const res = await fetch("/api/admin/upload", { method: "POST", body });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.url) {
@@ -849,19 +850,34 @@ function WatermarkUpload({
       }
       onUploaded(json.url);
     }
-    setStatus(files.length ? "Đã upload (có watermark)" : null);
+    setStatus(
+      files.length
+        ? noWatermark
+          ? "Đã upload (không watermark)"
+          : "Đã upload (có watermark)"
+        : null,
+    );
   };
 
   return (
-    <label className="text-xs text-muted-foreground">
+    <div className="text-xs text-muted-foreground">
       <input
         type="file"
         accept="image/*"
         multiple={multiple}
         onChange={handleChange}
+        aria-label="Upload ảnh"
         className="text-xs file:mr-2 file:rounded-md file:border file:border-input file:bg-background file:px-2 file:py-1"
       />
+      <label className="mt-1 flex items-center gap-1.5">
+        <input
+          type="checkbox"
+          checked={noWatermark}
+          onChange={(e) => setNoWatermark(e.target.checked)}
+        />
+        Không gắn watermark (ảnh không phải của shop)
+      </label>
       {status && <span className="block mt-1">{status}</span>}
-    </label>
+    </div>
   );
 }

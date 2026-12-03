@@ -30,7 +30,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const file = (await request.formData()).get("file");
+  const form = await request.formData();
+  const file = form.get("file");
   if (!(file instanceof File) || !file.type.startsWith("image/")) {
     return NextResponse.json({ success: false, error: "Cần một file ảnh" }, { status: 400 });
   }
@@ -47,7 +48,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const output = await watermarkImage(Buffer.from(await file.arrayBuffer()));
+    const output = await watermarkImage(
+      Buffer.from(await file.arrayBuffer()),
+      form.get("watermark") !== "0",
+    );
     const asset = await client
       .withConfig({ token: writeToken, useCdn: false })
       .assets.upload("image", output, {
